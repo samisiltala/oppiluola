@@ -466,6 +466,7 @@ let a,b,correctAnswer;
 let score=0,lives=3,timeLeft=60;
 let streak = 0;
 let timerInterval;
+let questionLocked = false;
 
 function toggleMusic() {
     let btn = document.getElementById("musicToggle");
@@ -523,6 +524,8 @@ if(theme==="ice"){
 }
 
 function newQuestion(){
+ questionLocked = false;
+
  a=tables[Math.floor(Math.random()*tables.length)];
  b=Math.floor(Math.random()*10)+1;
  correctAnswer=a*b;
@@ -549,7 +552,9 @@ document.getElementById("question").style.animation = "questionPop 0.3s";
 }
 
 function choose(i){
- if(timeLeft<=0 || lives<=0) return;
+ if(timeLeft<=0 || lives<=0 || questionLocked) return;
+
+ questionLocked = true;
 
  let btn=document.getElementById("btn"+i);
  let value=Number(btn.dataset.value);
@@ -960,7 +965,6 @@ loadScores();
 
 </body>
 </html>
-
 
 
 
