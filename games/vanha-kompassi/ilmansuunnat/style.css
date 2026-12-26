@@ -609,3 +609,7 @@ body.is-playing .next-stage{border-color:rgba(154,116,65,.56);background:rgba(24
  body.is-playing .puzzle-layout{height:calc(100% - 94px)}
  body.is-playing .compass-board{grid-template-rows:repeat(3,minmax(85px,1fr))}
 }
+
+
+/* Keep the fine parchment inlay attached to each choice card. */
+.mode-card { position: relative; }
