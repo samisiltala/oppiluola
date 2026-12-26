@@ -34,7 +34,7 @@
   const allKeys = directions.map((direction) => direction.key);
   const isAdventure = new URLSearchParams(window.location.search).get("seikkailu") === "1";
 const backgroundMusic = $("background-music");
-  backgroundMusic.src = "audio/peaceful-relaxing-time-lobo-loco.mp3";
+  backgroundMusic.src = "peaceful-relaxing-time-lobo-loco.mp3";
   backgroundMusic.volume = 0.22;
   backgroundMusic.load();
 
