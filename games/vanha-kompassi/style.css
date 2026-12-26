@@ -155,3 +155,112 @@ h1, h2, h3, p { margin-top: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+
+
+/* Compact hub layout: keep the complete Vanha kompassi menu in view. */
+.page-shell{min-height:100svh;display:flex;flex-direction:column}
+.topbar{min-height:54px}
+.hero{
+  min-height:0;grid-template-columns:minmax(0,1fr) 210px;
+  gap:20px;padding:14px 4px 12px;
+}
+.hero h1{margin-bottom:8px;font-size:clamp(2rem,4vw,2.8rem)}
+.hero-lead{margin-bottom:6px;font-size:clamp(1.05rem,1.8vw,1.3rem)}
+.hero-text{font-size:.94rem;line-height:1.32}
+.hero-object{min-height:160px}
+.hero-object img{width:min(165px,100%)}
+.adventure-banner{
+  grid-template-columns:46px minmax(0,1fr) auto;
+  gap:13px;margin:13px 0 16px;padding:13px 17px;
+}
+.adventure-icon{width:43px;height:43px;font-size:1.7rem}
+.adventure-copy h2{font-size:1.2rem}
+.adventure-copy p:last-child{font-size:.9rem}
+.section-heading{margin-bottom:9px}
+.section-heading h2{font-size:1.25rem}
+.section-note{font-size:.86rem}
+.module-grid{gap:10px}
+.module-card{
+  grid-template-columns:68px minmax(0,1fr);
+  min-height:124px;padding:11px 10px;gap:8px;
+}
+.card-art{width:64px;height:76px}
+.card-art img,.map-card-art svg,.orienteering-card-art svg{width:62px}
+.card-copy p{min-height:0;margin-bottom:6px;font-size:.85rem;line-height:1.25}
+.card-copy h3{font-size:.98rem}
+.card-link{font-size:.8rem}
+.footer{margin-top:auto;padding:10px 0 12px}
+
+@media (min-width:601px) and (max-width:880px){
+  .hero{grid-template-columns:minmax(0,1fr) 165px;gap:12px}
+  .hero-object{min-height:140px}
+  .hero-object img{width:140px}
+  .module-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .module-card{
+    display:flex;flex-direction:column;justify-content:center;gap:5px;
+    min-height:132px;padding:10px 7px;text-align:center;
+  }
+  .card-art{width:52px;height:55px}
+  .card-art img,.map-card-art svg,.orienteering-card-art svg{width:50px}
+  .card-copy p{display:none}
+  .card-copy h3{font-size:.88rem}
+  .card-status{font-size:.48rem}
+  .card-link{font-size:.68rem}
+}
+@media (max-width:600px){
+  .page-shell{width:calc(100% - 24px)}
+  .topbar{min-height:49px}
+  .brand{font-size:.6rem}
+  .back-link{font-size:.82rem}
+  .hero{
+    grid-template-columns:minmax(0,1fr) 86px;
+    min-height:0;gap:5px;padding:10px 0 11px;
+  }
+  .hero .eyebrow{margin-bottom:4px;font-size:.48rem}
+  .hero h1{margin-bottom:5px;font-size:clamp(1.65rem,7vw,2.15rem)}
+  .hero-lead{margin:0;font-size:.93rem;line-height:1.25}
+  .hero-text{display:none}
+  .hero-object{min-height:82px}
+  .hero-object img{width:88px}
+  .object-caption{display:none}
+  .adventure-banner{
+    grid-template-columns:minmax(0,1fr) auto;gap:8px;
+    margin:10px 0 13px;padding:10px 11px;
+  }
+  .adventure-icon{display:none}
+  .adventure-copy .section-kicker{margin-bottom:3px;font-size:.47rem}
+  .adventure-copy h2{font-size:.9rem;line-height:1.15}
+  .adventure-copy p:last-child{display:none}
+  .gold-button{
+    grid-column:auto;width:auto;min-height:36px;padding:7px 9px;
+    gap:6px;font-size:.53rem;white-space:nowrap;
+  }
+  .section-heading{display:block;margin-bottom:7px}
+  .section-heading h2{font-size:1.02rem}
+  .section-note{display:none}
+  .module-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .module-card{
+    display:flex;flex-direction:column;justify-content:center;align-items:center;
+    min-height:112px;padding:7px 3px;gap:3px;text-align:center;
+  }
+  .card-art{width:47px;height:48px}
+  .card-art img,.map-card-art svg,.orienteering-card-art svg{width:44px}
+  .card-status{font-size:.37rem;letter-spacing:.07em}
+  .card-copy h3{margin:0;font-size:.67rem;line-height:1.1}
+  .card-copy p{display:none}
+  .card-link{font-size:.54rem;line-height:1.1}
+  .muted-link{font-size:.49rem}
+  .footer{padding:7px 0 9px;gap:5px;font-size:.39rem;letter-spacing:.08em}
+}
+@media (max-height:700px) and (min-width:601px){
+  .topbar{min-height:46px}
+  .hero{padding:7px 4px 8px;grid-template-columns:minmax(0,1fr) 165px}
+  .hero-object{min-height:112px}
+  .hero-object img{width:128px}
+  .hero-text{font-size:.84rem;line-height:1.2}
+  .adventure-banner{margin:8px 0 10px;padding:9px 14px}
+  .adventure-icon{width:36px;height:36px}
+  .module-card{min-height:108px;padding:8px}
+  .card-art{height:65px}
+  .footer{padding:6px 0 8px}
+}
