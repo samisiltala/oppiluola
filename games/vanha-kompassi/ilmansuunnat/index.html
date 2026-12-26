@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=MedievalSharp&family=Crimson+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=1.0">
+  <link rel="stylesheet" href="style.css?v=1.1">
 </head>
 <body>
   <header class="game-header">
@@ -18,6 +18,7 @@
       <span aria-hidden="true">◖</span><span id="voice-label">Puhe päällä</span>
     </button>
   </header>
+  <a class="play-exit" href="../" aria-label="Palaa ilmansuuntien valikkoon"><span aria-hidden="true">←</span> Valikko</a>
 
   <main class="game-shell">
     <section id="module-menu" class="view module-menu">
@@ -69,7 +70,7 @@
         <div>
           <p class="eyebrow">KOKOA KOMPASSI</p>
           <h1 id="compass-stage-title">Pääilmansuunnat</h1>
-          <p id="compass-stage-hint" class="play-lead">Pohjoinen on ylhäällä, itä oikealla, etelä alhaalla ja länsi vasemmalla.</p>
+          
         </div>
         <div class="score-pill"><span>PISTEET</span><strong id="compass-score">0</strong></div>
       </div>
@@ -82,7 +83,6 @@
 
       <div id="puzzle-layout" class="puzzle-layout">
         <div class="board-panel">
-          <div class="board-label">KOMPASSIRUUSU</div>
           <div id="compass-board" class="compass-board" aria-label="Kompassi, johon asetetaan ilmansuunnat"></div>
         </div>
         <aside class="tile-panel">
@@ -149,7 +149,7 @@
             <button class="simon-pad pad-n" type="button" data-direction="N" aria-label="Pohjoinen">Pohjoinen</button>
             <button class="simon-pad pad-ne" type="button" data-direction="NE" aria-label="Koillinen">Koillinen</button>
             <button class="simon-pad pad-w" type="button" data-direction="W" aria-label="Länsi">Länsi</button>
-            <div class="simon-center"><span class="center-star">✦</span><strong>KUUNTELE</strong><small>JA MUISTA</small></div>
+            <div class="simon-center" aria-hidden="true"><img src="images/kompassi-antiikki.svg" alt=""></div>
             <button class="simon-pad pad-e" type="button" data-direction="E" aria-label="Itä">Itä</button>
             <button class="simon-pad pad-sw" type="button" data-direction="SW" aria-label="Lounas">Lounas</button>
             <button class="simon-pad pad-s" type="button" data-direction="S" aria-label="Etelä">Etelä</button>
@@ -189,6 +189,6 @@
   </main>
 
   <footer class="page-footer"><span>VANHA KOMPASSI</span><span>✦</span><span>ETAPPI 1: ILMANSUUNNAT</span></footer>
-  <script src="game.js?v=1.0"></script>
+  <script src="game.js?v=1.1"></script>
 </body>
 </html>
