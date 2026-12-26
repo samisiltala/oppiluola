@@ -284,13 +284,7 @@
 
   function openSimonSetup() {
     enterPlayMode();
-    simonAdventure = false;
-    showView("simon-view");
-    $("simon-setup").hidden = false;
-    $("simon-stage").hidden = true;
-    $("simon-end-panel").hidden = true;
-    $("simon-score").textContent = "0";
-    $("simon-prompt").textContent = "Kaikki kahdeksan ilmansuuntaa ovat mukana.";
+    startSimon(false);
   }
 
   function getBest() {
@@ -313,6 +307,7 @@
   }
 
   function startSimon(adventure = false) {
+    showView("simon-view");
     simonAdventure = adventure;
     simonSequence = [];
     simonInputIndex = 0;
@@ -485,8 +480,7 @@
   $("start-adventure").addEventListener("click", startAdventure);
   $("next-compass-stage").addEventListener("click", nextCompassStage);
   $("compass-to-simon").addEventListener("click", () => {
-    if (isAdventureRun) startSimon(true);
-    else openSimonSetup();
+    startSimon(isAdventureRun);
   });
   $("compass-back-menu").addEventListener("click", returnToModuleMenu);
   $("simon-back-menu").addEventListener("click", returnToModuleMenu);
