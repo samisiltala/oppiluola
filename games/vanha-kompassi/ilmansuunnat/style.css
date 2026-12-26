@@ -971,3 +971,16 @@ body.is-playing.is-compass-view .tile-panel-bottom {
     width:min(100%,740px);
   }
 }
+
+
+/* OLD COMPASS 1.6 – blue antique sea chart, only behind the compass assembly. */
+body.is-playing.is-compass-view {
+  background-color:#17384b;
+  background-image:
+    linear-gradient(rgba(7,28,42,.22),rgba(7,28,42,.30)),
+    url("images/merikartta-sininen.webp");
+  background-position:center center;
+  background-size:cover;
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+}
