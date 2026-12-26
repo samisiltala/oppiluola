@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Sanaluola</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="manifest" href="../games/sanaluola/manifest.json">
+<style>
+
+/* ── PERUSASETUKSET ─────────────────────────────────── */
+
+body {
+  font-family: 'Cinzel', serif;
+  background: url("../games/sanaluola/assets/images/papyrus.jpg") center/cover no-repeat fixed;
+  color: white;
+  text-align: center;
+  margin: 0;
+  /* touch-action vain gridille, ei koko bodylle */
+  overscroll-behavior: none;
+}
+
+button {
+  font-family: 'Cinzel', serif;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  cursor: pointer;
+}
+
+/* ── OVERLAY (aloitus + lopetus) ────────────────────── */
+
+#overlay {
+  position: fixed;
+  inset: 0;
+  background: url("../games/sanaluola/assets/images/papyrus.jpg") center/cover no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+#matrixCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.18;
+  z-index: 0;
+}
+
+#nameInput {
+  font-family: 'Cinzel', serif;
+  font-size: 24px;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  text-align: center;
+  text-transform: uppercase;
+  background: rgba(255,255,255,0.85);
+  color: black;
+  box-shadow: 0 0 6px rgba(106,255,156,0.25);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* ── OVERLAY-BOKSI ──────────────────────────────────── */
+
+.container {
+    display: grid;
+    grid-template-columns: 220px 1fr 260px;
+    gap: 20px;
+    padding: 10px 20px 20px 20px;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+/* ===== LEFT ===== */
+
+.leftPanel {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.settings {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.settings label {
+    margin-top: 8px;
+}
+
+/* ===== CENTER ===== */
+
+.centerGame {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position:relative;
+}
+
+.scoreboard {
+    display: flex;
+    gap: 40px;
+    font-size: 28px;
+    margin: 10px 0;
+}
+
+#lives {
+    font-size: 28px;
+}
+
+#question {
+    font-size: clamp(50px, 6vw, 110px);
+    background: rgba(0,255,255,0.1);
+    box-shadow: 0 0 30px rgba(0,255,255,0.4);
+    border-radius: 20px;
+    padding: 30px 40px;
+    margin: 15px 0;
+}
+
+
+#statusMessage {
+    min-height: 30px;
+    font-size: 20px;
+}
+
+.buttonContainer{
+
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:16px;
+
+width:180px;
+margin:30px auto;
+
+}
+
+button {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 34px;
+    text-shadow: 0 0 5px white;
+    padding: 24px;
+    border-radius: 16px;
+    border: none;
+    cursor: pointer;
+    background: #ffd700;
+    box-shadow: 0 0 15px #ffd700;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+.settings select,
+.settings input {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 18px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: none;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.settings label {
+    font-size: 18px;
+}
+
+.settings button {
+    margin-top: 10px;
+    font-size: 18px;
+}
+.correct {
+    background:#4CAF50 !important;
+    animation:correctPop 0.25s;
+}
+
+.wrong {
+    background:#f44336 !important;
+}
+
+.homeBtn{
+
+position:fixed;
+top:5px;
+left:15px;
+
+font-family:'Orbitron', sans-serif;
+font-size:16px;
+
+background:#ffd700;
+color:black;
+
+padding:10px 16px;
+border-radius:12px;
+
+text-decoration:none;
+
+box-shadow:0 0 15px #ffd700;
+
+transition:0.2s;
+z-index:1000;
+}
+
+.homeBtn:hover{
+transform:scale(1.05);
+}
+
+@keyframes idlePulse{
+
+0%{transform:scale(1)}
+50%{transform:scale(1.08)}
+100%{transform:scale(1)}
+
+}
+
+@keyframes idleSpin{
+
+0%{
+transform:rotate(0deg) scale(1);
+}
+
+50%{
+transform:rotate(8deg) scale(1.1);
+}
+
+100%{
+transform:rotate(0deg) scale(1);
+}
+
+}
+
+@keyframes spaceZoom {
+
+0%{
+background-size:100%;
+}
+
+100%{
+background-size:110%;
+}
+
+}
+    
+@keyframes orbit {
+
+0%{
+transform:rotate(0deg) translateX(40px) rotate(0deg);
+}
+
+100%{
+transform:rotate(360deg) translateX(40px) rotate(-360deg);
+}
+
+}
+    
+@keyframes questionPop{
+
+0%{transform:scale(0.7);opacity:0;}
+70%{transform:scale(1.1);}
+100%{transform:scale(1);opacity:1;}
+
+}
+
+@keyframes correctPop{
+0%{ transform:scale(1); }
+50%{ transform:scale(1.2); }
+100%{ transform:scale(1); }
+}
+
+@keyframes popEffect{
+
+0%{
+transform:translateX(-50%) scale(0.6);
+opacity:0;
+}
+
+50%{
+transform:translateX(-50%) scale(1.15);
+opacity:1;
+}
+
+100%{
+transform:translateX(-50%) scale(1);
+opacity:1;
+}
+
+}
+    
+/* ===== RIGHT ===== */
+
+.right {
+    background: rgba(0,255,255,0.08);
+    box-shadow: 0 0 20px rgba(0,255,255,0.3);
+    border-radius: 20px;
+    padding: 15px;
+}
+
+#timer, #score {
+    text-shadow: 0 0 10px #00ffff;
+}
+
+@media (max-width:800px){
+
+.container{
+    grid-template-columns:1fr;
+}
+
+.buttonContainer{
+
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:14px;
+
+width:220px;
+margin:25px auto;
+
+}
+
+.buttonContainer button{
+
+font-size:32px;
+aspect-ratio:1/1;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+border-radius:18px;
+border:none;
+
+background:#ffd700;
+
+box-shadow:
+0 0 18px #ffd700,
+0 0 40px rgba(255,215,0,0.5);
+
+transition:0.15s;
+animation:idlePulse 2.4s ease-in-out infinite;
+}
+
+.buttonContainer button:hover{
+transform:scale(1.05);
+}
+
+#question{
+    font-size:clamp(40px,10vw,70px);
+    padding:20px;
+}
+
+.scoreboard{
+    font-size:24px;
+}
+
+}
+
+#endOverlay{
+position:fixed;
+inset:0;
+display:flex;
+align-items:center;
+justify-content:center;
+background:rgba(0,0,0,0.6);
+z-index:2000;
+}
+
+#endBox{
+background:rgba(0,0,0,0.85);
+padding:40px 60px;
+border-radius:25px;
+text-align:center;
+box-shadow:0 0 30px #00ffff;
+max-width:420px;
+}
+
+#endBox h2{
+font-size:50px;
+margin:0 0 10px 0;
+text-shadow:0 0 10px #00ffff;
+}
+
+#endScore{
+font-size:36px;
+margin:10px 0 20px 0;
+}
+
+#endRank{
+font-size:26px;
+line-height:1.6;
+}
+
+#newGameBtn{
+margin-top:25px;
+font-size:22px;
+padding:12px 26px;
+border-radius:14px;
+border:none;
+background:#ffd700;
+box-shadow:0 0 12px #ffd700;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<a href="../index.html" class="homeBtn">🏠 KOTI</a>
+
+
+
+<div class="container">
+
+<!-- LEFT -->
+<div class="leftPanel">
+<div class="settings">
+
+
+<label>Taso:</label>
+<select id="levelSelect">
+<option value="1">🟢 Helppo</option>
+<option value="2">🔵 Normaali</option>
+<option value="3">🔴 Super</option>
+</select>
+
+<label>Teema:</label>
+<select id="themeSelect">
+<option value="panda">🐼 Panda</option>
+<option value="frog">🐸 Sammakko</option>
+<option value="space" selected>🚀 Avaruus</option>
+<option value="ice">🧊 Jää</option>
+</select>
+
+<label>Nimi:</label>
+<input id="name">
+
+<button onclick="startGame()">Aloita</button>
+
+<div id="mascot" style="font-size:60px; margin-top:20px; text-align:center;">🐼</div>
+<div style="text-align:center; margin-top:10px;">
+    <button id="musicToggle" onclick="toggleMusic()" style="font-size:14px; padding:6px 12px;">
+        🎵 Musiikki: ON
+    </button>
+</div>
+
+</div>
+</div>
+
+<!-- CENTER -->
+<div class="centerGame">
+
+
+<div class="scoreboard">
+<div id="timer">Aika: 60</div>
+<div id="score">Pisteet: 0</div>
+</div>
+
+<div id="lives">❤️❤️❤️</div>
+
+<div id="question"></div>
+<div id="statusMessage"></div>
+<div id="ranking"></div>
+
+<div class="buttonContainer">
+<button id="btn0" onclick="choose(0)"></button>
+<button id="btn1" onclick="choose(1)"></button>
+<button id="btn2" onclick="choose(2)"></button>
+<button id="btn3" onclick="choose(3)"></button>
+</div>
+
+</div>
+
+<!-- RIGHT -->
+<div class="right">
+
+<div id="levelTitle" style="
+font-size:28px;
+font-weight:bold;
+text-align:center;
+margin-bottom:15px;
+text-shadow:0 0 10px #00ffff;
+">
+TASO: HELPPO
+</div>
+<div style="margin-bottom:15px;">
+    <div id="classBest">🏆 Luokan ennätys: -</div>
+    <div id="personalBest">🔥 Oma ennätys: -</div>
+</div>
+<h3>🏆 TOP-3</h3>
+<div id="top3"></div>
+<h3>📊 TOP-10</h3>
+<div id="leaderboard"></div>
+</div>
+
+</div>
+
+<audio id="correctSound" src="https://actions.google.com/sounds/v1/cartoon/wood_plank_flicks.ogg"></audio>
+<audio id="wrongSound" src="https://actions.google.com/sounds/v1/cartoon/cartoon_boing.ogg"></audio>
+<audio id="bgMusic" src="../assets/audio/tausta.wav" loop></audio>
+<audio id="winSound" src="../assets/audio/voitto.wav"></audio>
+<audio id="streakSound" src="../games/kertotaulu/assets/audio/streak.mp3"></audio>
+<audio id="doubleStreakSound" src="../games/kertotaulu/assets/audio/doublestreak.mp3"></audio>
+
+<script>
+
+const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbx0iS5gOubgLfnn6PW8L876u8H6GuZUabl-Gccgj2TivLPcTvqXSSqNivg_wTxhBx6P/exec"
+
+/* ── AUDIO ────────────────────────────────────────────── */
+
+const musicEl = document.getElementById("music")
+musicEl.volume = 0.15
+let musicOn = true
+
+function toggleMusic() {
+  const btn = document.getElementById("musicBtn")
+  if (musicEl.paused) {
+    musicEl.play().catch(() => {})
+    musicOn = true
+    btn.textContent = "🔊 Musiikki"
+    btn.classList.remove("muted")
+  } else {
+    musicEl.pause()
+    musicOn = false
+    btn.textContent = "🔇 Musiikki"
+    btn.classList.add("muted")
+  }
+}
+
+function play(id){
+ let s=document.getElementById(id);
+ s.currentTime=0;
+ s.play();
+}
+
+function changeTheme(){
+
+ let theme=document.getElementById("themeSelect").value;
+ let body=document.body;
+ let mascot=document.getElementById("mascot");
+
+if(theme==="panda"){
+    document.body.style.setProperty(
+        "--bg",
+        "linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)), url('../games/kertotaulu/assets/images/panda.jpg')"
+    );
+    body.style.color="white";
+    mascot.innerText="🐼";
+}
+
+if(theme==="frog"){
+    document.body.style.setProperty("--bg","url('../games/kertotaulu/assets/images/frog.jpg')");
+    body.style.color="white";
+    mascot.innerText="🐸";
+}
+
+if(theme==="space"){
+    document.body.style.setProperty("--bg","url('../games/kertotaulu/assets/images/space.jpg')");
+    body.style.color="white";
+    mascot.innerText="🚀";
+}
+
+if(theme==="ice"){
+    document.body.style.setProperty("--bg","url('../games/kertotaulu/assets/images/ice.jpg')");
+    body.style.color="black";
+    mascot.innerText="🧊";
+}
+}
+
+function newQuestion(){
+ a=tables[Math.floor(Math.random()*tables.length)];
+ b=Math.floor(Math.random()*10)+1;
+ correctAnswer=a*b;
+
+ document.getElementById("question").innerText=a+" × "+b;
+document.getElementById("question").style.animation = "none";
+void document.getElementById("question").offsetWidth;
+document.getElementById("question").style.animation = "questionPop 0.3s";
+
+ let answers=[correctAnswer];
+ while(answers.length<4){
+  let wrong=correctAnswer+Math.floor(Math.random()*10)-5;
+  if(wrong>0 && !answers.includes(wrong)) answers.push(wrong);
+ }
+
+ answers.sort(()=>Math.random()-0.5);
+
+ for(let i=0;i<4;i++){
+  let btn=document.getElementById("btn"+i);
+  btn.className="";
+  btn.innerText=answers[i];
+  btn.dataset.value=answers[i];
+ }
+}
+
+function choose(i){
+ if(timeLeft<=0 || lives<=0) return;
+
+ let btn=document.getElementById("btn"+i);
+ let value=Number(btn.dataset.value);
+
+ if(value===correctAnswer){
+
+    btn.classList.add("correct");
+    play("correctSound");
+    score++;
+    streak++;
+
+    showPlusOne();
+
+if(streak === 3){
+    showStreak();
+    score += 1;  
+    rocketIgnite();
+    play("streakSound");
+}
+
+if(streak === 6){
+    showDoubleStreak();
+    score += 2;  
+    rocketLaunch();
+    play("doubleStreakSound");
+    streak = 0;
+}
+
+} else {
+
+    btn.classList.add("wrong");
+    play("wrongSound");
+    lives--;
+    streak = 0;
+
+    // näytetään oikea vastaus
+    for(let i=0;i<4;i++){
+        let b=document.getElementById("btn"+i);
+        if(Number(b.dataset.value)===correctAnswer){
+            b.classList.add("correct");
+        }
+    }
+
+}
+
+ document.getElementById("score").innerText="Pisteet: "+score;
+ document.getElementById("lives").innerText="❤️".repeat(lives);
+
+ if(lives<=0) endGame();
+ else setTimeout(newQuestion,300);
+}
+
+function startGame(){
+document.getElementById("ranking").innerHTML="";
+document.querySelectorAll(".buttonContainer button").forEach(btn=>{
+btn.style.animation="none";
+});
+
+if (musicOn) {
+    bgMusic.volume = 0.3;
+    bgMusic.currentTime = 0;
+    bgMusic.play().catch(()=>{});
+}
+ let name=document.getElementById("name").value.trim();
+ if(!name){ alert("Kirjoita nimi 🙂"); return; }
+
+level = Number(document.getElementById("levelSelect").value);
+ if(level==1) tables=[1,2,5,10];
+ if(level==2) tables=[1,2,3,4,5,10];
+ if(level==3) tables=[1,2,3,4,5,6,7,8,9,10];
+
+ score=0; lives=3; timeLeft=60;
+
+ document.getElementById("score").innerText="Pisteet: 0";
+ document.getElementById("lives").innerText="❤️❤️❤️";
+ document.getElementById("timer").innerText="Aika: 60";
+
+ clearInterval(timerInterval);
+
+ timerInterval=setInterval(()=>{
+  timeLeft--;
+  document.getElementById("timer").innerText="Aika: "+timeLeft;
+  if(timeLeft<=0) endGame();
+ },1000);
+
+ newQuestion();
+}
+function showStreak(){
+    let el = document.createElement("div");
+    el.innerText = "🔥 STREAK + 1!";
+    el.style.position = "absolute";
+el.style.top = "95%";
+el.style.left = "50%";
+el.style.transform = "translateX(-50%)";
+    el.style.fontSize = "40px";
+    el.style.color = "#ff00ff";
+    el.style.animation = "popEffect 0.5s ease-out";
+    el.style.textShadow = "0 0 15px #ff00ff";
+    el.style.zIndex = "999";
+    document.querySelector(".centerGame").appendChild(el);
+
+    setTimeout(()=>{
+        el.remove();
+    },1000);
+}
+
+function showDoubleStreak(){
+
+    let el = document.createElement("div");
+    el.innerText = "🚀 DOUBLE STREAK +2!";
+
+    el.style.position = "absolute";
+    el.style.top = "95%";
+    el.style.left = "50%";
+    el.style.transform = "translateX(-50%)";
+
+    el.style.fontSize = "48px";
+    el.style.color = "#ffd700";
+    el.style.textShadow = "0 0 15px #ffd700, 0 0 40px #ffd700";
+
+    el.style.whiteSpace = "nowrap";
+
+    document.querySelector(".centerGame").appendChild(el);
+
+    setTimeout(()=>{
+        el.remove();
+    },2000);
+}
+
+function rocketIgnite(){
+
+    let rocket = document.getElementById("mascot");
+
+    rocket.style.transition = "0.2s";
+    rocket.style.transform = "scale(1.3)";
+    rocket.innerText = "🚀🔥";
+
+    setTimeout(()=>{
+        rocket.style.transform = "scale(1)";
+        rocket.innerText = "🚀";
+    },500);
+}
+    
+function rocketLaunch(){
+
+    let rocket = document.getElementById("mascot");
+
+    rocket.style.transition = "1s";
+    rocket.style.transform = "translateY(-200px)";
+
+    setTimeout(()=>{
+        rocket.style.transform = "translateY(0)";
+    },1000);
+}
+    
+function showNewRecord(){
+
+    let el = document.createElement("div");
+    el.innerText = "🔥 UUSI ENNÄTYS!";
+
+el.style.position = "absolute";
+el.style.bottom = "-7px";
+el.style.left = "50%";
+el.style.transform = "translateX(-50%)";
+
+    el.style.fontSize = "46px";    // selvästi suurempi
+    el.style.color = "#ffffff";    // sama valkoinen tunnelma kuin PELI OHI
+    el.style.textShadow = "0 0 10px #00ffff, 0 0 25px #00ffff, 0 0 40px #00ffff";
+    el.style.letterSpacing = "3px";
+    el.style.whiteSpace = "nowrap";
+
+    el.style.fontFamily = "'Orbitron', sans-serif";
+    el.style.animation = "popEffect 0.5s ease-out";
+
+    el.style.opacity = "1";
+    el.style.transition = "all 1.6s ease-out";
+
+    el.style.zIndex = "999";
+
+    el.style.letterSpacing = "3px";
+   document.querySelector(".centerGame").appendChild(el);
+
+    // pieni nousu
+  setTimeout(()=>{
+    el.style.bottom = "15px";
+},100);
+
+    // häivytys myöhemmin
+    setTimeout(()=>{
+        el.style.opacity = "0";
+    },4500);
+
+    // poistetaan vasta lopuksi
+    setTimeout(()=>{
+        el.remove();
+    },6000);
+}
+function starRain(){
+
+    for(let i=0;i<18;i++){
+
+        let star = document.createElement("div");
+
+        star.innerText = "⭐";
+
+        star.style.position = "fixed";
+        star.style.left = Math.random()*100 + "vw";
+        star.style.top = "-20px";
+
+        star.style.fontSize = (18 + Math.random()*26) + "px";
+
+        star.style.opacity = 0.35 + Math.random()*0.45;   // läpikuultavuus
+        star.style.filter = "drop-shadow(0 0 6px rgba(255,255,200,0.6))";
+
+        star.style.pointerEvents = "none";
+        star.style.zIndex = "900";
+
+        document.body.appendChild(star);
+
+        let fall = 2.8 + Math.random()*2.5;
+        let drift = (Math.random()*120 - 60); // sivuliike
+
+        star.animate([
+            { transform: "translate(0px,0px)", opacity: star.style.opacity },
+            { transform: `translate(${drift}px,100vh)`, opacity:0 }
+        ],{
+            duration: fall*1000,
+            easing: "ease-in"
+        });
+
+        setTimeout(()=>{
+            star.remove();
+        }, fall*1000);
+    }
+}
+
+function showPlusOne(){
+    let el = document.createElement("div");
+    el.innerText = "+1";
+    el.style.position = "absolute";
+    el.style.top = "45%";
+    el.style.left = "50%";
+    el.style.transform = "translateX(-50%)";
+    el.style.fontSize = "30px";
+    el.style.color = "#00ff00";
+    el.style.fontWeight = "bold";
+    el.style.zIndex = "999";
+    el.style.transition = "all 0.8s ease-out";
+
+    document.querySelector(".centerGame").appendChild(el);
+
+    setTimeout(()=>{
+        el.style.top = "35%";
+        el.style.opacity = "0";
+    },50);
+
+    setTimeout(()=>{
+        el.remove();
+    },800);
+}
+
+function endGame(){
+
+play("winSound");
+clearInterval(timerInterval);
+
+let name=document.getElementById("name").value.trim();
+let oldRank = window.lastRank || null;
+
+sendScore(name, score);
+
+bgMusic.pause();
+
+setTimeout(()=>{
+
+fetch(WEB_APP_URL + "?level=" + level)
+.then(r=>r.json())
+.then(data=>{
+
+let sorted = data.sort((a,b)=>b[1]-a[1]);
+
+let rankIndex = sorted.findIndex(r => r[0] === name);
+let rank = rankIndex + 1;
+let total = sorted.length;
+
+let rankText = "⭐ Olet sijalla " + rank + " / " + total;
+
+if(oldRank && oldRank > rank){
+let diff = oldRank - rank;
+rankText += "<br>⬆ Nousit " + diff + " sijaa!";
+}
+
+window.lastRank = rank;
+
+let newRecord = false;
+
+if(score > previousBest){
+previousBest = score;
+newRecord = true;
+
+document.getElementById("personalBest").innerHTML =
+"🔥 Oma ennätys<br>" + name + "<br><span style='font-size:26px'>" + previousBest + "</span>";
+}
+
+let overlay=document.createElement("div");
+overlay.id="endOverlay";
+
+let box=document.createElement("div");
+box.id="endBox";
+
+box.innerHTML=
+"<h2>🏁 PELI OHI</h2>"+
+"<div id='endScore'>Pisteet: "+score+"</div>"+
+"<div id='endRank'>"+rankText+"</div>"+
+(newRecord ? "<div style='margin-top:15px;font-size:28px;color:#00ffff'>🔥 UUSI ENNÄTYS!</div>" : "")+
+"<button id='newGameBtn'>Uusi peli</button>";
+
+overlay.appendChild(box);
+document.body.appendChild(overlay);
+
+document.getElementById("newGameBtn").onclick=()=>{
+overlay.remove();
+startGame();
+};
+
+if(newRecord){
+setTimeout(()=>{
+showNewRecord();
+starRain();
+},600);
+}
+
+loadScores();
+
+});
+},1000);
+}
+    
+function sendScore(name, score){
+ fetch(WEB_APP_URL,{
+   method:"POST",
+   body:JSON.stringify({name:name,score:score,level:level})
+ });
+}
+document.getElementById("themeSelect").addEventListener("change",changeTheme);
+
+document.getElementById("levelSelect").addEventListener("change", function(){
+    level = Number(document.getElementById("levelSelect").value);
+    previousBest = 0;
+    loadScores();
+});
+
+document.getElementById("name").addEventListener("input", ()=>{
+    loadScores();
+});
+
+changeTheme();
+level = Number(document.getElementById("levelSelect").value);
+loadScores();
+
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

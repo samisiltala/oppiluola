@@ -10,7 +10,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap" rel="stylesheet">
-<link rel="manifest" href="/manifest.json">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Uncial+Antiqua&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=MedievalSharp&display=swap" rel="stylesheet">
@@ -400,12 +399,12 @@ transform:translateX(-50%) scale(1.08);
 <body>
 
 <video autoplay muted loop playsinline id="bg-video">
-<source src="luolatausta.mp4" type="video/mp4">
+<source src="assets/portal/luolatausta.mp4" type="video/mp4">
 </video>
 
 <div class="bat" onclick="startExperience()">
 
-<img src="bat.png">
+<img src="assets/portal/bat.png">
 
 <div class="batHint">
                 ➜
@@ -429,21 +428,21 @@ transform:translateX(-50%) scale(1.08);
 </h1>
 
 
-<a href="kertotaulu.html" class="treasure abacus">
-<img src="helmitaulu.png">
+<a href="games/kertotaulu/" class="treasure abacus">
+<img src="assets/portal/helmitaulu.png">
 </a>
 
-<a href="duel.html" class="treasure sword">
-<img src="miekka.png">
+<a href="games/duel/" class="treasure sword">
+<img src="assets/portal/miekka.png">
 </a>
 
-<a href="sanakko.html" class="treasure scroll">
-<img src="kaaro.png">
+<a href="games/sanaluola/" class="treasure scroll">
+<img src="assets/portal/kaaro.png">
 </a>
 
 
 
-<audio id="music" src="tausta.wav" loop></audio>
+<audio id="music" src="assets/audio/tausta.wav" loop></audio>
 
 <script>
 
@@ -471,12 +470,6 @@ if(!document.fullscreenElement){
 document.documentElement.requestFullscreen()
 }
 
-}
-
-/* Service Worker */
-
-if("serviceWorker" in navigator){
-navigator.serviceWorker.register("/sw.js")
 }
 
 </script>
