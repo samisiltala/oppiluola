@@ -22,7 +22,7 @@ body {
     background-position: center;
     background-repeat: no-repeat;
    animation: spaceZoom 60s linear infinite alternate;
-    --bg:url("assets/space.jpg");
+    --bg:url("assets/images/space.jpg");
 }
 
 body::before{
@@ -451,8 +451,8 @@ TASO: HELPPO
 <audio id="wrongSound" src="https://actions.google.com/sounds/v1/cartoon/cartoon_boing.ogg"></audio>
 <audio id="bgMusic" src="../../assets/audio/tausta.wav" loop></audio>
 <audio id="winSound" src="../../assets/audio/voitto.wav"></audio>
-<audio id="streakSound" src="assets/streak.mp3"></audio>
-<audio id="doubleStreakSound" src="doubleassets/streak.mp3"></audio>
+<audio id="streakSound" src="assets/audio/streak.mp3"></audio>
+<audio id="doubleStreakSound" src="doubleassets/audio/streak.mp3"></audio>
 
 <script>
 let bgMusic = document.getElementById("bgMusic");
@@ -498,26 +498,26 @@ function changeTheme(){
 if(theme==="panda"){
     document.body.style.setProperty(
         "--bg",
-        "linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)), url('assets/panda.jpg')"
+        "linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)), url('assets/images/panda.jpg')"
     );
     body.style.color="white";
     mascot.innerText="🐼";
 }
 
 if(theme==="frog"){
-    document.body.style.setProperty("--bg","url('assets/frog.jpg')");
+    document.body.style.setProperty("--bg","url('assets/images/frog.jpg')");
     body.style.color="white";
     mascot.innerText="🐸";
 }
 
 if(theme==="space"){
-    document.body.style.setProperty("--bg","url('assets/space.jpg')");
+    document.body.style.setProperty("--bg","url('assets/images/space.jpg')");
     body.style.color="white";
     mascot.innerText="🚀";
 }
 
 if(theme==="ice"){
-    document.body.style.setProperty("--bg","url('assets/ice.jpg')");
+    document.body.style.setProperty("--bg","url('assets/images/ice.jpg')");
     body.style.color="black";
     mascot.innerText="🧊";
 }
