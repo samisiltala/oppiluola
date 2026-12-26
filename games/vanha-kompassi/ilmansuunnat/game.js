@@ -33,6 +33,64 @@
   ];
   const allKeys = directions.map((direction) => direction.key);
   const isAdventure = new URLSearchParams(window.location.search).get("seikkailu") === "1";
+const backgroundMusic = $("background-music");
+  backgroundMusic.src = "peaceful-relaxing-time-lobo-loco.mp3";
+  backgroundMusic.volume = 0.22;
+  backgroundMusic.load();
+
+  let musicEnabled = true;
+  let musicFileAvailable = true;
+
+  backgroundMusic.addEventListener("error", () => {
+    musicFileAvailable = false;
+    updateMusicButton();
+  });
+  backgroundMusic.addEventListener("loadeddata", () => {
+    musicFileAvailable = true;
+    updateMusicButton();
+  });
+
+  function updateMusicButton() {
+    const button = $("music-toggle");
+    const label = $("music-label");
+    if (!button || !label) return;
+    if (!musicFileAvailable) {
+      button.disabled = true;
+      button.setAttribute("aria-pressed", "false");
+      label.textContent = "Musiikki puuttuu";
+      button.title = "Lisää Peaceful Relaxing Time -MP3 pelin kansioon";
+      return;
+    }
+    const playing = !backgroundMusic.paused && !backgroundMusic.ended;
+    button.setAttribute("aria-pressed", String(playing));
+    button.disabled = false;
+    label.textContent = playing ? "Musiikki pois" : "Musiikki päälle";
+    button.title = playing ? "Sammuta taustamusiikki" : "Käynnistä taustamusiikki";
+    button.setAttribute("aria-label", button.title);
+  }
+
+  function startBackgroundMusic() {
+    if (!musicEnabled) return;
+    try {
+      const attempt = backgroundMusic.play();
+      if (attempt && typeof attempt.then === "function") {
+        attempt.then(updateMusicButton).catch(updateMusicButton);
+      }
+    } catch (error) {
+      updateMusicButton();
+    }
+  }
+
+  function toggleBackgroundMusic() {
+    if (backgroundMusic.paused) {
+      musicEnabled = true;
+      startBackgroundMusic();
+    } else {
+      musicEnabled = false;
+      backgroundMusic.pause();
+      updateMusicButton();
+    }
+  }
 
   let voiceEnabled = true;
   let compassStage = 0;
@@ -177,6 +235,7 @@
   }
 
   function startAdventure() {
+    startBackgroundMusic();
     enterPlayMode();
     isAdventureRun = true;
     compassScore = 0;
@@ -187,6 +246,7 @@
   }
 
   function openCompass() {
+    startBackgroundMusic();
     enterPlayMode();
     isAdventureRun = false;
     compassScore = 0;
@@ -341,6 +401,7 @@
   }
 
   function openSimonSetup() {
+    startBackgroundMusic();
     enterPlayMode();
     startSimon(false);
   }
@@ -495,6 +556,10 @@
     showView("module-menu");
   }
 
+  $("music-toggle").addEventListener("click", toggleBackgroundMusic);
+  backgroundMusic.addEventListener("play", updateMusicButton);
+  backgroundMusic.addEventListener("pause", updateMusicButton);
+
   $("voice-toggle").addEventListener("click", () => {
     voiceEnabled = !voiceEnabled;
     setVoiceButton();
@@ -524,5 +589,7 @@
   }
   showView("module-menu");
   setVoiceButton();
+  updateMusicButton();
+  startBackgroundMusic();
   $("simon-best").textContent = String(getBest());
 })();

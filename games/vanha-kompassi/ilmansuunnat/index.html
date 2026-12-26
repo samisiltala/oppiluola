@@ -8,17 +8,25 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=MedievalSharp&family=Crimson+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=1.7">
+  <link rel="stylesheet" href="style.css?v=1.8">
 </head>
 <body>
   <header class="game-header">
     <a class="header-back" href="../"><span aria-hidden="true">←</span> Vanha kompassi</a>
     <div class="header-title"><span class="header-spark">✦</span> ILMANSUUNNAT</div>
+    <button id="music-toggle" class="music-toggle" type="button" aria-pressed="false" title="Käynnistä taustamusiikki">
+      <span aria-hidden="true">♫</span><span id="music-label">Musiikki päälle</span>
+    </button>
     <button id="voice-toggle" class="voice-toggle" type="button" aria-pressed="true" title="Puhe päällä">
       <span aria-hidden="true">◖</span><span id="voice-label">Puhe päällä</span>
     </button>
   </header>
+  <audio id="background-music" preload="auto" loop></audio>
   <a class="play-exit" href="../" aria-label="Palaa ilmansuuntien valikkoon"><span aria-hidden="true">←</span> Valikko</a>
+  <div class="music-credit">
+    Musiikki: <a href="https://freemusicarchive.org/music/Lobo_Loco/handmade-1/peaceful-relaxing-time-id-1742-1/" target="_blank" rel="noopener noreferrer">Peaceful Relaxing Time (ID 1742) – Lobo Loco</a> ·
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a> · Tiedosto pakattu verkkokäyttöön.
+  </div>
 
   <main class="game-shell">
     <section id="module-menu" class="view module-menu">
@@ -181,6 +189,6 @@
   </main>
 
   <footer class="page-footer"><span>VANHA KOMPASSI</span><span>✦</span><span>ETAPPI 1: ILMANSUUNNAT</span></footer>
-  <script src="game.js?v=1.6"></script>
+  <script src="game.js?v=1.7"></script>
 </body>
 </html>
