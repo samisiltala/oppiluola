@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+
+<meta charset="UTF-8">
+<title>DUEL</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:'Orbitron',sans-serif;
+background:black;
+color:white;
+overflow:hidden;
+}
+
+/* HOME */
+
+.restartButton{
+top:120px;
+}
+
+.levelButton{
+top:180px;
+left:20px;
+font-size:18px;
+padding:10px 20px;
+border:2px solid white;
+border-radius:10px;
+background:black;
+color:white;
+position:fixed;
+z-index:1000;
+pointer-events:none;
+}
+
+.gameGuide{
+
+position:absolute;
+right:40px;
+top:140px;
+
+font-size:16px;
+line-height:1.6;
+
+padding:20px 26px;
+
+border:2px solid white;
+border-radius:10px;
+
+background:black;
+color:white;
+
+text-align:left;
+
+max-width:320px;
+
+z-index:2;
+
+}
+
+.fullscreenButton{
+
+position:absolute;
+left:190px;
+bottom:40px;
+
+font-size:16px;
+padding:8px 18px;
+
+border:2px solid white;
+border-radius:10px;
+
+background:black;
+color:white;
+
+font-family:'Orbitron';
+
+z-index:2000;
+
+}
+
+.fullscreenButton:hover{
+background:white;
+color:black;
+}
+.musicButton{
+top:70px;
+}
+.homeButton{
+position:fixed;
+left:20px;
+font-size:18px;
+padding:10px 20px;
+border:2px solid white;
+border-radius:10px;
+background:black;
+color:white;
+text-decoration:none;
+z-index:5000;
+}
+
+.homeButton:first-of-type{
+top:20px;
+}
+
+/* ARENA */
+.keyPanel{
+position:fixed;
+left:20px;
+top:240px;
+z-index:6000;
+text-align:center;
+}
+
+.keyTitle{
+font-size:14px;
+opacity:0.7;
+margin-bottom:6px;
+}
+
+.keyBox{
+font-size:16px;
+padding:10px 20px;
+border:2px solid white;
+border-radius:10px;
+margin-bottom:8px;
+background:black;
+font-family:'Orbitron';
+}
+
+.whiteKeys{
+color:white;
+}
+
+.redKeys{
+color:#e0001a;
+}
+
+.arena{
+display:flex;
+height:100vh;
+}
+
+.player{
+flex:1;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+}
+
+.playerName{
+font-size:48px;
+margin-bottom:10px;
+}
+
+.score{
+font-size:60px;
+margin-bottom:30px;
+}
+
+.victoryText,
+.victoryWinner{
+
+text-shadow:
+0 0 10px black,
+0 0 20px black,
+0 0 40px #ff0000;
+
+letter-spacing:6px;
+
+}
+.buttons{
+display:flex;
+flex-direction:column;
+gap:20px;
+}
+
+button{
+font-family:'Orbitron';
+cursor:pointer;
+}
+
+/* ANSWER BUTTONS */
+
+.leftPlayer button{
+font-size:50px;
+padding:30px 50px;
+background:white;
+color:black;
+border:none;
+border-radius:20px;
+}
+
+.rightPlayer button{
+font-size:50px;
+padding:30px 50px;
+background:#e0001a;
+color:white;
+border:none;
+border-radius:20px;
+}
+
+/* QUESTION */
+
+.centerQuestion{
+position:absolute;
+top:15%;
+left:50%;
+transform:translateX(-50%);
+font-size:90px;
+z-index:5;
+}
+
+/* LEVEL LABEL */
+
+.levelButton{
+top:170px;
+font-size:16px;
+line-height:1.3;
+text-align:center;
+cursor:default;
+pointer-events:none;
+display:none;
+}
+
+/* NINJA */
+
+#ninja{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+height:300px;
+opacity:0.7;
+pointer-events:none;
+z-index:1;
+}
+
+/* DUEL BAR */
+
+#duelBar{
+position:absolute;
+top:74%;
+left:50%;
+transform:translateX(-50%);
+width:320px;
+height:16px;
+border:2px solid white;
+border-radius:8px;
+overflow:hidden;
+display:flex;
+z-index:3;
+}
+
+#barWhite{
+background:white;
+width:50%;
+transition:0.3s;
+}
+
+#barRed{
+background:#e0001a;
+width:50%;
+transition:0.3s;
+}
+
+/* OVERLAY */
+
+#overlay{
+position:fixed;
+inset:0;
+background:black;
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:999;
+}
+
+/* SAMURAI */
+
+#samuraiBG{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+
+background-image:url("assets/samurai.png");
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+
+opacity:0.35;
+animation:samuraiZoom 14s ease infinite alternate;
+}
+
+@keyframes samuraiZoom{
+0%{transform:scale(1)}
+100%{transform:scale(1.15)}
+}
+
+@keyframes victoryZoom{
+
+0%{
+opacity:0;
+transform:scale(0.6);
+}
+
+60%{
+opacity:1;
+transform:scale(1.15);
+}
+
+100%{
+transform:scale(1);
+}
+
+}
+
+.victoryText{
+animation:victoryZoom 1.2s ease-out forwards;
+}
+
+.victoryWinner{
+animation:victoryZoom 1.2s ease-out forwards;
+animation-delay:0.8s;
+opacity:0;
+}
+
+@keyframes screenShake{
+
+0%{transform:translate(0,0)}
+25%{transform:translate(-6px,4px)}
+50%{transform:translate(6px,-4px)}
+75%{transform:translate(-4px,3px)}
+100%{transform:translate(0,0)}
+
+}
+
+/* CENTER MENU */
+
+.centerMenu{
+position:relative;
+z-index:2;
+display:flex;
+flex-direction:column;
+gap:20px;
+align-items:center;
+}
+
+.nameInput{
+font-size:26px;
+padding:10px;
+text-align:center;
+background:black;
+color:white;
+border:2px solid white;
+border-radius:10px;
+text-transform:uppercase;
+font-family:'Orbitron',sans-serif;
+}
+
+.startButton{
+font-size:40px;
+padding:20px 60px;
+background:black;
+color:white;
+border:2px solid white;
+border-radius:20px;
+}
+
+/* LEFT MENU */
+
+.menuLeft{
+position:absolute;
+left:30px;
+top:160px;
+display:flex;
+flex-direction:column;
+gap:10px;
+z-index:2;
+}
+
+.menuLeft button{
+font-size:18px;
+padding:8px 16px;
+border:2px solid white;
+border-radius:10px;
+background:black;
+color:white;
+}
+
+.menuTitle{
+font-size:16px;
+opacity:0.7;
+margin-top:10px;
+}
+
+.selected{
+background:white !important;
+color:black !important;
+}
+
+/* COUNTDOWN */
+
+.countdown{
+font-size:120px;
+}
+
+/* TÄLLÄ POISTETAAN PISTEET NÄKYVISTÄ, PALAUTA JOS HALUAT TAKAISIN */
+.score{
+display:none;
+}
+
+/* VICTORY */
+
+.victoryText{
+font-size:80px;
+}
+
+.victoryWinner{
+font-size:70px;
+margin-top:30px;
+}
+
+.wrongFlash{
+
+animation:screenShake 0.25s;
+
+background:#ff4040 !important;
+color:white !important;
+
+}
+
+.keyGrid{
+display:flex;
+gap:20px;
+}
+
+.keyColumn{
+display:flex;
+flex-direction:column;
+gap:8px;
+}
+
+.keyBox{
+width:50px;
+text-align:center;
+}
+
+.keyGrid{
+display:flex;
+gap:16px;
+}
+
+.keyGroup{
+border:2px solid white;
+border-radius:8px;
+padding:6px 10px;
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:6px;
+font-size:14px;
+width:30px;
+}
+
+.redKeys{
+color:#e0001a;
+}
+  
+  /* MOBILE ROTATE */
+
+/* @media (orientation:portrait){
+
+body::before{
+content:"KÄÄNNÄ LAITE VAAKATILAAN";
+position:fixed;
+inset:0;
+background:black;
+color:white;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:28px;
+text-align:center;
+z-index:5000;
+padding:40px;
+}
+
+}
+*/
+  
+</style>
+</head>
+
+<body>
+
+<a href="../../index.html" class="homeButton">KOTI</a>
+
+<a href="#" class="homeButton musicButton" onclick="toggleMusic()" id="musicBtn">
+MUSIIKKI ON
+</a>
+
+<div class="levelButton" id="levelLabel">
+KERTOLASKU<br>VAIKEA
+</div>
+
+
+<div class="keyPanel" id="keyPanel" style="display:none;">
+
+<div class="keyTitle">NÄPPÄIMET</div>
+
+<div class="keyGrid">
+
+<div class="keyGroup whiteKeys">
+<div>A</div>
+<div>S</div>
+<div>D</div>
+</div>
+
+<div class="keyGroup redKeys">
+<div>J</div>
+<div>K</div>
+<div>L</div>
+</div>
+
+</div>
+
+</div>
+
+
+
+<div class="centerQuestion" id="question"></div>
+
+<img id="ninja" src="assets/ninja.jpg">
+
+<div id="duelBar">
+<div id="barWhite"></div>
+<div id="barRed"></div>
+</div>
+
+<div id="overlay">
+
+<div class="gameGuide">
+
+MITTELE ÄLYN MIEKALLA<br><br>
+
+1) VALITSE ASEESI + − × TAI :<br>
+2) VALITSE TASO<br>
+3) PELAA NÄYTÖLLÄ TAI NÄPPÄIMILLÄ<br>
+4) ENTER = PALAA ALOITUSNÄYTTÖÖN<br>
+5) VÄÄRÄ VASTAUS = 1 SEK SAKKO!!!<br><br>
+
+PARAS VOITTAKOON!
+
+</div>
+
+<div id="samuraiBG"></div>
+
+<div class="menuLeft">
+
+<div class="menuTitle">LASKU</div>
+
+<button onclick="setMode(this,'+')">+</button>
+<button onclick="setMode(this,'-')">−</button>
+<button onclick="setMode(this,'*')">×</button>
+<button onclick="setMode(this,'/')">÷</button>
+
+<div class="menuTitle">TASO</div>
+
+<button onclick="setDifficulty(this,'easy')">HELPPO</button>
+<button onclick="setDifficulty(this,'normal')">NORMAALI</button>
+<button onclick="setDifficulty(this,'hard')">VAIKEA</button>
+
+</div>
+
+<div class="centerMenu">
+
+<input id="nameInputA" class="nameInput" placeholder="PELAAJA 1" maxlength="6">
+<input id="nameInputB" class="nameInput" placeholder="PELAAJA 2" maxlength="6">
+
+<button onclick="startCountdown()" class="startButton">ALOITA</button>
+</div>
+<button onclick="toggleFullscreen()" class="fullscreenButton" id="fullscreenBtn">
+KOKO NÄYTTÖ ON
+</button>
+
+
+
+</div>
+
+<div class="arena">
+
+<div class="player leftPlayer">
+<div class="playerName" id="nameA">Pelaaja 1</div>
+<div class="score" id="scoreA">0</div>
+<div class="buttons" id="buttonsA"></div>
+</div>
+
+<div class="player rightPlayer">
+<div class="playerName" id="nameB">Pelaaja 2</div>
+<div class="score" id="scoreB">0</div>
+<div class="buttons" id="buttonsB"></div>
+</div>
+
+</div>
+
+<audio id="winSound" src="assets/arigatowin.mp3"></audio>
+<audio id="scoreSoundA" src="assets/miekka1.wav"></audio>
+<audio id="scoreSoundB" src="assets/miekka2.wav"></audio>
+<audio id="bip" src="../../assets/audio/bip.mp3"></audio>
+<audio id="goSound" src="assets/go.mp3"></audio>
+<audio id="music" src="assets/duelmusa.mp3" loop></audio>
+<audio id="ouchBlack" src="assets/ouchmusta.mp3"></audio>
+<audio id="ouchWhite" src="assets/ouchvalk.mp3"></audio>
+
+<script>
+let scoreDiff = 0
+window.addEventListener("load",()=>{
+let music=document.getElementById("music")
+music.volume=0.25
+music.play().catch(()=>{})
+document.getElementById("nameInputA").focus()
+})
+
+function toggleMusic(){
+let music=document.getElementById("music")
+let btn=document.getElementById("musicBtn")
+if(music.paused){
+music.play()
+btn.innerText="MUSIIKKI ON"
+}else{
+music.pause()
+btn.innerText="MUSIIKKI OFF"
+}
+}
+
+let mode="*"
+let difficulty="hard"
+const modeText={
+"+":"YHTEENLASKU",
+"-":"VÄHENNYSLASKU",
+"*":"KERTOLASKU",
+"/":"JAKOLASKU"
+}
+
+const diffText={
+easy:"HELPPO",
+normal:"NORMAALI",
+hard:"VAIKEA"
+}
+
+let scoreA=0
+let scoreB=0
+let duelPosition=10
+let gameActive=false
+let answered=false
+let lockA=false
+let lockB=false
+
+let a,b,correctAnswer
+
+function toggleFullscreen(){
+
+let btn=document.getElementById("fullscreenBtn")
+
+if(!document.fullscreenElement){
+
+document.documentElement.requestFullscreen()
+
+btn.innerText="POISTU KOKO NÄYTÖSTÄ"
+
+}else{
+
+document.exitFullscreen()
+
+btn.innerText="KOKO NÄYTTÖ ON"
+
+}
+
+}
+
+function setMode(btn,m){
+
+mode=m
+
+document.querySelectorAll(".menuLeft button").forEach(b=>{
+if(["+","−","×","÷"].includes(b.innerText)) b.classList.remove("selected")
+})
+
+btn.classList.add("selected")
+
+}
+
+function setDifficulty(btn,d){
+
+difficulty=d
+
+document.querySelectorAll(".menuLeft button").forEach(b=>{
+if(["HELPPO","NORMAALI","VAIKEA"].includes(b.innerText)) b.classList.remove("selected")
+})
+
+btn.classList.add("selected")
+
+}
+
+function startCountdown(){
+duelPosition = 10
+
+
+document.getElementById("keyPanel").style.display="none"
+scoreA = 0
+scoreB = 0
+scoreDiff = 0
+updateScores()
+updateBar()
+
+gameActive=false
+answered=false
+
+let nameA=document.getElementById("nameInputA").value.trim().toUpperCase()
+let nameB=document.getElementById("nameInputB").value.trim().toUpperCase()
+
+if(!nameA||!nameB){
+alert("Anna nimet")
+return
+}
+
+document.getElementById("nameA").innerText=nameA
+document.getElementById("nameB").innerText=nameB
+
+document.getElementById("levelLabel").innerHTML =
+modeText[mode] + "<br>" + diffText[difficulty]
+document.getElementById("keyPanel").style.display="none"
+
+let overlay=document.getElementById("overlay")
+
+let count=3
+
+overlay.innerHTML=`
+<div id="samuraiBG"></div>
+<div class="countdown">3</div>
+`
+play("bip")
+
+let timer=setInterval(()=>{
+
+count--
+
+if(count>0){
+overlay.innerHTML=`
+<div id="samuraiBG"></div>
+<div class="countdown">${count}</div>
+`
+play("bip")
+}
+
+else if(count===0){
+overlay.innerHTML=`
+<div id="samuraiBG"></div>
+<div class="countdown">GO!</div>
+`
+play("goSound")
+}
+
+else{
+
+clearInterval(timer)
+overlay.style.display="none"
+
+document.getElementById("levelLabel").style.display="block"
+document.getElementById("keyPanel").style.display="block"
+gameActive=true
+
+
+  
+updateBar()
+newQuestion()
+
+}
+
+},1000)
+
+}
+
+function play(id){
+let s=document.getElementById(id)
+if(!s)return
+s.pause()
+s.currentTime=0
+s.play().catch(()=>{})
+}
+
+function rand(min,max){
+return Math.floor(Math.random()*(max-min+1))+min
+}
+
+function backToMenu(){
+
+document.getElementById("levelLabel").style.display="none"
+document.getElementById("keyPanel").style.display="none"
+
+document.querySelectorAll(".homeButton").forEach(el=>{
+el.style.display="block"
+})
+
+document.querySelector(".musicButton").style.display="block"
+
+let nameA=document.getElementById("nameA").innerText
+let nameB=document.getElementById("nameB").innerText
+
+
+let overlay=document.getElementById("overlay")
+
+overlay.style.display="flex"
+
+overlay.innerHTML=`
+
+<div id="samuraiBG"></div>
+
+<div class="menuLeft">
+
+<div class="menuTitle">LASKU</div>
+
+<button onclick="setMode(this,'+')">+</button>
+<button onclick="setMode(this,'-')">−</button>
+<button onclick="setMode(this,'*')">×</button>
+<button onclick="setMode(this,'/')">÷</button>
+
+<div class="menuTitle">TASO</div>
+
+<button onclick="setDifficulty(this,'easy')">HELPPO</button>
+<button onclick="setDifficulty(this,'normal')">NORMAALI</button>
+<button onclick="setDifficulty(this,'hard')">VAIKEA</button>
+
+</div>
+
+<div class="centerMenu">
+
+<input id="nameInputA" class="nameInput" placeholder="PELAAJA 1" maxlength="6" value="${nameA}">
+<input id="nameInputB" class="nameInput" placeholder="PELAAJA 2" maxlength="6" value="${nameB}">
+
+<button onclick="startCountdown()" class="startButton">
+ALOITA
+</button>
+
+</div>
+`
+
+gameActive=false
+answered=false
+
+}
+  
+function generateQuestion(){
+
+if(mode==="*"){
+
+let tables
+
+if(difficulty==="easy") tables=[1,2,5,10]
+if(difficulty==="normal") tables=[1,2,3,4,5,10]
+if(difficulty==="hard") tables=[1,2,3,4,5,6,7,8,9,10]
+
+a = tables[rand(0, tables.length-1)]
+b = rand(1,10)
+
+correctAnswer = a*b
+
+}
+
+if(mode==="+"){
+let max=10
+if(difficulty==="normal") max=20
+if(difficulty==="hard") max=50
+a=rand(1,max)
+b=rand(1,max)
+correctAnswer=a+b
+}
+
+if(mode==="-" ){
+let max=10
+if(difficulty==="normal") max=20
+if(difficulty==="hard") max=50
+a=rand(1,max)
+b=rand(1,max)
+if(b>a)[a,b]=[b,a]
+correctAnswer=a-b
+}
+if(mode==="/"){
+
+let tables
+let maxResult
+
+if(difficulty==="easy"){
+tables=[1,2,5,10]
+maxResult=10
+}
+
+if(difficulty==="normal"){
+tables=[1,2,3,4,5,10]
+maxResult=20
+}
+
+if(difficulty==="hard"){
+tables=[1,2,3,4,5,6,7,8,9,10]
+maxResult=40
+}
+
+b = tables[rand(0, tables.length-1)]   // jakaja
+correctAnswer = rand(1,maxResult)      // tulos
+a = correctAnswer * b                  // jaettava
+
+}
+}
+
+function newQuestion(){
+
+answered=false
+generateQuestion()
+
+let symbol
+
+if(mode === "*") symbol = "×"
+else if(mode === "/") symbol = ":"
+else if(mode === "-") symbol = "−"
+else symbol = "+"
+document.getElementById("question").innerText=a+" "+symbol+" "+b
+
+let answers=[correctAnswer]
+
+while(answers.length<3){
+let wrong=correctAnswer+rand(-10,10)
+if(wrong>0&&!answers.includes(wrong))
+answers.push(wrong)
+}
+
+answers.sort(()=>Math.random()-0.5)
+
+createButtons("buttonsA",answers,"A")
+createButtons("buttonsB",answers,"B")
+
+}
+
+function createButtons(id,answers,player){
+
+let container=document.getElementById(id)
+container.innerHTML=""
+
+answers.forEach(ans=>{
+
+let btn=document.createElement("button")
+btn.innerText=ans
+btn.onclick=()=>choose(player,ans)
+
+container.appendChild(btn)
+
+})
+
+}
+
+function choose(player,value){
+
+
+if(!gameActive) return
+if(player==="A" && lockA) return
+if(player==="B" && lockB) return
+
+if(value === correctAnswer){
+
+if(answered) return
+  answered = true
+
+if(player==="A"){
+duelPosition++
+play("scoreSoundA")
+}
+else{
+duelPosition--
+play("scoreSoundB")
+}
+
+}
+else{
+
+if(player==="A"){
+duelPosition--
+play("ouchWhite")
+flashButtons("buttonsA")
+lockA=true
+setTimeout(()=>{lockA=false},1500)
+}
+
+else{
+duelPosition++
+play("ouchBlack")
+flashButtons("buttonsB")
+lockB=true
+setTimeout(()=>{lockB=false},1500)
+}
+}
+
+duelPosition=Math.max(0,Math.min(20,duelPosition))
+updateBar()
+
+if(duelPosition >= 20){
+endGame("A")
+return
+}
+
+if(duelPosition <= 0){
+endGame("B")
+return
+}
+
+if(answered){
+newQuestion()
+}
+
+}
+
+function updateScores(){
+document.getElementById("scoreA").innerText=scoreA
+document.getElementById("scoreB").innerText=scoreB
+}
+
+function updateBar(){
+
+duelPosition = Math.max(0, Math.min(20, duelPosition))
+
+let percent = duelPosition / 20 * 100
+
+document.getElementById("barWhite").style.width = percent + "%"
+document.getElementById("barRed").style.width = (100-percent) + "%"
+
+}
+
+function endGame(winner){
+
+gameActive=false
+
+let overlay=document.getElementById("overlay")
+
+let name=winner==="A"
+?document.getElementById("nameA").innerText
+:document.getElementById("nameB").innerText
+
+overlay.style.display="flex"
+
+overlay.innerHTML=`
+
+<div style="
+position:absolute;
+inset:0;
+background:url('assets/samurai.png') center/cover no-repeat;
+opacity:0.4;
+"></div>
+
+<div style="
+position:relative;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+height:100%;
+text-align:center;
+">
+
+<div style="
+font-size:100px;
+letter-spacing:6px;
+margin-bottom:40px;
+">
+VOITTO
+</div>
+
+<div style="
+font-size:80px;
+color:#ffd700;
+">
+${name}
+</div>
+
+<div style="
+font-size:60px;
+margin-top:20px;
+">
+ON MESTARI
+</div>
+
+</div>
+`
+
+play("winSound")
+
+setTimeout(()=>{
+backToMenu()
+},9000)
+
+}
+document.addEventListener("keydown", function(e){
+
+if(e.key === "Enter"){
+backToMenu()
+return
+}
+
+if(e.key==="Escape"){
+
+if(!gameActive) return
+
+gameActive=false
+backToMenu()
+
+return
+}
+let key = e.key.toLowerCase()
+
+// pelaaja A
+if(key==="a") pressButton("buttonsA",0)
+if(key==="s") pressButton("buttonsA",1)
+if(key==="d") pressButton("buttonsA",2)
+
+// pelaaja B
+if(key==="j") pressButton("buttonsB",0)
+if(key==="k") pressButton("buttonsB",1)
+if(key==="l") pressButton("buttonsB",2)
+
+})
+
+function pressButton(container,id){
+
+let buttons=document.getElementById(container).children
+
+if(buttons[id]){
+buttons[id].click()
+}
+}
+
+
+function flashButtons(container){
+
+let buttons=document.getElementById(container).children
+
+for(let b of buttons){
+
+b.classList.add("wrongFlash")
+
+setTimeout(()=>{
+b.classList.remove("wrongFlash")
+},250)
+
+}
+
+}
+
+
+  
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
