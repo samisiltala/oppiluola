@@ -17,19 +17,16 @@
   const stages = [
     {
       title: "Pääilmansuunnat",
-      hint: "Pohjoinen on ylhäällä, itä oikealla, etelä alhaalla ja länsi vasemmalla.",
       active: ["N", "E", "S", "W"],
       fixed: []
     },
     {
       title: "Väli-ilmansuunnat",
-      hint: "Väli-ilmansuunta löytyy aina kahden pääilmansuunnan välistä.",
       active: ["NE", "SE", "SW", "NW"],
       fixed: ["N", "E", "S", "W"]
     },
     {
       title: "Koko kompassi",
-      hint: "Nyt kaikki kahdeksan suuntaa ovat mukana. Kokoa kompassi ilman apuja.",
       active: ["N", "NE", "E", "SE", "S", "SW", "W", "NW"],
       fixed: []
     }
@@ -59,6 +56,30 @@
   function showView(id) {
     views.forEach((viewId) => { $(viewId).hidden = viewId !== id; });
     window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  function enterPlayMode() {
+    document.body.classList.add("is-playing");
+    if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+      try {
+        const request = document.documentElement.requestFullscreen();
+        if (request && typeof request.catch === "function") request.catch(() => {});
+      } catch (error) {
+        // The layout still fills the viewport when browser fullscreen is unavailable.
+      }
+    }
+  }
+
+  function leavePlayMode() {
+    document.body.classList.remove("is-playing");
+    if (document.fullscreenElement && document.exitFullscreen) {
+      try {
+        const exit = document.exitFullscreen();
+        if (exit && typeof exit.catch === "function") exit.catch(() => {});
+      } catch (error) {
+        // A browser may already have left fullscreen.
+      }
+    }
   }
 
   function delay(ms) {
@@ -101,6 +122,7 @@
   }
 
   function startAdventure() {
+    enterPlayMode();
     isAdventureRun = true;
     compassScore = 0;
     simonAdventure = true;
@@ -110,6 +132,7 @@
   }
 
   function openCompass() {
+    enterPlayMode();
     isAdventureRun = false;
     compassScore = 0;
     startCompass();
@@ -145,7 +168,6 @@
   function renderCompassStage() {
     const stage = stages[compassStage];
     $("compass-stage-title").textContent = stage.title;
-    $("compass-stage-hint").textContent = stage.hint;
     $("compass-feedback").textContent = "Valitse laatta ja paina kompassista oikeaa kohtaa. Voit myös raahata laatan paikalleen.";
     $("next-compass-stage").hidden = true;
     $("placed-count").textContent = placed.size + " / " + (stage.active.length + stage.fixed.length) + " oikein";
@@ -154,7 +176,7 @@
     const slotKeys = ["NW", "N", "NE", "W", "CENTER", "E", "SW", "S", "SE"];
     $("compass-board").innerHTML = slotKeys.map((key) => {
       if (key === "CENTER") {
-        return '<div class="compass-face" aria-hidden="true"><span class="face-ring"></span><span class="face-rose"></span><span class="face-pin"></span></div>';
+        return '<div class="compass-face" aria-hidden="true"><img src="images/kompassi-antiikki.svg" alt=""></div>';
       }
       const direction = byKey[key];
       if (!direction) return '<div class="board-empty" aria-hidden="true"></div>';
@@ -264,6 +286,7 @@
   }
 
   function openSimonSetup() {
+    enterPlayMode();
     simonAdventure = false;
     showView("simon-view");
     $("simon-setup").hidden = false;
@@ -420,6 +443,7 @@
     runToken += 1;
     simonPhase = "idle";
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    leavePlayMode();
     $("puzzle-layout").hidden = false;
     $("compass-success").hidden = true;
     $("simon-setup").hidden = false;
