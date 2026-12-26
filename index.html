@@ -392,6 +392,30 @@ transform:translateX(-50%) scale(1.08);
 100%{transform:translateX(-50%) rotate(-6deg);}
 }
 
+
+/* SANARAJA – uusi seikkailupeli */
+.sanaraja-launch{
+  position:absolute; top:25%; right:6%; width:190px; padding:15px 14px;
+  box-sizing:border-box; display:flex; flex-direction:column; align-items:center; gap:5px;
+  color:#fff1c8; text-decoration:none; font-family:'Cinzel',serif; font-size:17px;
+  font-weight:700; letter-spacing:1px; line-height:1.25;
+  background:linear-gradient(145deg,rgba(8,38,61,.96),rgba(17,79,91,.94));
+  border:2px solid #dcb35c; border-radius:16px;
+  box-shadow:0 0 18px rgba(255,198,88,.35), inset 0 0 12px rgba(255,233,165,.12);
+  transition:transform .25s ease, box-shadow .25s ease; z-index:4;
+}
+.sanaraja-launch:hover{
+  transform:translateY(-5px) scale(1.04);
+  box-shadow:0 0 28px rgba(255,208,112,.65), inset 0 0 15px rgba(255,233,165,.2);
+}
+.sanaraja-launch-icon{font-size:30px;line-height:1}
+.sanaraja-launch small{font-family:'MedievalSharp',serif;font-size:12px;color:#e7d6a5;font-weight:400;letter-spacing:0}
+@media(max-width:700px){
+  .sanaraja-launch{top:19%;right:50%;transform:translateX(50%);width:170px;padding:9px 10px;font-size:14px;gap:3px}
+  .sanaraja-launch:hover{transform:translateX(50%) translateY(-3px) scale(1.03)}
+  .sanaraja-launch-icon{font-size:24px}
+}
+
 </style>
 
 </head>
@@ -438,6 +462,12 @@ transform:translateX(-50%) scale(1.08);
 
 <a href="games/sanaluola/" class="treasure scroll">
 <img src="assets/portal/kaaro.png">
+</a>
+
+<a href="games/sanaraja/" class="sanaraja-launch" aria-label="Avaa Sanaraja – Kipinä etsii Säihkettä">
+  <span class="sanaraja-launch-icon" aria-hidden="true">🐉</span>
+  <span>SANARAJA</span>
+  <small>Kipinän seikkailu</small>
 </a>
 
 

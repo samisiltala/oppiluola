@@ -11,9 +11,10 @@ Oppiluolan etusivu ja selainpelit.
 - `games/kertotaulu/` – Kertotaulukisa ja sen omat resurssit.
 - `games/ristinolla/` – Ristinolla.
 - `games/sanaluola/` – Sanaluola, sen data, äänet ja PWA-tiedostot.
+- `games/sanaraja/` – Sanaraja, Kipinä etsii Säihkettä.
 - `development/` – testiversiot, jotka eivät kuulu etusivun pelivalikoimaan.
 - `source/` ja `uskonkirjat/` – erilliset aineisto- ja lähdekansiot.
 
-Vanhoista juuritason peliosoitteista on jätetty uudelleenohjaukset vanhojen linkkien ja kirjanmerkkien tueksi.
+Vanhoista juuritason peli-URL-osoitteista on jätetty uudelleenohjaukset vanhojen linkkien ja kirjanmerkkien tueksi.
 
-Sanarajalle voidaan lisätä oma hakemisto `games/sanaraja/`, kun sen tiedostot liitetään tähän repositorioon.
+Sanarajan koodit ja lausepankki ovat omassa kansiossaan. Pelin kuvat ja taustamusiikki lisätään erillisestä resurssipaketista ennen julkaisemista.

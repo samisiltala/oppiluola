@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102c36">
+  <title>Sanaraja – Kipinä etsii Säihkettä</title>
+  <link rel="stylesheet" href="style.css?v=2.7">
+</head>
+<body>
+  <section id="intro-screen" class="intro-screen" aria-labelledby="intro-title">
+    <div class="intro-backdrop" aria-hidden="true"></div>
+
+    <div class="intro-container">
+      <header class="intro-topbar">
+        <div class="intro-brand">
+          <span class="intro-brand-mark" aria-hidden="true">✦</span>
+          <span>SANARAJA</span>
+        </div>
+        <div class="intro-top-actions">
+          <span class="intro-edition">KIELELLÄ SEIKKAILUUN</span>
+          <button id="intro-music-toggle" class="fullscreen-button music-toggle" type="button"
+                  aria-label="Musiikki päälle" aria-pressed="false" title="Musiikki päälle">
+            <span class="music-icon" aria-hidden="true">♫</span>
+            <span class="music-label">Musiikki päälle</span>
+          </button>
+          <button id="fullscreen-toggle" class="fullscreen-button" type="button"
+                  aria-label="Näytä koko näytöllä" aria-pressed="false" title="Näytä koko näytöllä">
+            <span class="fullscreen-icon" aria-hidden="true">⛶</span>
+            <span class="fullscreen-label">Koko näytölle</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="intro-main">
+        <div class="intro-copy">
+          <p class="intro-eyebrow"><span></span> KUUSI MAAILMAA · KADONNUT YSTÄVÄ</p>
+          <h1 id="intro-title">Kipinä <em>etsii Säihkettä</em></h1>
+          <p class="intro-lead">Auta Kipinää löytämään paras ystävänsä.</p>
+
+          <article class="story-card" aria-labelledby="story-heading">
+            <div class="story-card-heading">
+              <span class="story-chapter">ALKUTARINA</span>
+              <span class="story-rule"></span>
+            </div>
+            <h2 id="story-heading">Eräänä aamuna Säihke oli poissa.</h2>
+            <p class="story-text">
+              Unohdetun metsän reunassa asui kaksi pientä lohikäärmettä: sininen Kipinä ja kultainen Säihke.
+              He olivat parhaat ystävät. He leikkivät, tutkivat metsää ja lensivät yhdessä korkealle.
+            </p>
+            <p class="story-text">
+              Eräänä aamuna Säihke ei tullut tapaamispaikalle. Häntä ei löytynyt mistään.
+              Vain pieni kultainen
+              <button class="inline-word" type="button" data-open-glossary="suomu" aria-expanded="false" aria-controls="glossary-card">suomu</button>
+              ja vanha kartta olivat jääneet jäljelle. Kartassa oli kuusi salaperäistä paikkaa.
+            </p>
+            <p class="story-question">Autatko Kipinää löytämään Säihkeen?</p>
+
+            <div id="glossary-card" class="glossary-card" hidden>
+              <div class="glossary-topline">
+                <span class="glossary-label">SANASELITYS</span>
+                <button id="close-glossary" class="glossary-close" type="button" aria-label="Sulje sanaselitys">×</button>
+              </div>
+              <h3>Suomu</h3>
+              <p>Suomu on pieni, kova levy, joka peittää esimerkiksi kalan ihoa. Lohikäärmeen suomut ovat kuin pieniä suojapanssareita.</p>
+              <button id="speak-word" class="word-audio-button" type="button">▶ Kuuntele sanaselitys</button>
+            </div>
+
+            <div class="story-actions">
+              <button id="listen-story" class="listen-button" type="button">
+                <span class="listen-icon" aria-hidden="true">▶</span>
+                <span>Kuuntele tarina</span>
+              </button>
+              <button id="stop-story" class="stop-button" type="button" hidden>Pysäytä ääni</button>
+            </div>
+            <p id="speech-note" class="speech-note" aria-live="polite"></p>
+          </article>
+
+          <button id="start-adventure" class="start-adventure" type="button">
+            <span>Aloita seikkailu</span><span class="start-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </main>
+
+      <footer class="intro-footer">
+        <span>ETSI SANAT. SEURAA JÄLKIÄ. LÖYDÄ SÄIHKE.</span>
+        <span>SEIKKAILU ALKAA SINUSTA</span>
+      </footer>
+    </div>
+  </section>
+
+  <main id="game-screen" class="game-screen" hidden>
+    <button id="game-music-toggle" class="fullscreen-button game-music-button music-toggle"
+          type="button" aria-label="Musiikki päälle" aria-pressed="false" title="Musiikki päälle">
+      <span class="music-icon" aria-hidden="true">♫</span>
+      <span class="music-label">Musiikki päälle</span>
+    </button>
+    <button id="game-fullscreen-toggle" class="fullscreen-button game-fullscreen-button"
+            type="button" aria-label="Näytä koko näytöllä" aria-pressed="false"
+            title="Näytä koko näytöllä">
+      <span class="fullscreen-icon" aria-hidden="true">⛶</span>
+      <span class="fullscreen-label">Koko näytölle</span>
+    </button>
+
+    <div id="score-hud" class="score-hud" aria-live="polite" aria-label="Kokonaispisteet">
+      <span class="score-hud-symbol" aria-hidden="true">✦</span>
+      <span class="score-hud-label">PISTEET</span>
+      <strong id="score-total">0</strong>
+      <span id="score-reward" class="score-reward" aria-hidden="true"></span>
+    </div>
+
+    <div class="game-stage">
+      <aside class="character-side" aria-label="Kipinä-seuralainen">
+        <img class="character-portrait" src="images/kipina-avatar.webp" alt="Kipinä-lohikäärme">
+        <div id="feedback" class="speech-bubble" role="status" aria-live="polite" hidden>
+          <span class="speaker-name">KIPINÄ</span>
+          <p id="feedback-message"></p>
+        </div>
+      </aside>
+
+      <div class="play-column">
+        <section class="sentence-panel" aria-labelledby="task-title">
+          <h2 id="task-title" class="visually-hidden">Etsi sanojen väliset rajat</h2>
+
+          <div id="progress-gems" class="progress-gems" role="img"
+               aria-label="Tason eteneminen: 0 / 5">
+            <span class="progress-gem" aria-hidden="true">
+              <svg viewBox="0 0 44 52"><polygon points="22,2 40,15 32,43 22,50 12,43 4,15"/><polyline points="4,15 22,18 40,15"/><polyline points="12,43 22,18 32,43"/><line x1="22" y1="2" x2="22" y2="18"/></svg>
+            </span>
+            <span class="progress-gem" aria-hidden="true">
+              <svg viewBox="0 0 44 52"><polygon points="22,2 40,15 32,43 22,50 12,43 4,15"/><polyline points="4,15 22,18 40,15"/><polyline points="12,43 22,18 32,43"/><line x1="22" y1="2" x2="22" y2="18"/></svg>
+            </span>
+            <span class="progress-gem" aria-hidden="true">
+              <svg viewBox="0 0 44 52"><polygon points="22,2 40,15 32,43 22,50 12,43 4,15"/><polyline points="4,15 22,18 40,15"/><polyline points="12,43 22,18 32,43"/><line x1="22" y1="2" x2="22" y2="18"/></svg>
+            </span>
+            <span class="progress-gem" aria-hidden="true">
+              <svg viewBox="0 0 44 52"><polygon points="22,2 40,15 32,43 22,50 12,43 4,15"/><polyline points="4,15 22,18 40,15"/><polyline points="12,43 22,18 32,43"/><line x1="22" y1="2" x2="22" y2="18"/></svg>
+            </span>
+            <span class="progress-gem" aria-hidden="true">
+              <svg viewBox="0 0 44 52"><polygon points="22,2 40,15 32,43 22,50 12,43 4,15"/><polyline points="4,15 22,18 40,15"/><polyline points="12,43 22,18 32,43"/><line x1="22" y1="2" x2="22" y2="18"/></svg>
+            </span>
+          </div>
+
+          <div class="sentence-topline"><span>LAUSE</span></div>
+          <div id="sentence" class="sentence" aria-label="Yhteen kirjoitettu lause"></div>
+          <p class="sentence-help">Napauta kirjainten väliä lisätäksesi sanarajan.</p>
+        </section>
+
+        <div class="game-actions">
+          <button id="check-button" class="button button-primary" type="button">Tarkista</button>
+          <button id="next-button" class="button button-primary" type="button" hidden>Seuraava lause →</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="transition-overlay" class="transition-overlay" hidden>
+      <section id="transition-question" class="transition-question" aria-labelledby="transition-heading">
+        <p class="transition-kicker">SEIKKAILU JATKUU</p>
+        <h3 id="transition-heading">Uusi vihje löytyi</h3>
+        <p id="transition-story" class="transition-story"></p>
+        <h4 id="transition-prompt" class="transition-prompt"></h4>
+        <div id="transition-options" class="transition-options"></div>
+        <button id="submit-transition-answer" class="button button-primary transition-submit" type="button" disabled>
+          Tarkista vastaus
+        </button>
+        <p id="transition-result" class="transition-result" role="status" aria-live="polite" hidden></p>
+        <button id="next-level-button" class="button button-primary next-level-button" type="button" hidden>
+          Siirry seuraavalle tasolle →
+        </button>
+      </section>
+    </div>
+
+
+    <div id="journey-map-overlay" class="journey-map-overlay" hidden
+         role="dialog" aria-modal="true" aria-labelledby="journey-map-title">
+      <div class="journey-map-stage">
+        <img class="journey-map-art" src="images/seikkailukartta.webp"
+             alt="Vanha kartta, johon on merkitty kuusi paikkaa ja niiden välinen kultainen reitti">
+        <div class="journey-map-vignette" aria-hidden="true"></div>
+        <header class="journey-map-heading">
+          <p>SEIKKAILUKARTTA</p>
+          <h2 id="journey-map-title">Matka jatkuu</h2>
+          <div id="journey-map-caption" aria-live="polite">Kipinä etsii seuraavaa polkua.</div>
+        </header>
+        <div class="journey-stops" aria-hidden="true">
+          <div class="journey-stop" data-level="1" data-label="above" style="--x:11.1%;--y:42.8%">
+            <span class="journey-stop-number">1</span><span class="journey-stop-label">Unohdettu metsä</span>
+          </div>
+          <div class="journey-stop" data-level="2" data-label="below" style="--x:21.8%;--y:70.1%">
+            <span class="journey-stop-number">2</span><span class="journey-stop-label">Sumun satama</span>
+          </div>
+          <div class="journey-stop" data-level="3" data-label="above" style="--x:38.9%;--y:37.2%">
+            <span class="journey-stop-number">3</span><span class="journey-stop-label">Lohikäärmevuoret</span>
+          </div>
+          <div class="journey-stop" data-level="4" data-label="below" style="--x:56.7%;--y:51%">
+            <span class="journey-stop-number">4</span><span class="journey-stop-label">Salaisuuksien kirjasto</span>
+          </div>
+          <div class="journey-stop" data-level="5" data-label="below" style="--x:69.5%;--y:71.2%">
+            <span class="journey-stop-number">5</span><span class="journey-stop-label">Varjojen laakso</span>
+          </div>
+          <div class="journey-stop" data-level="6" data-label="above" style="--x:89.8%;--y:40.3%">
+            <span class="journey-stop-number">6</span><span class="journey-stop-label">Lohikäärmeen linna</span>
+          </div>
+        </div>
+        <div id="journey-dragon-marker" class="journey-dragon-marker" aria-hidden="true">
+          <span class="journey-dragon-glow"></span>
+          <img src="images/kipina-avatar.webp" alt="">
+        </div>
+        <div class="journey-map-footer" aria-hidden="true">
+          <span>KUUSI MAAILMAA</span><span class="journey-map-footer-star">✦</span><span>SÄIHKETTÄ ETSIMÄSSÄ</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="world-arrival-overlay" class="world-arrival-overlay" hidden
+         role="dialog" aria-modal="true" aria-labelledby="world-arrival-title">
+      <img id="world-arrival-image" class="world-arrival-image"
+           src="images/sumun-satama.webp" alt="Sumun sataman laituri, purjelaiva ja majakka">
+      <div class="world-arrival-shade" aria-hidden="true"></div>
+      <div class="world-arrival-content">
+        <p class="world-arrival-kicker">UUSI MAAILMA</p>
+        <h2 id="world-arrival-title">Sumun satama</h2>
+        <p id="world-arrival-description">Sumu peittää sataman. Lyhdyt näyttävät tietä laitureille.</p>
+        <button id="enter-world-button" class="button button-primary world-arrival-button" type="button">
+          Jatka matkaa →
+        </button>
+      </div>
+    </div>
+
+    <div id="finale-overlay" class="finale-overlay" hidden
+         role="dialog" aria-modal="true" aria-labelledby="finale-title">
+      <div class="finale-sparkles" aria-hidden="true">
+        <span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✦</span>
+        <span>✧</span><span>✦</span><span>✧</span><span>✦</span><span>✧</span>
+        <span>✦</span><span>✧</span>
+      </div>
+      <section class="finale-card">
+        <div class="finale-dragon-side" aria-label="Kipinä ja Säihke ovat jälleen yhdessä">
+          <div class="finale-dragon-aura" aria-hidden="true"></div>
+          <img id="finale-dragon" class="finale-dragon"
+               src="images/kipina-ja-saihke-yhdessa.webp" alt="Sininen Kipinä ja kultainen Säihke ovat jälleen yhdessä">
+          <div class="finale-medallion">
+            <span aria-hidden="true">✦</span>
+            <strong>YSTÄVYKSET YHDESSÄ</strong>
+            <span aria-hidden="true">✦</span>
+          </div>
+        </div>
+        <div class="finale-copy">
+          <p class="finale-kicker">SEIKKAILU ON PÄÄTTYNYT</p>
+          <h2 id="finale-title">Löysit Säihkeen!</h2>
+          <p class="finale-lead">Kipinä sai parhaan ystävänsä takaisin.</p>
+          <div id="finale-story" class="finale-story">
+            <p>Viimeinen vihje johdatti Kipinän Lohikäärmeen linnaan. Korkeimman tornin ikkunassa välähti kultainen valo.</p>
+            <p>Siellä oli Säihke! Kipinä lensi torniin niin nopeasti kuin pääsi. Ystävykset olivat viimein jälleen yhdessä.</p>
+            <p>”Etsin sinua kaikkialta!” Kipinä huudahti. ”Tiesin, että löydät minut!” Säihke vastasi.</p>
+            <p>Yhdessä he lensivät takaisin Unohdettuun metsään. Metsä täyttyi iloisesta laulusta, ja ystävykset lupasivat pysyä aina lähellä toisiaan.</p>
+            <p>Sinun avullasi Kipinä löysi Säihkeen. Ratkaisit kaikki tehtävät ja autoit kaksi ystävää jälleen yhteen. Hienosti tehty!</p>
+          </div>
+          <div class="finale-scoreline">
+            <span>KOKONAISPISTEET</span>
+            <strong id="finale-score">0</strong>
+          </div>
+          <p id="finale-audio-note" class="finale-audio-note" aria-live="polite"></p>
+          <div class="finale-actions">
+            <button id="finale-listen-button" class="button finale-listen-button" type="button">
+              ♫ Kuuntele lopputarina
+            </button>
+            <button id="restart-adventure-button" class="button button-primary finale-restart-button" type="button">
+              Seikkaile uudelleen ↻
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <audio id="background-music" src="audio/taustamusiikki.mp3"
+         autoplay loop preload="auto" aria-hidden="true"></audio>
+  <script src="game.js?v=2.7"></script>
+  <script src="intro.js?v=2.7"></script>
+</body>
+</html>
