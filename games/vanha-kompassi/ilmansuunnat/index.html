@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081b20">
+  <title>Ilmansuunnat – Vanha kompassi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=MedievalSharp&family=Crimson+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=1.0">
+</head>
+<body>
+  <header class="game-header">
+    <a class="header-back" href="../"><span aria-hidden="true">←</span> Vanha kompassi</a>
+    <div class="header-title"><span class="header-spark">✦</span> ILMANSUUNNAT</div>
+    <button id="voice-toggle" class="voice-toggle" type="button" aria-pressed="true" title="Puhe päällä">
+      <span aria-hidden="true">◖</span><span id="voice-label">Puhe päällä</span>
+    </button>
+  </header>
+
+  <main class="game-shell">
+    <section id="module-menu" class="view module-menu">
+      <div class="menu-heading">
+        <p class="eyebrow"><span></span> ETAPPI 1 / 3</p>
+        <h1>Ilmansuunnat</h1>
+        <p class="lead">Kompassi näyttää, missä päin maailma on. Opettele suunnat ja kokeile, kuinka hyvin ne pysyvät mielessäsi.</p>
+      </div>
+
+      <section id="adventure-intro" class="adventure-intro" hidden>
+        <div class="adventure-stamp">1</div>
+        <div>
+          <p class="eyebrow">SUUNNISTUSSEIKKAILU ALKAA</p>
+          <h2>Ensin on löydettävä oikea suunta.</h2>
+          <p>Kartanlukija on jättänyt sinulle vanhan kompassin. Kokoa sen ilmansuunnat ja testaa lopuksi muistisi. Kun selviät tästä etapista, olet valmis jatkamaan matkalle karttojen maailmaan.</p>
+        </div>
+        <button id="start-adventure" class="primary-button" type="button">Aloita ensimmäinen etappi <span aria-hidden="true">→</span></button>
+      </section>
+
+      <div id="standalone-options" class="mode-grid">
+        <article class="mode-card assembly-card">
+          <div class="mode-symbol compass-symbol" aria-hidden="true">
+            <img src="../../../assets/portal/vanha-kompassi.svg" alt="">
+          </div>
+          <div class="mode-copy">
+            <span class="mode-tag">OPETTELE</span>
+            <h2>Kokoa kompassi</h2>
+            <p>Aseta ilmansuuntien laatat oikeille paikoilleen. Aloitat neljästä pääilmansuunnasta ja kokoat lopuksi koko kompassin.</p>
+            <button id="open-compass" class="secondary-button" type="button">Aloita kokoaminen <span aria-hidden="true">→</span></button>
+          </div>
+        </article>
+        <article class="mode-card memory-card">
+          <div class="mode-symbol memory-symbol" aria-hidden="true">
+            <span>ITÄ</span><span>POHJOINEN</span><span>ETELÄ</span><span>LÄNSI</span>
+          </div>
+          <div class="mode-copy">
+            <span class="mode-tag">MUISTA JA TOISTA</span>
+            <h2>Suuntamuisti</h2>
+            <p>Kuuntele ja katso, mitkä laatat syttyvät. Toista sarja oikeassa järjestyksessä. Joka kierroksella sarja pitenee yhdellä.</p>
+            <button id="open-simon" class="secondary-button" type="button">Avaa muistipeli <span aria-hidden="true">→</span></button>
+          </div>
+        </article>
+      </div>
+      <p class="menu-footnote"><span aria-hidden="true">✦</span> Voit harjoitella samaa taitoa niin monta kertaa kuin haluat.</p>
+    </section>
+
+    <section id="compass-view" class="view play-view" hidden>
+      <div class="play-heading">
+        <div>
+          <p class="eyebrow">KOKOA KOMPASSI</p>
+          <h1 id="compass-stage-title">Pääilmansuunnat</h1>
+          <p id="compass-stage-hint" class="play-lead">Pohjoinen on ylhäällä, itä oikealla, etelä alhaalla ja länsi vasemmalla.</p>
+        </div>
+        <div class="score-pill"><span>PISTEET</span><strong id="compass-score">0</strong></div>
+      </div>
+
+      <div class="progress-track" aria-label="Kokoamisen vaiheet">
+        <span class="progress-step active" id="compass-progress-1">1 · Pääsuunnat</span>
+        <span class="progress-step" id="compass-progress-2">2 · Väli-ilmansuunnat</span>
+        <span class="progress-step" id="compass-progress-3">3 · Kaikki suunnat</span>
+      </div>
+
+      <div id="puzzle-layout" class="puzzle-layout">
+        <div class="board-panel">
+          <div class="board-label">KOMPASSIRUUSU</div>
+          <div id="compass-board" class="compass-board" aria-label="Kompassi, johon asetetaan ilmansuunnat"></div>
+        </div>
+        <aside class="tile-panel">
+          <div class="tile-panel-heading">
+            <span class="panel-ornament" aria-hidden="true">✦</span>
+            <div><h2>Suuntalaatat</h2><p>Valitse laatta ja sen paikka.</p></div>
+          </div>
+          <div id="tile-tray" class="tile-tray"></div>
+          <p id="compass-feedback" class="feedback" aria-live="polite">Valitse laatta ja paina kompassista oikeaa kohtaa.</p>
+          <div class="tile-panel-bottom">
+            <span id="placed-count">0 / 4 oikein</span>
+            <button id="next-compass-stage" class="primary-button" type="button" hidden>Seuraava vaihe <span aria-hidden="true">→</span></button>
+          </div>
+        </aside>
+      </div>
+
+      <section id="compass-success" class="success-panel" hidden>
+        <div class="success-seal" aria-hidden="true">✦</div>
+        <p class="eyebrow">KOMPASSI ON VALMIS</p>
+        <h2>Osaat löytää suunnat!</h2>
+        <p id="compass-success-copy">Hienosti tehty. Nyt voit kokeilla suuntia muistipelissä.</p>
+        <div class="success-actions">
+          <button id="compass-to-simon" class="primary-button" type="button">Siirry suuntamuistiin <span aria-hidden="true">→</span></button>
+          <button id="compass-back-menu" class="quiet-button" type="button">Takaisin valikkoon</button>
+        </div>
+      </section>
+    </section>
+
+    <section id="simon-view" class="view play-view" hidden>
+      <div class="play-heading">
+        <div>
+          <p class="eyebrow">SUUNTAMUISTI</p>
+          <h1>Kuuntele. Muista. Toista.</h1>
+          <p class="play-lead">Katso, mitkä suunnat syttyvät, ja toista sama järjestys painamalla laattoja.</p>
+        </div>
+        <div class="score-pill"><span>PISTEET</span><strong id="simon-score">0</strong></div>
+      </div>
+
+      <section id="simon-setup" class="simon-setup">
+        <div class="setup-copy">
+          <h2>Valitse harjoituksen vaikeus</h2>
+          <p>Aloita neljällä pääilmansuunnalla. Kun ne sujuvat, kokeile kaikkia kahdeksaa suuntaa.</p>
+        </div>
+        <div class="difficulty-options" role="group" aria-label="Ilmansuuntien määrä">
+          <button class="difficulty-button selected" type="button" data-count="4" aria-pressed="true">
+            <strong>4 suuntaa</strong><span>Pääilmansuunnat</span>
+          </button>
+          <button class="difficulty-button" type="button" data-count="8" aria-pressed="false">
+            <strong>8 suuntaa</strong><span>Kaikki ilmansuunnat</span>
+          </button>
+        </div>
+        <button id="start-simon" class="primary-button start-simon-button" type="button">Aloita muistipeli <span aria-hidden="true">→</span></button>
+      </section>
+
+      <section id="simon-stage" class="simon-stage" hidden>
+        <div class="simon-status-row">
+          <div class="round-pill">KIERROS <strong id="simon-round">1</strong></div>
+          <p id="simon-prompt" class="simon-prompt" aria-live="polite">Valmistaudu kuuntelemaan.</p>
+          <div class="best-pill">ENNÄTYS <strong id="simon-best">0</strong></div>
+        </div>
+        <div class="simon-board-wrap">
+          <div id="simon-board" class="simon-board" aria-label="Suuntamuistin kahdeksan ilmansuuntaa">
+            <button class="simon-pad pad-nw" type="button" data-direction="NW" aria-label="Luode">Luode</button>
+            <button class="simon-pad pad-n" type="button" data-direction="N" aria-label="Pohjoinen">Pohjoinen</button>
+            <button class="simon-pad pad-ne" type="button" data-direction="NE" aria-label="Koillinen">Koillinen</button>
+            <button class="simon-pad pad-w" type="button" data-direction="W" aria-label="Länsi">Länsi</button>
+            <div class="simon-center"><span class="center-star">✦</span><strong>KUUNTELE</strong><small>JA MUISTA</small></div>
+            <button class="simon-pad pad-e" type="button" data-direction="E" aria-label="Itä">Itä</button>
+            <button class="simon-pad pad-sw" type="button" data-direction="SW" aria-label="Lounas">Lounas</button>
+            <button class="simon-pad pad-s" type="button" data-direction="S" aria-label="Etelä">Etelä</button>
+            <button class="simon-pad pad-se" type="button" data-direction="SE" aria-label="Kaakko">Kaakko</button>
+          </div>
+        </div>
+        <p id="simon-feedback" class="simon-feedback" aria-live="polite">Odota, kunnes sarja on näytetty.</p>
+        <button id="restart-simon" class="quiet-button restart-button" type="button">Aloita alusta</button>
+      </section>
+
+      <section id="simon-end-panel" class="success-panel simon-end-panel" hidden>
+        <div class="success-seal" aria-hidden="true">✦</div>
+        <p class="eyebrow" id="simon-end-eyebrow">HYVÄ YRITYS</p>
+        <h2 id="simon-end-title">Sarja katkesi.</h2>
+        <p id="simon-end-copy"></p>
+        <div class="success-actions">
+          <button id="simon-retry" class="primary-button" type="button">Yritä uudelleen <span aria-hidden="true">↻</span></button>
+          <button id="simon-back-menu" class="quiet-button" type="button">Takaisin valikkoon</button>
+        </div>
+      </section>
+    </section>
+
+    <section id="adventure-complete" class="view adventure-complete" hidden>
+      <div class="complete-map" aria-hidden="true">
+        <div class="map-route"></div><span class="map-stop done">1</span><span class="map-stop next">2</span><span class="map-stop future">3</span>
+      </div>
+      <p class="eyebrow">ENSIMMÄINEN ETAPPI SUORITETTU</p>
+      <h1>Suunnat ovat hallussa!</h1>
+      <p>Osasit koota kompassin ja toistaa pitenevän suuntasarjan. Olet nyt valmis jatkamaan kartanlukijan matkalle.</p>
+      <div class="next-stages">
+        <div class="next-stage completed"><span>✓</span><div><strong>Ilmansuunnat</strong><small>Valmis</small></div></div>
+        <div class="next-stage"><span>2</span><div><strong>Opaskartta</strong><small>Seuraava etappi</small></div></div>
+        <div class="next-stage"><span>3</span><div><strong>Suunnistuskartta</strong><small>Matkan viimeinen vaihe</small></div></div>
+      </div>
+      <a class="primary-button link-button" href="../">Palaa seikkailun valikkoon <span aria-hidden="true">→</span></a>
+    </section>
+  </main>
+
+  <footer class="page-footer"><span>VANHA KOMPASSI</span><span>✦</span><span>ETAPPI 1: ILMANSUUNNAT</span></footer>
+  <script src="game.js?v=1.0"></script>
+</body>
+</html>
