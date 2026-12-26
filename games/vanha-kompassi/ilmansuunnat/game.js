@@ -63,6 +63,8 @@
 
   function showView(id) {
     views.forEach((viewId) => { $(viewId).hidden = viewId !== id; });
+    document.body.classList.toggle("is-module-menu-view", id === "module-menu");
+    document.body.classList.toggle("is-compass-view", id === "compass-view");
     document.body.classList.toggle("is-simon-view", id === "simon-view");
     window.scrollTo({ top: 0, behavior: "instant" });
   }
@@ -123,9 +125,9 @@
     }
   }
 
-  function leavePlayMode() {
+  function leavePlayMode(keepFullscreen = false) {
     document.body.classList.remove("is-playing");
-    if (document.fullscreenElement && document.exitFullscreen) {
+    if (!keepFullscreen && document.fullscreenElement && document.exitFullscreen) {
       try {
         const exit = document.exitFullscreen();
         if (exit && typeof exit.catch === "function") exit.catch(() => {});
@@ -482,7 +484,7 @@
     runToken += 1;
     simonPhase = "idle";
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-    leavePlayMode();
+    leavePlayMode(true);
     $("puzzle-layout").hidden = false;
     $("compass-success").hidden = true;
     $("simon-setup").hidden = false;
@@ -520,6 +522,7 @@
     $("adventure-intro").hidden = true;
     $("standalone-options").hidden = false;
   }
+  showView("module-menu");
   setVoiceButton();
   $("simon-best").textContent = String(getBest());
 })();

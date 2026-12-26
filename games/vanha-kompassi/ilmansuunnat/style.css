@@ -719,3 +719,255 @@ body.is-playing .simon-end-panel {
     padding:17px 12px;
   }
 }
+
+
+/* OLD COMPASS 1.5 – fill the available screen in the menu and compass assembly.
+   The Simon view intentionally keeps its existing 1.4 layout. */
+
+/* The module menu uses the full browser viewport instead of a centred paper card. */
+body.is-module-menu-view .game-header {
+  width:min(1720px,calc(100% - 64px));
+  max-width:none;
+}
+body.is-module-menu-view .game-shell {
+  width:100%;
+  max-width:none;
+  min-height:0;
+  flex:1 1 auto;
+  margin:0;
+  padding:clamp(16px,2.4vh,30px) clamp(20px,4vw,68px);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  overflow:visible;
+}
+body.is-module-menu-view .module-menu {
+  width:100%;
+  max-width:1520px;
+  min-height:0;
+  margin:0 auto;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:clamp(12px,2vh,24px);
+}
+body.is-module-menu-view .menu-heading {
+  max-width:1060px;
+  margin:0 auto clamp(8px,1.4vh,18px);
+}
+body.is-module-menu-view .menu-heading h1 {
+  font-size:clamp(2.5rem,4.2vw,4.1rem);
+}
+body.is-module-menu-view .menu-heading .lead {
+  max-width:900px;
+  font-size:clamp(1.05rem,1.45vw,1.35rem);
+}
+body.is-module-menu-view .mode-grid {
+  width:100%;
+  max-width:1440px;
+  margin:0 auto;
+  gap:clamp(16px,2vw,30px);
+}
+body.is-module-menu-view .mode-card {
+  min-height:clamp(220px,30vh,330px);
+  grid-template-columns:minmax(125px,190px) minmax(0,1fr);
+  gap:clamp(18px,2vw,30px);
+  padding:clamp(22px,2.3vw,36px);
+}
+body.is-module-menu-view .mode-symbol {
+  width:clamp(125px,12vw,178px);
+  height:clamp(135px,17vh,190px);
+}
+body.is-module-menu-view .compass-symbol img {
+  width:clamp(125px,12vw,178px);
+}
+body.is-module-menu-view .memory-symbol {
+  width:clamp(116px,10.5vw,154px);
+  height:clamp(116px,10.5vw,154px);
+}
+body.is-module-menu-view .mode-copy h2 {
+  font-size:clamp(1.18rem,1.7vw,1.55rem);
+}
+body.is-module-menu-view .mode-copy p {
+  font-size:clamp(.96rem,1.1vw,1.12rem);
+}
+body.is-module-menu-view .adventure-intro {
+  width:100%;
+  max-width:1280px;
+  margin:0 auto;
+  padding:clamp(18px,2vw,30px);
+}
+body.is-module-menu-view .menu-footnote {
+  margin:0 auto;
+}
+
+/* Once gameplay has entered fullscreen, returning to the module menu
+   keeps browser fullscreen active as well as the viewport-filling layout. */
+body.is-module-menu-view .page-footer {
+  flex:0 0 28px;
+}
+body.is-module-menu-view .game-header .header-back {
+  display:inline-flex;
+}
+
+/* Let the compass assembly use the full height and width, not the old 620px cap. */
+body.is-playing.is-compass-view .game-shell {
+  padding:clamp(54px,7vh,72px) clamp(20px,3.8vw,64px) 18px;
+}
+body.is-playing.is-compass-view .puzzle-layout {
+  height:calc(100% - 108px);
+  max-height:none;
+  grid-template-columns:minmax(0,1.28fr) minmax(320px,.72fr);
+  gap:clamp(20px,3vw,46px);
+  align-items:stretch;
+}
+body.is-playing.is-compass-view .board-panel {
+  min-height:0;
+  display:grid;
+  place-items:center;
+}
+body.is-playing.is-compass-view .compass-board {
+  width:min(100%,880px);
+  max-height:100%;
+  aspect-ratio:1.28 / 1;
+  grid-template:repeat(3,minmax(0,1fr))/repeat(3,minmax(0,1fr));
+  gap:clamp(9px,1.1vw,16px);
+}
+body.is-playing.is-compass-view .direction-slot,
+body.is-playing.is-compass-view .direction-fixed,
+body.is-playing.is-compass-view .direction-placed {
+  min-height:clamp(76px,10vh,118px);
+  font-size:clamp(.62rem,.82vw,.82rem);
+}
+body.is-playing.is-compass-view .tile-panel {
+  min-height:0;
+  padding:clamp(18px,2vw,30px);
+}
+body.is-playing.is-compass-view .tile-panel-heading {
+  margin-bottom:clamp(12px,1.7vh,20px);
+}
+body.is-playing.is-compass-view .tile-tray {
+  gap:clamp(9px,1vw,14px);
+}
+body.is-playing.is-compass-view .direction-tile {
+  min-height:clamp(52px,7.5vh,72px);
+  font-size:clamp(.62rem,.78vw,.78rem);
+}
+body.is-playing.is-compass-view .feedback {
+  min-height:clamp(42px,6vh,60px);
+  font-size:clamp(.92rem,1.05vw,1.08rem);
+}
+body.is-playing.is-compass-view .tile-panel-bottom {
+  gap:clamp(9px,1.2vh,14px);
+}
+
+/* Portrait and narrow screens need a vertical flow rather than squeezed tiles. */
+@media(max-width:900px) {
+  body.is-module-menu-view .game-shell {
+    padding:16px 18px;
+    overflow-y:auto;
+  }
+  body.is-module-menu-view .module-menu {
+    min-height:100%;
+    justify-content:center;
+  }
+  body.is-module-menu-view .mode-card {
+    min-height:190px;
+  }
+  body.is-playing.is-compass-view .game-shell {
+    padding:58px 18px 16px;
+  }
+  body.is-playing.is-compass-view .puzzle-layout {
+    height:auto;
+    max-height:none;
+    grid-template-columns:1fr;
+    align-items:start;
+  }
+  body.is-playing.is-compass-view .compass-board {
+    width:min(100%,560px);
+    aspect-ratio:1.22 / 1;
+  }
+  body.is-playing.is-compass-view .tile-panel {
+    width:min(100%,820px);
+    margin:0 auto;
+  }
+}
+@media(max-width:620px) {
+  body.is-module-menu-view .game-shell {
+    padding:12px 10px;
+  }
+  body.is-module-menu-view .module-menu {
+    justify-content:flex-start;
+    gap:10px;
+  }
+  body.is-module-menu-view .menu-heading {
+    margin-bottom:4px;
+  }
+  body.is-module-menu-view .menu-heading h1 {
+    font-size:2rem;
+  }
+  body.is-module-menu-view .mode-grid {
+    grid-template-columns:1fr;
+  }
+  body.is-module-menu-view .mode-card {
+    min-height:0;
+  }
+  body.is-module-menu-view .mode-symbol {
+    width:76px;
+    height:82px;
+  }
+  body.is-module-menu-view .compass-symbol img {
+    width:78px;
+  }
+  body.is-module-menu-view .memory-symbol {
+    width:76px;
+    height:76px;
+  }
+  body.is-playing.is-compass-view .game-shell {
+    padding:54px 9px 10px;
+    overflow-y:auto;
+  }
+  body.is-playing.is-compass-view .compass-board {
+    width:min(100%,450px);
+    aspect-ratio:1.22 / 1;
+    grid-template-rows:repeat(3,minmax(55px,1fr));
+  }
+  body.is-playing.is-compass-view .direction-slot,
+  body.is-playing.is-compass-view .direction-fixed,
+  body.is-playing.is-compass-view .direction-placed {
+    min-height:50px;
+    font-size:.47rem;
+  }
+  body.is-playing.is-compass-view .direction-tile {
+    min-height:37px;
+    font-size:.47rem;
+  }
+}
+@media(max-height:700px) and (min-width:621px) {
+  body.is-module-menu-view .game-shell {
+    padding-top:10px;
+    padding-bottom:10px;
+  }
+  body.is-module-menu-view .module-menu {
+    gap:8px;
+  }
+  body.is-module-menu-view .menu-heading {
+    margin-bottom:4px;
+  }
+  body.is-module-menu-view .mode-card {
+    min-height:190px;
+  }
+  body.is-playing.is-compass-view .game-shell {
+    padding-top:50px;
+  }
+  body.is-playing.is-compass-view .puzzle-layout {
+    height:calc(100% - 96px);
+  }
+  body.is-playing.is-compass-view .compass-board {
+    width:min(100%,740px);
+  }
+}
