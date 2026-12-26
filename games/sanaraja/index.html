@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#102c36">
   <title>Sanaraja – Kipinä etsii Säihkettä</title>
-  <link rel="stylesheet" href="style.css?v=2.7">
+  <link rel="stylesheet" href="style.css?v=2.8">
 </head>
 <body>
   <section id="intro-screen" class="intro-screen" aria-labelledby="intro-title">
@@ -18,6 +18,9 @@
           <span>SANARAJA</span>
         </div>
         <div class="intro-top-actions">
+          <a class="fullscreen-button home-button" href="../../" aria-label="Palaa Oppiluolan aloitusnäytölle" title="Kotiin">
+            <span class="home-button-icon" aria-hidden="true">⌂</span><span class="home-button-label">Kotiin</span>
+          </a>
           <span class="intro-edition">KIELELLÄ SEIKKAILUUN</span>
           <button id="intro-music-toggle" class="fullscreen-button music-toggle" type="button"
                   aria-label="Musiikki päälle" aria-pressed="false" title="Musiikki päälle">
@@ -101,6 +104,10 @@
       <span class="fullscreen-icon" aria-hidden="true">⛶</span>
       <span class="fullscreen-label">Koko näytölle</span>
     </button>
+    <a class="fullscreen-button home-button game-home-button" href="../../"
+       aria-label="Palaa Oppiluolan aloitusnäytölle" title="Kotiin">
+      <span class="home-button-icon" aria-hidden="true">⌂</span><span class="home-button-label">Kotiin</span>
+    </a>
 
     <div id="score-hud" class="score-hud" aria-live="polite" aria-label="Kokonaispisteet">
       <span class="score-hud-symbol" aria-hidden="true">✦</span>

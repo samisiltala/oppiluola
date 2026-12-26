@@ -393,27 +393,83 @@ transform:translateX(-50%) scale(1.08);
 }
 
 
-/* SANARAJA – uusi seikkailupeli */
-.sanaraja-launch{
-  position:absolute; top:25%; right:6%; width:190px; padding:15px 14px;
-  box-sizing:border-box; display:flex; flex-direction:column; align-items:center; gap:5px;
-  color:#fff1c8; text-decoration:none; font-family:'Cinzel',serif; font-size:17px;
-  font-weight:700; letter-spacing:1px; line-height:1.25;
-  background:linear-gradient(145deg,rgba(8,38,61,.96),rgba(17,79,91,.94));
-  border:2px solid #dcb35c; border-radius:16px;
-  box-shadow:0 0 18px rgba(255,198,88,.35), inset 0 0 12px rgba(255,233,165,.12);
-  transition:transform .25s ease, box-shadow .25s ease; z-index:4;
+/* SANARAJA – kivitaulu osana luolan aarteita */
+.sanaraja-stone {
+  top: 21%;
+  right: 7%;
+  width: 158px;
+  transform: rotate(3deg);
+  transform-origin: 50% 82%;
+  animation: stone-drift 5.2s ease-in-out infinite;
+  z-index: 4;
 }
-.sanaraja-launch:hover{
-  transform:translateY(-5px) scale(1.04);
-  box-shadow:0 0 28px rgba(255,208,112,.65), inset 0 0 15px rgba(255,233,165,.2);
+.sanaraja-stone img {
+  filter: brightness(1.05) contrast(1.08) drop-shadow(0 16px 12px rgba(0,0,0,.58));
+  transform: translateZ(0);
 }
-.sanaraja-launch-icon{font-size:30px;line-height:1}
-.sanaraja-launch small{font-family:'MedievalSharp',serif;font-size:12px;color:#e7d6a5;font-weight:400;letter-spacing:0}
-@media(max-width:700px){
-  .sanaraja-launch{top:19%;right:50%;transform:translateX(50%);width:170px;padding:9px 10px;font-size:14px;gap:3px}
-  .sanaraja-launch:hover{transform:translateX(50%) translateY(-3px) scale(1.03)}
-  .sanaraja-launch-icon{font-size:24px}
+.sanaraja-stone::after {
+  content: "SANARAJA";
+  position: absolute;
+  left: 50%;
+  bottom: -19px;
+  transform: translate(-50%, 4px);
+  color: #f0cf89;
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-shadow: 0 2px 6px rgba(0,0,0,.9), 0 0 12px rgba(255,195,90,.5);
+  opacity: 0;
+  transition: opacity .25s ease, transform .25s ease;
+  pointer-events: none;
+}
+.sanaraja-stone:hover {
+  transform: rotate(0deg) translateY(-7px) scale(1.06);
+  animation-play-state: paused;
+}
+.sanaraja-stone:hover img {
+  filter: brightness(1.17) contrast(1.15) saturate(1.02) drop-shadow(0 0 20px rgba(255,220,120,.7));
+  transform: scale(1.025);
+  animation: none;
+}
+.sanaraja-stone:hover::after,
+.sanaraja-stone:focus-visible::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.sanaraja-stone.is-launching {
+  pointer-events: none;
+  animation: stone-launch .62s cubic-bezier(.2,.8,.25,1) forwards;
+}
+.sanaraja-stone.is-launching img {
+  animation: none;
+  filter: brightness(1.75) contrast(1.18) saturate(1.15);
+}
+@keyframes stone-drift {
+  0%, 100% { transform: translateY(0) rotate(3deg); }
+  50% { transform: translateY(-7px) rotate(1deg); }
+}
+@keyframes stone-launch {
+  0% { opacity: 1; transform: rotate(3deg) scale(1); }
+  28% { opacity: 1; transform: rotate(-4deg) scale(1.16) translateY(-13px); }
+  58% { opacity: 1; transform: rotate(7deg) scale(1.08) translateY(-27px); }
+  100% { opacity: 0; transform: rotate(14deg) scale(.08) translate(38px,-145px); }
+}
+@media(max-width:700px) {
+  .sanaraja-stone {
+    top: 22%;
+    right: 5%;
+    width: 108px;
+  }
+  .sanaraja-stone::after {
+    bottom: -15px;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+}
+@media(prefers-reduced-motion: reduce) {
+  .sanaraja-stone { animation: none; }
+  .sanaraja-stone.is-launching { animation: none; opacity: 0; }
 }
 
 </style>
@@ -464,10 +520,9 @@ transform:translateX(-50%) scale(1.08);
 <img src="assets/portal/kaaro.png">
 </a>
 
-<a href="games/sanaraja/" class="sanaraja-launch" aria-label="Avaa Sanaraja – Kipinä etsii Säihkettä">
-  <span class="sanaraja-launch-icon" aria-hidden="true">🐉</span>
-  <span>SANARAJA</span>
-  <small>Kipinän seikkailu</small>
+<a href="games/sanaraja/" class="treasure sanaraja-stone"
+   aria-label="Avaa Sanaraja – Kipinä etsii Säihkettä" title="Sanaraja">
+  <img src="assets/portal/sanakivi.webp" alt="Vanha kaiverrettu kivitaulu">
 </a>
 
 
@@ -492,6 +547,18 @@ const music=document.getElementById("music")
 music.volume=0.35
 music.play().catch(()=>{})
 
+}
+
+const sanarajaStone = document.querySelector(".sanaraja-stone");
+if (sanarajaStone) {
+  sanarajaStone.addEventListener("click", (event) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (sanarajaStone.classList.contains("is-launching")) return;
+    const destination = sanarajaStone.href;
+    sanarajaStone.classList.add("is-launching");
+    window.setTimeout(() => { window.location.href = destination; }, 620);
+  });
 }
 
 function enterFullscreen(){

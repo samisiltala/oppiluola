@@ -2691,3 +2691,55 @@ body:not(.intro-active)[data-world-level="6"] {
   #game-screen .score-hud-label { font-size: .55rem; }
   #game-screen .score-hud strong { font-size: 1.28rem; }
 }
+
+/* SANARAJA 2.8 – clear route back to the Oppiluola portal. */
+.home-button {
+  flex: 0 0 auto;
+  color: #eee5cf;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.home-button-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  color: #192e2a;
+  border-radius: 50%;
+  background: #d7b778;
+  font-size: 1.1rem;
+  font-weight: 900;
+  line-height: 1;
+}
+.home-button:hover {
+  border-color: rgba(215,183,120,.9);
+  background: rgba(215,183,120,.18);
+}
+#game-screen .game-home-button {
+  position: fixed;
+  z-index: 150;
+  top: 70px;
+  left: 18px;
+  min-height: 36px;
+  border-color: rgba(233,216,177,.4);
+  background: rgba(5,23,24,.58);
+  color: #f1e8d4;
+  backdrop-filter: blur(7px);
+}
+@media (max-width: 600px) {
+  .home-button {
+    min-height: 34px;
+    padding: 6px 9px;
+    gap: 5px;
+  }
+  .home-button-label { display: none; }
+  .home-button-icon { width: 19px; height: 19px; }
+  #game-screen .game-home-button {
+    top: 58px;
+    left: 10px;
+    width: 35px;
+    min-height: 35px;
+    padding: 6px;
+    justify-content: center;
+  }
+}
