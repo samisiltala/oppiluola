@@ -973,8 +973,8 @@ body.is-playing.is-compass-view .tile-panel-bottom {
 }
 
 
-/* OLD COMPASS 1.6 – blue antique sea chart, only behind the compass assembly. */
-body.is-playing.is-compass-view {
+/* OLD COMPASS 1.7 – the blue antique sea chart is the shared background in every active game mode. */
+body.is-playing {
   background-color:#17384b;
   background-image:
     linear-gradient(rgba(7,28,42,.22),rgba(7,28,42,.30)),
