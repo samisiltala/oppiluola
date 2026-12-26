@@ -1053,3 +1053,45 @@ body.is-playing .feedback{font-size:1.08rem;line-height:1.3}
   body.is-playing .tile-panel-heading p{font-size:.86rem}
   body.is-playing .feedback{font-size:.9rem}
 }
+
+
+/* FIX: make compass-assembly direction labels genuinely readable.
+   These selectors intentionally match the more specific assembly rules above. */
+body.is-playing.is-compass-view .direction-slot,
+body.is-playing.is-compass-view .direction-fixed,
+body.is-playing.is-compass-view .direction-placed {
+  font-size:clamp(.84rem,1.05vw,1.02rem);
+}
+body.is-playing.is-compass-view .direction-tile {
+  font-size:clamp(.82rem,1vw,.98rem);
+}
+body.is-playing.is-compass-view .tile-panel-heading h2 {
+  font-size:clamp(1.22rem,1.55vw,1.55rem);
+}
+body.is-playing.is-compass-view .tile-panel-heading p {
+  font-size:clamp(1.02rem,1.2vw,1.16rem);
+  line-height:1.35;
+}
+body.is-playing.is-compass-view #placed-count {
+  font-size:clamp(.82rem,.95vw,.96rem);
+}
+
+@media(max-width:620px) {
+  body.is-playing.is-compass-view .direction-slot,
+  body.is-playing.is-compass-view .direction-fixed,
+  body.is-playing.is-compass-view .direction-placed {
+    font-size:.65rem;
+  }
+  body.is-playing.is-compass-view .direction-tile {
+    font-size:.64rem;
+  }
+  body.is-playing.is-compass-view .tile-panel-heading h2 {
+    font-size:1.12rem;
+  }
+  body.is-playing.is-compass-view .tile-panel-heading p {
+    font-size:.94rem;
+  }
+  body.is-playing.is-compass-view #placed-count {
+    font-size:.8rem;
+  }
+}
