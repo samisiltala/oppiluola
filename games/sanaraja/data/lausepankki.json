@@ -1,0 +1,1879 @@
+{
+  "versio": "1.0",
+  "kuvaus": "Sanaraja-pelin lausepankki. Sanat-taulukko vastaa täsmälleen teksti-kentän välilyönneillä eroteltuja sanoja. Siirtymäkysymykset esitetään tasojen välissä.",
+  "tasot": [
+    {
+      "taso": 1,
+      "nimi": "Metsäpolku",
+      "maailma": "Unohdettu metsä",
+      "lauseita": 20,
+      "sanamaara": [
+        4
+      ]
+    },
+    {
+      "taso": 2,
+      "nimi": "Sumun satama",
+      "maailma": "Satama",
+      "lauseita": 20,
+      "sanamaara": [
+        5
+      ]
+    },
+    {
+      "taso": 3,
+      "nimi": "Lohikäärmevuoret",
+      "maailma": "Vuoristo",
+      "lauseita": 20,
+      "sanamaara": [
+        6
+      ]
+    },
+    {
+      "taso": 4,
+      "nimi": "Salaisuuksien kirjasto",
+      "maailma": "Kirjasto",
+      "lauseita": 20,
+      "sanamaara": [
+        7
+      ]
+    },
+    {
+      "taso": 5,
+      "nimi": "Varjojen laakso",
+      "maailma": "Laakso",
+      "lauseita": 20,
+      "sanamaara": [
+        8
+      ]
+    },
+    {
+      "taso": 6,
+      "nimi": "Lohikäärmeen linna",
+      "maailma": "Linna",
+      "lauseita": 20,
+      "sanamaara": [
+        9,
+        10
+      ]
+    }
+  ],
+  "lauseet": [
+    {
+      "id": "T1-001",
+      "taso": 1,
+      "teksti": "Pekka söi aamulla puuroa.",
+      "sanat": [
+        "Pekka",
+        "söi",
+        "aamulla",
+        "puuroa."
+      ],
+      "aihe": "arki"
+    },
+    {
+      "id": "T1-002",
+      "taso": 1,
+      "teksti": "Koira nukkui sohvan alla.",
+      "sanat": [
+        "Koira",
+        "nukkui",
+        "sohvan",
+        "alla."
+      ],
+      "aihe": "arki"
+    },
+    {
+      "id": "T1-003",
+      "taso": 1,
+      "teksti": "Lapset pelasivat pihalla jalkapalloa.",
+      "sanat": [
+        "Lapset",
+        "pelasivat",
+        "pihalla",
+        "jalkapalloa."
+      ],
+      "aihe": "arki"
+    },
+    {
+      "id": "T1-004",
+      "taso": 1,
+      "teksti": "Äiti osti kaupasta omenoita.",
+      "sanat": [
+        "Äiti",
+        "osti",
+        "kaupasta",
+        "omenoita."
+      ],
+      "aihe": "arki"
+    },
+    {
+      "id": "T1-005",
+      "taso": 1,
+      "teksti": "Aurinko paistoi kirkkaalta taivaalta.",
+      "sanat": [
+        "Aurinko",
+        "paistoi",
+        "kirkkaalta",
+        "taivaalta."
+      ],
+      "aihe": "arki"
+    },
+    {
+      "id": "T1-006",
+      "taso": 1,
+      "teksti": "Minä löysin sienen metsästä.",
+      "sanat": [
+        "Minä",
+        "löysin",
+        "sienen",
+        "metsästä."
+      ],
+      "aihe": "arki"
+    },
+    {
+      "id": "T1-007",
+      "taso": 1,
+      "teksti": "Isä korjasi vanhan polkupyörän.",
+      "sanat": [
+        "Isä",
+        "korjasi",
+        "vanhan",
+        "polkupyörän."
+      ],
+      "aihe": "arki"
+    },
+    {
+      "id": "T1-008",
+      "taso": 1,
+      "teksti": "Pieni kissa kiipesi puuhun.",
+      "sanat": [
+        "Pieni",
+        "kissa",
+        "kiipesi",
+        "puuhun."
+      ],
+      "aihe": "arki"
+    },
+    {
+      "id": "T1-009",
+      "taso": 1,
+      "teksti": "Linnut lauloivat korkealla puissa.",
+      "sanat": [
+        "Linnut",
+        "lauloivat",
+        "korkealla",
+        "puissa."
+      ],
+      "aihe": "arki"
+    },
+    {
+      "id": "T1-010",
+      "taso": 1,
+      "teksti": "Me katsoimme hauskan elokuvan.",
+      "sanat": [
+        "Me",
+        "katsoimme",
+        "hauskan",
+        "elokuvan."
+      ],
+      "aihe": "arki"
+    },
+    {
+      "id": "T1-011",
+      "taso": 1,
+      "teksti": "Tyttö kirjoitti nimensä paperiin.",
+      "sanat": [
+        "Tyttö",
+        "kirjoitti",
+        "nimensä",
+        "paperiin."
+      ],
+      "aihe": "arki"
+    },
+    {
+      "id": "T1-012",
+      "taso": 1,
+      "teksti": "Mummo kutoi lämpimät villasukat.",
+      "sanat": [
+        "Mummo",
+        "kutoi",
+        "lämpimät",
+        "villasukat."
+      ],
+      "aihe": "arki"
+    },
+    {
+      "id": "T1-013",
+      "taso": 1,
+      "teksti": "Veli soitti uutta kitaraa.",
+      "sanat": [
+        "Veli",
+        "soitti",
+        "uutta",
+        "kitaraa."
+      ],
+      "aihe": "arki"
+    },
+    {
+      "id": "T1-014",
+      "taso": 1,
+      "teksti": "Järven vesi oli kylmää.",
+      "sanat": [
+        "Järven",
+        "vesi",
+        "oli",
+        "kylmää."
+      ],
+      "aihe": "arki"
+    },
+    {
+      "id": "T1-015",
+      "taso": 1,
+      "teksti": "Perhe matkusti kesällä Lappiin.",
+      "sanat": [
+        "Perhe",
+        "matkusti",
+        "kesällä",
+        "Lappiin."
+      ],
+      "aihe": "arki"
+    },
+    {
+      "id": "T1-016",
+      "taso": 1,
+      "teksti": "Opettaja avasi luokan oven.",
+      "sanat": [
+        "Opettaja",
+        "avasi",
+        "luokan",
+        "oven."
+      ],
+      "aihe": "arki"
+    },
+    {
+      "id": "T1-017",
+      "taso": 1,
+      "teksti": "He rakensivat suuren lumilinnan.",
+      "sanat": [
+        "He",
+        "rakensivat",
+        "suuren",
+        "lumilinnan."
+      ],
+      "aihe": "arki"
+    },
+    {
+      "id": "T1-018",
+      "taso": 1,
+      "teksti": "Minä unohdin eväät kotiin.",
+      "sanat": [
+        "Minä",
+        "unohdin",
+        "eväät",
+        "kotiin."
+      ],
+      "aihe": "arki"
+    },
+    {
+      "id": "T1-019",
+      "taso": 1,
+      "teksti": "Hevonen söi heinää tallissa.",
+      "sanat": [
+        "Hevonen",
+        "söi",
+        "heinää",
+        "tallissa."
+      ],
+      "aihe": "arki"
+    },
+    {
+      "id": "T1-020",
+      "taso": 1,
+      "teksti": "Illalla taivaalla näkyi tähtiä.",
+      "sanat": [
+        "Illalla",
+        "taivaalla",
+        "näkyi",
+        "tähtiä."
+      ],
+      "aihe": "arki"
+    },
+    {
+      "id": "T2-001",
+      "taso": 2,
+      "teksti": "Pekka sai lahjaksi uuden rannekellon.",
+      "sanat": [
+        "Pekka",
+        "sai",
+        "lahjaksi",
+        "uuden",
+        "rannekellon."
+      ],
+      "aihe": "arki"
+    },
+    {
+      "id": "T2-002",
+      "taso": 2,
+      "teksti": "Me kävimme eilen suuressa kirjastossa.",
+      "sanat": [
+        "Me",
+        "kävimme",
+        "eilen",
+        "suuressa",
+        "kirjastossa."
+      ],
+      "aihe": "arki"
+    },
+    {
+      "id": "T2-003",
+      "taso": 2,
+      "teksti": "Äiti leipoi aamulla herkullisen omenapiirakan.",
+      "sanat": [
+        "Äiti",
+        "leipoi",
+        "aamulla",
+        "herkullisen",
+        "omenapiirakan."
+      ],
+      "aihe": "arki"
+    },
+    {
+      "id": "T2-004",
+      "taso": 2,
+      "teksti": "Pieni poika juoksi nopeasti kotiin.",
+      "sanat": [
+        "Pieni",
+        "poika",
+        "juoksi",
+        "nopeasti",
+        "kotiin."
+      ],
+      "aihe": "arki"
+    },
+    {
+      "id": "T2-005",
+      "taso": 2,
+      "teksti": "Koulun pihalla kasvaa vanha koivu.",
+      "sanat": [
+        "Koulun",
+        "pihalla",
+        "kasvaa",
+        "vanha",
+        "koivu."
+      ],
+      "aihe": "arki"
+    },
+    {
+      "id": "T2-006",
+      "taso": 2,
+      "teksti": "Siskoni harrastaa nykyään ahkerasti ratsastusta.",
+      "sanat": [
+        "Siskoni",
+        "harrastaa",
+        "nykyään",
+        "ahkerasti",
+        "ratsastusta."
+      ],
+      "aihe": "arki"
+    },
+    {
+      "id": "T2-007",
+      "taso": 2,
+      "teksti": "Opettaja näytti meille vanhan valokuvan.",
+      "sanat": [
+        "Opettaja",
+        "näytti",
+        "meille",
+        "vanhan",
+        "valokuvan."
+      ],
+      "aihe": "arki"
+    },
+    {
+      "id": "T2-008",
+      "taso": 2,
+      "teksti": "Lapset rakensivat rannalle suuren hiekkalinnan.",
+      "sanat": [
+        "Lapset",
+        "rakensivat",
+        "rannalle",
+        "suuren",
+        "hiekkalinnan."
+      ],
+      "aihe": "arki"
+    },
+    {
+      "id": "T2-009",
+      "taso": 2,
+      "teksti": "Minä unohdin tänään evääni kotiin.",
+      "sanat": [
+        "Minä",
+        "unohdin",
+        "tänään",
+        "evääni",
+        "kotiin."
+      ],
+      "aihe": "arki"
+    },
+    {
+      "id": "T2-010",
+      "taso": 2,
+      "teksti": "Naapurin koira haukkui koko yön.",
+      "sanat": [
+        "Naapurin",
+        "koira",
+        "haukkui",
+        "koko",
+        "yön."
+      ],
+      "aihe": "arki"
+    },
+    {
+      "id": "T2-011",
+      "taso": 2,
+      "teksti": "Isä osti kaupasta tuoretta leipää.",
+      "sanat": [
+        "Isä",
+        "osti",
+        "kaupasta",
+        "tuoretta",
+        "leipää."
+      ],
+      "aihe": "arki"
+    },
+    {
+      "id": "T2-012",
+      "taso": 2,
+      "teksti": "Me katselimme illalla hauskaa elokuvaa.",
+      "sanat": [
+        "Me",
+        "katselimme",
+        "illalla",
+        "hauskaa",
+        "elokuvaa."
+      ],
+      "aihe": "arki"
+    },
+    {
+      "id": "T2-013",
+      "taso": 2,
+      "teksti": "Talvella järvi jäätyy usein kokonaan.",
+      "sanat": [
+        "Talvella",
+        "järvi",
+        "jäätyy",
+        "usein",
+        "kokonaan."
+      ],
+      "aihe": "arki"
+    },
+    {
+      "id": "T2-014",
+      "taso": 2,
+      "teksti": "Tyttö kirjoitti ystävälleen pitkän kirjeen.",
+      "sanat": [
+        "Tyttö",
+        "kirjoitti",
+        "ystävälleen",
+        "pitkän",
+        "kirjeen."
+      ],
+      "aihe": "arki"
+    },
+    {
+      "id": "T2-015",
+      "taso": 2,
+      "teksti": "Bussimme saapui pysäkille hieman myöhässä.",
+      "sanat": [
+        "Bussimme",
+        "saapui",
+        "pysäkille",
+        "hieman",
+        "myöhässä."
+      ],
+      "aihe": "arki"
+    },
+    {
+      "id": "T2-016",
+      "taso": 2,
+      "teksti": "Mummo kertoi meille jännittävän tarinan.",
+      "sanat": [
+        "Mummo",
+        "kertoi",
+        "meille",
+        "jännittävän",
+        "tarinan."
+      ],
+      "aihe": "arki"
+    },
+    {
+      "id": "T2-017",
+      "taso": 2,
+      "teksti": "Oppilaat harjoittelivat yhdessä vaikeaa laulua.",
+      "sanat": [
+        "Oppilaat",
+        "harjoittelivat",
+        "yhdessä",
+        "vaikeaa",
+        "laulua."
+      ],
+      "aihe": "arki"
+    },
+    {
+      "id": "T2-018",
+      "taso": 2,
+      "teksti": "Minä tapasin eilen uuden ystävän.",
+      "sanat": [
+        "Minä",
+        "tapasin",
+        "eilen",
+        "uuden",
+        "ystävän."
+      ],
+      "aihe": "arki"
+    },
+    {
+      "id": "T2-019",
+      "taso": 2,
+      "teksti": "Perhe muutti viime vuonna kaupunkiin.",
+      "sanat": [
+        "Perhe",
+        "muutti",
+        "viime",
+        "vuonna",
+        "kaupunkiin."
+      ],
+      "aihe": "arki"
+    },
+    {
+      "id": "T2-020",
+      "taso": 2,
+      "teksti": "Puistossa kasvoi paljon kauniita kukkia.",
+      "sanat": [
+        "Puistossa",
+        "kasvoi",
+        "paljon",
+        "kauniita",
+        "kukkia."
+      ],
+      "aihe": "arki"
+    },
+    {
+      "id": "T3-001",
+      "taso": 3,
+      "teksti": "Viime tiistaina Pekka sai uuden polkupyörän.",
+      "sanat": [
+        "Viime",
+        "tiistaina",
+        "Pekka",
+        "sai",
+        "uuden",
+        "polkupyörän."
+      ],
+      "aihe": "arki"
+    },
+    {
+      "id": "T3-002",
+      "taso": 3,
+      "teksti": "Me lähdimme aamulla yhdessä retkelle metsään.",
+      "sanat": [
+        "Me",
+        "lähdimme",
+        "aamulla",
+        "yhdessä",
+        "retkelle",
+        "metsään."
+      ],
+      "aihe": "arki"
+    },
+    {
+      "id": "T3-003",
+      "taso": 3,
+      "teksti": "Opettaja kertoi oppilaille tarinan vanhasta linnasta.",
+      "sanat": [
+        "Opettaja",
+        "kertoi",
+        "oppilaille",
+        "tarinan",
+        "vanhasta",
+        "linnasta."
+      ],
+      "aihe": "arki"
+    },
+    {
+      "id": "T3-004",
+      "taso": 3,
+      "teksti": "Pieni kissa kiipesi korkealle puutarhan omenapuuhun.",
+      "sanat": [
+        "Pieni",
+        "kissa",
+        "kiipesi",
+        "korkealle",
+        "puutarhan",
+        "omenapuuhun."
+      ],
+      "aihe": "arki"
+    },
+    {
+      "id": "T3-005",
+      "taso": 3,
+      "teksti": "Äiti haki minut koulusta sateisena iltapäivänä.",
+      "sanat": [
+        "Äiti",
+        "haki",
+        "minut",
+        "koulusta",
+        "sateisena",
+        "iltapäivänä."
+      ],
+      "aihe": "arki"
+    },
+    {
+      "id": "T3-006",
+      "taso": 3,
+      "teksti": "Lapset löysivät rannalta suuren simpukan aamulla.",
+      "sanat": [
+        "Lapset",
+        "löysivät",
+        "rannalta",
+        "suuren",
+        "simpukan",
+        "aamulla."
+      ],
+      "aihe": "arki"
+    },
+    {
+      "id": "T3-007",
+      "taso": 3,
+      "teksti": "Isä korjasi autotallissa vanhaa punaista moottoripyörää.",
+      "sanat": [
+        "Isä",
+        "korjasi",
+        "autotallissa",
+        "vanhaa",
+        "punaista",
+        "moottoripyörää."
+      ],
+      "aihe": "arki"
+    },
+    {
+      "id": "T3-008",
+      "taso": 3,
+      "teksti": "Opin tänään monta uutta suomenkielistä sanaa.",
+      "sanat": [
+        "Opin",
+        "tänään",
+        "monta",
+        "uutta",
+        "suomenkielistä",
+        "sanaa."
+      ],
+      "aihe": "arki"
+    },
+    {
+      "id": "T3-009",
+      "taso": 3,
+      "teksti": "Perhe matkusti viime kesänä junalla Lappiin.",
+      "sanat": [
+        "Perhe",
+        "matkusti",
+        "viime",
+        "kesänä",
+        "junalla",
+        "Lappiin."
+      ],
+      "aihe": "arki"
+    },
+    {
+      "id": "T3-010",
+      "taso": 3,
+      "teksti": "Tyttö antoi ystävälleen syntymäpäivälahjaksi kauniin piirustuksen.",
+      "sanat": [
+        "Tyttö",
+        "antoi",
+        "ystävälleen",
+        "syntymäpäivälahjaksi",
+        "kauniin",
+        "piirustuksen."
+      ],
+      "aihe": "arki"
+    },
+    {
+      "id": "T3-011",
+      "taso": 3,
+      "teksti": "Koulun ruokasalissa tarjoiltiin tänään herkullista kasviskeittoa.",
+      "sanat": [
+        "Koulun",
+        "ruokasalissa",
+        "tarjoiltiin",
+        "tänään",
+        "herkullista",
+        "kasviskeittoa."
+      ],
+      "aihe": "arki"
+    },
+    {
+      "id": "T3-012",
+      "taso": 3,
+      "teksti": "Naapurin lapset pelasivat iltapäivällä pihalla koripalloa.",
+      "sanat": [
+        "Naapurin",
+        "lapset",
+        "pelasivat",
+        "iltapäivällä",
+        "pihalla",
+        "koripalloa."
+      ],
+      "aihe": "arki"
+    },
+    {
+      "id": "T3-013",
+      "taso": 3,
+      "teksti": "Mummo oli valmistanut meille lämpimän marjapiirakan.",
+      "sanat": [
+        "Mummo",
+        "oli",
+        "valmistanut",
+        "meille",
+        "lämpimän",
+        "marjapiirakan."
+      ],
+      "aihe": "arki"
+    },
+    {
+      "id": "T3-014",
+      "taso": 3,
+      "teksti": "Luokkamme osallistuu ensi viikolla koulun juhlaan.",
+      "sanat": [
+        "Luokkamme",
+        "osallistuu",
+        "ensi",
+        "viikolla",
+        "koulun",
+        "juhlaan."
+      ],
+      "aihe": "arki"
+    },
+    {
+      "id": "T3-015",
+      "taso": 3,
+      "teksti": "Mies istui yksin puiston puisella penkillä.",
+      "sanat": [
+        "Mies",
+        "istui",
+        "yksin",
+        "puiston",
+        "puisella",
+        "penkillä."
+      ],
+      "aihe": "arki"
+    },
+    {
+      "id": "T3-016",
+      "taso": 3,
+      "teksti": "Veljeni löysi kirpputorilta itselleen vanhan kitaran.",
+      "sanat": [
+        "Veljeni",
+        "löysi",
+        "kirpputorilta",
+        "itselleen",
+        "vanhan",
+        "kitaran."
+      ],
+      "aihe": "arki"
+    },
+    {
+      "id": "T3-017",
+      "taso": 3,
+      "teksti": "Aamulla taivaalle ilmestyi suuri tumma pilvi.",
+      "sanat": [
+        "Aamulla",
+        "taivaalle",
+        "ilmestyi",
+        "suuri",
+        "tumma",
+        "pilvi."
+      ],
+      "aihe": "arki"
+    },
+    {
+      "id": "T3-018",
+      "taso": 3,
+      "teksti": "Ystäväni kutsui minut viikonlopuksi heidän mökilleen.",
+      "sanat": [
+        "Ystäväni",
+        "kutsui",
+        "minut",
+        "viikonlopuksi",
+        "heidän",
+        "mökilleen."
+      ],
+      "aihe": "arki"
+    },
+    {
+      "id": "T3-019",
+      "taso": 3,
+      "teksti": "Lapset kuuntelivat tarkasti opettajan antamia ohjeita.",
+      "sanat": [
+        "Lapset",
+        "kuuntelivat",
+        "tarkasti",
+        "opettajan",
+        "antamia",
+        "ohjeita."
+      ],
+      "aihe": "arki"
+    },
+    {
+      "id": "T3-020",
+      "taso": 3,
+      "teksti": "Haluan oppia puhumaan suomea entistä paremmin.",
+      "sanat": [
+        "Haluan",
+        "oppia",
+        "puhumaan",
+        "suomea",
+        "entistä",
+        "paremmin."
+      ],
+      "aihe": "arki"
+    },
+    {
+      "id": "T4-001",
+      "taso": 4,
+      "teksti": "Vanha kartta löytyi pölyisen kirjaston lukitusta laatikosta.",
+      "sanat": [
+        "Vanha",
+        "kartta",
+        "löytyi",
+        "pölyisen",
+        "kirjaston",
+        "lukitusta",
+        "laatikosta."
+      ],
+      "aihe": "kirjasto_ja_arvoitukset"
+    },
+    {
+      "id": "T4-002",
+      "taso": 4,
+      "teksti": "Kirjastonhoitaja sytytti lampun ja avasi raskaan oven.",
+      "sanat": [
+        "Kirjastonhoitaja",
+        "sytytti",
+        "lampun",
+        "ja",
+        "avasi",
+        "raskaan",
+        "oven."
+      ],
+      "aihe": "kirjasto_ja_arvoitukset"
+    },    {
+      "id": "T4-003",
+      "taso": 4,
+      "teksti": "Utelias oppilas huomasi kirjan sivulla salaperäisen merkin.",
+      "sanat": [
+        "Utelias",
+        "oppilas",
+        "huomasi",
+        "kirjan",
+        "sivulla",
+        "salaperäisen",
+        "merkin."
+      ],
+      "aihe": "kirjasto_ja_arvoitukset"
+    },
+    {
+      "id": "T4-004",
+      "taso": 4,
+      "teksti": "Yöllä käytävällä kuului hiljaista askelten ääntä läheltä.",
+      "sanat": [
+        "Yöllä",
+        "käytävällä",
+        "kuului",
+        "hiljaista",
+        "askelten",
+        "ääntä",
+        "läheltä."
+      ],
+      "aihe": "kirjasto_ja_arvoitukset"
+    },
+    {
+      "id": "T4-005",
+      "taso": 4,
+      "teksti": "Kirjahyllyn takaa paljastui kapea kivinen portaikko kellariin.",
+      "sanat": [
+        "Kirjahyllyn",
+        "takaa",
+        "paljastui",
+        "kapea",
+        "kivinen",
+        "portaikko",
+        "kellariin."
+      ],
+      "aihe": "kirjasto_ja_arvoitukset"
+    },
+    {
+      "id": "T4-006",
+      "taso": 4,
+      "teksti": "Me etsimme vastauksia vanhoista matkapäiväkirjoista yhdessä tänään.",
+      "sanat": [
+        "Me",
+        "etsimme",
+        "vastauksia",
+        "vanhoista",
+        "matkapäiväkirjoista",
+        "yhdessä",
+        "tänään."
+      ],
+      "aihe": "kirjasto_ja_arvoitukset"
+    },
+    {
+      "id": "T4-007",
+      "taso": 4,
+      "teksti": "Sininen kirja kertoi kadonneesta kaupungista vuorten takana.",
+      "sanat": [
+        "Sininen",
+        "kirja",
+        "kertoi",
+        "kadonneesta",
+        "kaupungista",
+        "vuorten",
+        "takana."
+      ],
+      "aihe": "kirjasto_ja_arvoitukset"
+    },
+    {
+      "id": "T4-008",
+      "taso": 4,
+      "teksti": "Varovasti hän käänsi ruosteista avainta pienessä lukossa.",
+      "sanat": [
+        "Varovasti",
+        "hän",
+        "käänsi",
+        "ruosteista",
+        "avainta",
+        "pienessä",
+        "lukossa."
+      ],
+      "aihe": "kirjasto_ja_arvoitukset"
+    },
+    {
+      "id": "T4-009",
+      "taso": 4,
+      "teksti": "Kirjan välistä putosi kellastunut valokuva suoraan lattialle.",
+      "sanat": [
+        "Kirjan",
+        "välistä",
+        "putosi",
+        "kellastunut",
+        "valokuva",
+        "suoraan",
+        "lattialle."
+      ],
+      "aihe": "kirjasto_ja_arvoitukset"
+    },
+    {
+      "id": "T4-010",
+      "taso": 4,
+      "teksti": "Jokainen merkki johdatti heidät lähemmäksi vanhaa arvoitusta.",
+      "sanat": [
+        "Jokainen",
+        "merkki",
+        "johdatti",
+        "heidät",
+        "lähemmäksi",
+        "vanhaa",
+        "arvoitusta."
+      ],
+      "aihe": "kirjasto_ja_arvoitukset"
+    },
+    {
+      "id": "T4-011",
+      "taso": 4,
+      "teksti": "Oppilaat vertailivat karttaa ja tutkivat sen symboleja.",
+      "sanat": [
+        "Oppilaat",
+        "vertailivat",
+        "karttaa",
+        "ja",
+        "tutkivat",
+        "sen",
+        "symboleja."
+      ],
+      "aihe": "kirjasto_ja_arvoitukset"
+    },
+    {
+      "id": "T4-012",
+      "taso": 4,
+      "teksti": "Ulkona tuuli voimistui ja sade hakkasi ikkunoita.",
+      "sanat": [
+        "Ulkona",
+        "tuuli",
+        "voimistui",
+        "ja",
+        "sade",
+        "hakkasi",
+        "ikkunoita."
+      ],
+      "aihe": "kirjasto_ja_arvoitukset"
+    },
+    {
+      "id": "T4-013",
+      "taso": 4,
+      "teksti": "Salainen viesti oli kirjoitettu kirjan viimeiselle sivulle.",
+      "sanat": [
+        "Salainen",
+        "viesti",
+        "oli",
+        "kirjoitettu",
+        "kirjan",
+        "viimeiselle",
+        "sivulle."
+      ],
+      "aihe": "kirjasto_ja_arvoitukset"
+    },
+    {
+      "id": "T4-014",
+      "taso": 4,
+      "teksti": "Kirjaston kellarissa säilytettiin harvinaisia esineitä eri maista.",
+      "sanat": [
+        "Kirjaston",
+        "kellarissa",
+        "säilytettiin",
+        "harvinaisia",
+        "esineitä",
+        "eri",
+        "maista."
+      ],
+      "aihe": "kirjasto_ja_arvoitukset"
+    },
+    {
+      "id": "T4-015",
+      "taso": 4,
+      "teksti": "Ystävykset päättivät jatkaa tutkimuksia seuraavana aamuna yhdessä.",
+      "sanat": [
+        "Ystävykset",
+        "päättivät",
+        "jatkaa",
+        "tutkimuksia",
+        "seuraavana",
+        "aamuna",
+        "yhdessä."
+      ],
+      "aihe": "kirjasto_ja_arvoitukset"
+    },
+    {
+      "id": "T4-016",
+      "taso": 4,
+      "teksti": "Vanha kompassi osoitti kohti pohjoista vuoren rinnettä.",
+      "sanat": [
+        "Vanha",
+        "kompassi",
+        "osoitti",
+        "kohti",
+        "pohjoista",
+        "vuoren",
+        "rinnettä."
+      ],
+      "aihe": "kirjasto_ja_arvoitukset"
+    },
+    {
+      "id": "T4-017",
+      "taso": 4,
+      "teksti": "Kirjan mukaan lohikäärme vartioi muinaista hopeista kruunua.",
+      "sanat": [
+        "Kirjan",
+        "mukaan",
+        "lohikäärme",
+        "vartioi",
+        "muinaista",
+        "hopeista",
+        "kruunua."
+      ],
+      "aihe": "kirjasto_ja_arvoitukset"
+    },
+    {
+      "id": "T4-018",
+      "taso": 4,
+      "teksti": "Me löysimme hyllyjen välistä pienen messinkisen kellon.",
+      "sanat": [
+        "Me",
+        "löysimme",
+        "hyllyjen",
+        "välistä",
+        "pienen",
+        "messinkisen",
+        "kellon."
+      ],
+      "aihe": "kirjasto_ja_arvoitukset"
+    },
+    {
+      "id": "T4-019",
+      "taso": 4,
+      "teksti": "Joku oli jättänyt pöydälle tuoreen musteen jälkiä.",
+      "sanat": [
+        "Joku",
+        "oli",
+        "jättänyt",
+        "pöydälle",
+        "tuoreen",
+        "musteen",
+        "jälkiä."
+      ],
+      "aihe": "kirjasto_ja_arvoitukset"
+    },
+    {
+      "id": "T4-020",
+      "taso": 4,
+      "teksti": "Kun kello löi keskiyöllä, ovi avautui itsestään.",
+      "sanat": [
+        "Kun",
+        "kello",
+        "löi",
+        "keskiyöllä,",
+        "ovi",
+        "avautui",
+        "itsestään."
+      ],
+      "aihe": "kirjasto_ja_arvoitukset"
+    },
+    {
+      "id": "T5-001",
+      "taso": 5,
+      "teksti": "Sumu peitti laakson, kun matkalaiset saapuivat vanhalle sillalle.",
+      "sanat": [
+        "Sumu",
+        "peitti",
+        "laakson,",
+        "kun",
+        "matkalaiset",
+        "saapuivat",
+        "vanhalle",
+        "sillalle."
+      ],
+      "aihe": "seikkailu_ja_matka"
+    },
+    {
+      "id": "T5-002",
+      "taso": 5,
+      "teksti": "Vuoren rinteellä kasvoi kukkia, joita kukaan ei tuntenut.",
+      "sanat": [
+        "Vuoren",
+        "rinteellä",
+        "kasvoi",
+        "kukkia,",
+        "joita",
+        "kukaan",
+        "ei",
+        "tuntenut."
+      ],
+      "aihe": "seikkailu_ja_matka"
+    },
+    {
+      "id": "T5-003",
+      "taso": 5,
+      "teksti": "Polun vieressä virtasi kirkas puro kohti pimeää metsää.",
+      "sanat": [
+        "Polun",
+        "vieressä",
+        "virtasi",
+        "kirkas",
+        "puro",
+        "kohti",
+        "pimeää",
+        "metsää."
+      ],
+      "aihe": "seikkailu_ja_matka"
+    },
+    {
+      "id": "T5-004",
+      "taso": 5,
+      "teksti": "Ystävykset kuulivat kaukaa linnun oudon ja surullisen laulun.",
+      "sanat": [
+        "Ystävykset",
+        "kuulivat",
+        "kaukaa",
+        "linnun",
+        "oudon",
+        "ja",
+        "surullisen",
+        "laulun."
+      ],
+      "aihe": "seikkailu_ja_matka"
+    },
+    {
+      "id": "T5-005",
+      "taso": 5,
+      "teksti": "Varjojen keskellä näkyi pieni valo, joka liikkui hitaasti.",
+      "sanat": [
+        "Varjojen",
+        "keskellä",
+        "näkyi",
+        "pieni",
+        "valo,",
+        "joka",
+        "liikkui",
+        "hitaasti."
+      ],
+      "aihe": "seikkailu_ja_matka"
+    },
+    {
+      "id": "T5-006",
+      "taso": 5,
+      "teksti": "Matkustajat pysähtyivät hetkeksi lepäämään suuren kiven viereen hiljaa.",
+      "sanat": [
+        "Matkustajat",
+        "pysähtyivät",
+        "hetkeksi",
+        "lepäämään",
+        "suuren",
+        "kiven",
+        "viereen",
+        "hiljaa."
+      ],
+      "aihe": "seikkailu_ja_matka"
+    },
+    {
+      "id": "T5-007",
+      "taso": 5,
+      "teksti": "Vanha vartija kertoi meille tarinan laakson kadonneesta kuninkaasta.",
+      "sanat": [
+        "Vanha",
+        "vartija",
+        "kertoi",
+        "meille",
+        "tarinan",
+        "laakson",
+        "kadonneesta",
+        "kuninkaasta."
+      ],
+      "aihe": "seikkailu_ja_matka"
+    },
+    {
+      "id": "T5-008",
+      "taso": 5,
+      "teksti": "Jokainen askel vei heidät yhä syvemmälle tuntemattomaan vuoristoon.",
+      "sanat": [
+        "Jokainen",
+        "askel",
+        "vei",
+        "heidät",
+        "yhä",
+        "syvemmälle",
+        "tuntemattomaan",
+        "vuoristoon."
+      ],
+      "aihe": "seikkailu_ja_matka"
+    },
+    {
+      "id": "T5-009",
+      "taso": 5,
+      "teksti": "Taivaalla leijui valtava pilvi, joka peitti auringon kokonaan.",
+      "sanat": [
+        "Taivaalla",
+        "leijui",
+        "valtava",
+        "pilvi,",
+        "joka",
+        "peitti",
+        "auringon",
+        "kokonaan."
+      ],
+      "aihe": "seikkailu_ja_matka"
+    },
+    {
+      "id": "T5-010",
+      "taso": 5,
+      "teksti": "Oppilaat löysivät sammalen alta oudon metallisen merkin aamulla.",
+      "sanat": [
+        "Oppilaat",
+        "löysivät",
+        "sammalen",
+        "alta",
+        "oudon",
+        "metallisen",
+        "merkin",
+        "aamulla."
+      ],
+      "aihe": "seikkailu_ja_matka"
+    },
+    {
+      "id": "T5-011",
+      "taso": 5,
+      "teksti": "Yön aikana leirinuotio sammui, vaikka tuuli oli tyyntynyt.",
+      "sanat": [
+        "Yön",
+        "aikana",
+        "leirinuotio",
+        "sammui,",
+        "vaikka",
+        "tuuli",
+        "oli",
+        "tyyntynyt."
+      ],
+      "aihe": "seikkailu_ja_matka"
+    },
+    {
+      "id": "T5-012",
+      "taso": 5,
+      "teksti": "Kaukana kallion huipulla seisoi yksinäinen kivinen torni sumussa.",
+      "sanat": [
+        "Kaukana",
+        "kallion",
+        "huipulla",
+        "seisoi",
+        "yksinäinen",
+        "kivinen",
+        "torni",
+        "sumussa."
+      ],
+      "aihe": "seikkailu_ja_matka"
+    },
+    {
+      "id": "T5-013",
+      "taso": 5,
+      "teksti": "Repun pohjalta löytyi kirje, jonka kirjoittaja oli tuntematon.",
+      "sanat": [
+        "Repun",
+        "pohjalta",
+        "löytyi",
+        "kirje,",
+        "jonka",
+        "kirjoittaja",
+        "oli",
+        "tuntematon."
+      ],
+      "aihe": "seikkailu_ja_matka"
+    },
+    {
+      "id": "T5-014",
+      "taso": 5,
+      "teksti": "Polun varrella oli kivipaasia, joihin oli kaiverrettu merkkejä.",
+      "sanat": [
+        "Polun",
+        "varrella",
+        "oli",
+        "kivipaasia,",
+        "joihin",
+        "oli",
+        "kaiverrettu",
+        "merkkejä."
+      ],
+      "aihe": "seikkailu_ja_matka"
+    },
+    {
+      "id": "T5-015",
+      "taso": 5,
+      "teksti": "Kun sumu viimein hälveni, edessä avautui valtava laakso.",
+      "sanat": [
+        "Kun",
+        "sumu",
+        "viimein",
+        "hälveni,",
+        "edessä",
+        "avautui",
+        "valtava",
+        "laakso."
+      ],
+      "aihe": "seikkailu_ja_matka"
+    },
+    {
+      "id": "T5-016",
+      "taso": 5,
+      "teksti": "Vanha silta narisi uhkaavasti jokaisen kulkijan painon alla.",
+      "sanat": [
+        "Vanha",
+        "silta",
+        "narisi",
+        "uhkaavasti",
+        "jokaisen",
+        "kulkijan",
+        "painon",
+        "alla."
+      ],
+      "aihe": "seikkailu_ja_matka"
+    },
+    {
+      "id": "T5-017",
+      "taso": 5,
+      "teksti": "Ystäväni huomasi kalliossa aukon, joka johti maanalaiseen käytävään.",
+      "sanat": [
+        "Ystäväni",
+        "huomasi",
+        "kalliossa",
+        "aukon,",
+        "joka",
+        "johti",
+        "maanalaiseen",
+        "käytävään."
+      ],
+      "aihe": "seikkailu_ja_matka"
+    },
+    {
+      "id": "T5-018",
+      "taso": 5,
+      "teksti": "Meidän täytyi ylittää joki ennen pimeän saapumista tänään.",
+      "sanat": [
+        "Meidän",
+        "täytyi",
+        "ylittää",
+        "joki",
+        "ennen",
+        "pimeän",
+        "saapumista",
+        "tänään."
+      ],
+      "aihe": "seikkailu_ja_matka"
+    },
+    {
+      "id": "T5-019",
+      "taso": 5,
+      "teksti": "Vuorten takaa kuului matalaa jyrinää, joka lähestyi vähitellen.",
+      "sanat": [
+        "Vuorten",
+        "takaa",
+        "kuului",
+        "matalaa",
+        "jyrinää,",
+        "joka",
+        "lähestyi",
+        "vähitellen."
+      ],
+      "aihe": "seikkailu_ja_matka"
+    },
+    {
+      "id": "T5-020",
+      "taso": 5,
+      "teksti": "Matkalaiset seurasivat karttaa, vaikka polku haarautui moneen suuntaan.",
+      "sanat": [
+        "Matkalaiset",
+        "seurasivat",
+        "karttaa,",
+        "vaikka",
+        "polku",
+        "haarautui",
+        "moneen",
+        "suuntaan."
+      ],
+      "aihe": "seikkailu_ja_matka"
+    },
+    {
+      "id": "T6-001",
+      "taso": 6,
+      "teksti": "Lohikäärmeen linnan portit avautuivat hitaasti heidän saapuessaan paikalle aamulla.",
+      "sanat": [
+        "Lohikäärmeen",
+        "linnan",
+        "portit",
+        "avautuivat",
+        "hitaasti",
+        "heidän",
+        "saapuessaan",
+        "paikalle",
+        "aamulla."
+      ],
+      "aihe": "lohikäärmeen_linna"
+    },
+    {
+      "id": "T6-002",
+      "taso": 6,
+      "teksti": "Korkeassa salissa riippui seinillä vanhoja kuninkaallisia muotokuvia kultaisissa kehyksissä.",
+      "sanat": [
+        "Korkeassa",
+        "salissa",
+        "riippui",
+        "seinillä",
+        "vanhoja",
+        "kuninkaallisia",
+        "muotokuvia",
+        "kultaisissa",
+        "kehyksissä."
+      ],
+      "aihe": "lohikäärmeen_linna"
+    },
+    {
+      "id": "T6-003",
+      "taso": 6,
+      "teksti": "Kipinä odotti tornissa, jonka ikkunat hohtivat sinistä valoa yössä.",
+      "sanat": [
+        "Kipinä",
+        "odotti",
+        "tornissa,",
+        "jonka",
+        "ikkunat",
+        "hohtivat",
+        "sinistä",
+        "valoa",
+        "yössä."
+      ],
+      "aihe": "lohikäärmeen_linna"
+    },
+    {
+      "id": "T6-004",
+      "taso": 6,
+      "teksti": "Vartija pyysi matkustajia kertomaan, miksi he olivat tulleet linnaan tänään.",
+      "sanat": [
+        "Vartija",
+        "pyysi",
+        "matkustajia",
+        "kertomaan,",
+        "miksi",
+        "he",
+        "olivat",
+        "tulleet",
+        "linnaan",
+        "tänään."
+      ],
+      "aihe": "lohikäärmeen_linna"
+    },
+    {
+      "id": "T6-005",
+      "taso": 6,
+      "teksti": "Salin keskellä seisoi suuri patsas, jonka jalustaan oli kaiverrettu nimi.",
+      "sanat": [
+        "Salin",
+        "keskellä",
+        "seisoi",
+        "suuri",
+        "patsas,",
+        "jonka",
+        "jalustaan",
+        "oli",
+        "kaiverrettu",
+        "nimi."
+      ],
+      "aihe": "lohikäärmeen_linna"
+    },
+    {
+      "id": "T6-006",
+      "taso": 6,
+      "teksti": "Vanha lohikäärme nosti päätään ja tarkasteli vieraita pitkään aivan hiljaa.",
+      "sanat": [
+        "Vanha",
+        "lohikäärme",
+        "nosti",
+        "päätään",
+        "ja",
+        "tarkasteli",
+        "vieraita",
+        "pitkään",
+        "aivan",
+        "hiljaa."
+      ],
+      "aihe": "lohikäärmeen_linna"
+    },
+    {
+      "id": "T6-007",
+      "taso": 6,
+      "teksti": "Matkalaiset selittivät, että he olivat etsineet Kipinää koko pitkän matkan.",
+      "sanat": [
+        "Matkalaiset",
+        "selittivät,",
+        "että",
+        "he",
+        "olivat",
+        "etsineet",
+        "Kipinää",
+        "koko",
+        "pitkän",
+        "matkan."
+      ],
+      "aihe": "lohikäärmeen_linna"
+    },
+    {
+      "id": "T6-008",
+      "taso": 6,
+      "teksti": "Linnan syvimmässä huoneessa säilytettiin kuningaskunnan tärkeintä aarretta hyvin tarkasti.",
+      "sanat": [
+        "Linnan",
+        "syvimmässä",
+        "huoneessa",
+        "säilytettiin",
+        "kuningaskunnan",
+        "tärkeintä",
+        "aarretta",
+        "hyvin",
+        "tarkasti."
+      ],
+      "aihe": "lohikäärmeen_linna"
+    },
+    {
+      "id": "T6-009",
+      "taso": 6,
+      "teksti": "Hopeinen avain sopi lukkoon, mutta ovi ei liikahtanut lainkaan.",
+      "sanat": [
+        "Hopeinen",
+        "avain",
+        "sopi",
+        "lukkoon,",
+        "mutta",
+        "ovi",
+        "ei",
+        "liikahtanut",
+        "lainkaan."
+      ],
+      "aihe": "lohikäärmeen_linna"
+    },
+    {
+      "id": "T6-010",
+      "taso": 6,
+      "teksti": "Seinään ilmestyi kirjoitus, kun ystävykset sytyttivät kolme kynttilää yhdessä.",
+      "sanat": [
+        "Seinään",
+        "ilmestyi",
+        "kirjoitus,",
+        "kun",
+        "ystävykset",
+        "sytyttivät",
+        "kolme",
+        "kynttilää",
+        "yhdessä."
+      ],
+      "aihe": "lohikäärmeen_linna"
+    },
+    {
+      "id": "T6-011",
+      "taso": 6,
+      "teksti": "Kirjoituksen mukaan aarre löytyisi vain yhteistyön ja rohkeuden avulla.",
+      "sanat": [
+        "Kirjoituksen",
+        "mukaan",
+        "aarre",
+        "löytyisi",
+        "vain",
+        "yhteistyön",
+        "ja",
+        "rohkeuden",
+        "avulla."
+      ],
+      "aihe": "lohikäärmeen_linna"
+    },
+    {
+      "id": "T6-012",
+      "taso": 6,
+      "teksti": "Kipinä kertoi, että joku oli sulkenut linnan salaiset käytävät tarkoituksella.",
+      "sanat": [
+        "Kipinä",
+        "kertoi,",
+        "että",
+        "joku",
+        "oli",
+        "sulkenut",
+        "linnan",
+        "salaiset",
+        "käytävät",
+        "tarkoituksella."
+      ],
+      "aihe": "lohikäärmeen_linna"
+    },
+    {
+      "id": "T6-013",
+      "taso": 6,
+      "teksti": "Ystävykset tutkivat huonetta ja löysivät lattialta oudon kartan aamulla.",
+      "sanat": [
+        "Ystävykset",
+        "tutkivat",
+        "huonetta",
+        "ja",
+        "löysivät",
+        "lattialta",
+        "oudon",
+        "kartan",
+        "aamulla."
+      ],
+      "aihe": "lohikäärmeen_linna"
+    },
+    {
+      "id": "T6-014",
+      "taso": 6,
+      "teksti": "Kartan reunaan oli merkitty salainen reitti linnan korkeimpaan torniin.",
+      "sanat": [
+        "Kartan",
+        "reunaan",
+        "oli",
+        "merkitty",
+        "salainen",
+        "reitti",
+        "linnan",
+        "korkeimpaan",
+        "torniin."
+      ],
+      "aihe": "lohikäärmeen_linna"
+    },
+    {
+      "id": "T6-015",
+      "taso": 6,
+      "teksti": "Kun viimeinen arvoitus ratkesi, linnan kellot alkoivat soida voimakkaasti.",
+      "sanat": [
+        "Kun",
+        "viimeinen",
+        "arvoitus",
+        "ratkesi,",
+        "linnan",
+        "kellot",
+        "alkoivat",
+        "soida",
+        "voimakkaasti."
+      ],
+      "aihe": "lohikäärmeen_linna"
+    },
+    {
+      "id": "T6-016",
+      "taso": 6,
+      "teksti": "Lohikäärme kiitti vieraita ja lupasi auttaa heitä paluumatkalla kotiin.",
+      "sanat": [
+        "Lohikäärme",
+        "kiitti",
+        "vieraita",
+        "ja",
+        "lupasi",
+        "auttaa",
+        "heitä",
+        "paluumatkalla",
+        "kotiin."
+      ],
+      "aihe": "lohikäärmeen_linna"
+    },
+    {
+      "id": "T6-017",
+      "taso": 6,
+      "teksti": "Portaiden yläpäässä odotti huone, jossa paloi ikuinen sininen liekki.",
+      "sanat": [
+        "Portaiden",
+        "yläpäässä",
+        "odotti",
+        "huone,",
+        "jossa",
+        "paloi",
+        "ikuinen",
+        "sininen",
+        "liekki."
+      ],
+      "aihe": "lohikäärmeen_linna"
+    },
+    {
+      "id": "T6-018",
+      "taso": 6,
+      "teksti": "Matkalaiset ymmärsivät, ettei aarre ollut kultaa vaan vanha lupaus.",
+      "sanat": [
+        "Matkalaiset",
+        "ymmärsivät,",
+        "ettei",
+        "aarre",
+        "ollut",
+        "kultaa",
+        "vaan",
+        "vanha",
+        "lupaus."
+      ],
+      "aihe": "lohikäärmeen_linna"
+    },
+    {
+      "id": "T6-019",
+      "taso": 6,
+      "teksti": "Kipinä lensi ystäviensä luo ja asettui iloisena heidän olalleen.",
+      "sanat": [
+        "Kipinä",
+        "lensi",
+        "ystäviensä",
+        "luo",
+        "ja",
+        "asettui",
+        "iloisena",
+        "heidän",
+        "olalleen."
+      ],
+      "aihe": "lohikäärmeen_linna"
+    },
+    {
+      "id": "T6-020",
+      "taso": 6,
+      "teksti": "Aamun ensimmäiset säteet valaisivat linnan, kun matkaajat lähtivät kotiin yhdessä.",
+      "sanat": [
+        "Aamun",
+        "ensimmäiset",
+        "säteet",
+        "valaisivat",
+        "linnan,",
+        "kun",
+        "matkaajat",
+        "lähtivät",
+        "kotiin",
+        "yhdessä."
+      ],
+      "aihe": "lohikäärmeen_linna"
+    }
+  ],
+  "siirtymakysymykset": [
+    {
+      "id": "S1-S2",
+      "tasolta": 1,
+      "seuraavalle_tasolle": 2,
+      "tarina": "Kipinä huomaa polulla pienen kultaisen suomun, joka on pudonnut Säihkeeltä. Sen vieressä on vanha kartta, johon on merkitty Sumun satama.",
+      "kysymys": "Mihin kartta ohjaa Kipinää seuraavaksi?",
+      "vaihtoehdot": [
+        "Sumun satamaan",
+        "Lohikäärmeen linnaan",
+        "Salaisuuksien kirjastoon"
+      ],
+      "oikea": 0,
+      "selitys": "Karttaan on merkitty Sumun satama. Sieltä Kipinä voi etsiä lisää vihjeitä Säihkeestä."
+    },
+    {
+      "id": "S2-S3",
+      "tasolta": 2,
+      "seuraavalle_tasolle": 3,
+      "tarina": "Satamassa vanha veneilijä tunnistaa kultaisen suomun. Hän kertoo nähneensä Säihkeen lentävän kohti Lohikäärmevuoria.",
+      "kysymys": "Mihin suuntaan Säihke lensi?",
+      "vaihtoehdot": [
+        "Kohti Lohikäärmevuoria",
+        "Takaisin Unohdettuun metsään",
+        "Kohti Varjojen laaksoa"
+      ],
+      "oikea": 0,
+      "selitys": "Veneilijä näki Säihkeen lentävän kohti Lohikäärmevuoria. Siksi Kipinän matka jatkuu vuorille."
+    },
+    {
+      "id": "S3-S4",
+      "tasolta": 3,
+      "seuraavalle_tasolle": 4,
+      "tarina": "Vuoripolun päässä on kivinen ovi. Sen pintaan on kaiverrettu kirjan kuva ja sanat: \"Tieto näyttää tien.\" Kipinä arvelee seuraavan vihjeen löytyvän vanhasta kirjasta.",
+      "kysymys": "Mistä Kipinä voisi etsiä seuraavaa vihjettä?",
+      "vaihtoehdot": [
+        "Salaisuuksien kirjastosta",
+        "Sataman veneestä",
+        "Linnan aarrekammiosta"
+      ],
+      "oikea": 0,
+      "selitys": "Oveen on kaiverrettu kirjan kuva ja viesti tiedosta. Se ohjaa Kipinän etsimään vastausta kirjastosta."
+    },
+    {
+      "id": "S4-S5",
+      "tasolta": 4,
+      "seuraavalle_tasolle": 5,
+      "tarina": "Kirjastosta löytyy vanha kirja. Sen kartassa reitti kulkee Varjojen laakson läpi. Sivun reunassa lukee: \"Seuraa kivisiä lyhtyjä.\"",
+      "kysymys": "Minkä paikan kautta kartan reitti kulkee?",
+      "vaihtoehdot": [
+        "Varjojen laakson",
+        "Sumun sataman",
+        "Unohdetun metsän"
+      ],
+      "oikea": 0,
+      "selitys": "Kirjan kartassa reitti kulkee Varjojen laakson läpi. Kiviset lyhdyt auttavat Kipinää löytämään oikean polun."
+    },
+    {
+      "id": "S5-S6",
+      "tasolta": 5,
+      "seuraavalle_tasolle": 6,
+      "tarina": "Laakson kivipaateen on kaiverrettu viesti: \"Säihke odottaa Lohikäärmeen linnan korkeimmassa tornissa.\" Kipinä tietää nyt, mistä etsiä ystäväänsä.",
+      "kysymys": "Missä Säihke odottaa ystäväänsä?",      "vaihtoehdot": [
+        "Lohikäärmeen linnan korkeimmassa tornissa",
+        "Salaisuuksien kirjaston kellarissa",
+        "Sumun sataman veneessä"
+      ],
+      "oikea": 0,
+      "selitys": "Kivipaaden viesti kertoo, että Säihke odottaa Lohikäärmeen linnan korkeimmassa tornissa. Nyt Kipinä tietää, minne suunnata."
+    }
+  ]
+}
