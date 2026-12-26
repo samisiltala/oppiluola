@@ -39,11 +39,28 @@ const backgroundMusic = $("background-music");
   backgroundMusic.load();
 
   let musicEnabled = true;
+  let musicFileAvailable = true;
+
+  backgroundMusic.addEventListener("error", () => {
+    musicFileAvailable = false;
+    updateMusicButton();
+  });
+  backgroundMusic.addEventListener("loadeddata", () => {
+    musicFileAvailable = true;
+    updateMusicButton();
+  });
 
   function updateMusicButton() {
     const button = $("music-toggle");
     const label = $("music-label");
     if (!button || !label) return;
+    if (!musicFileAvailable) {
+      button.disabled = true;
+      button.setAttribute("aria-pressed", "false");
+      label.textContent = "Musiikki puuttuu";
+      button.title = "Lisää Peaceful Relaxing Time -MP3 pelin kansioon";
+      return;
+    }
     const playing = !backgroundMusic.paused && !backgroundMusic.ended;
     button.setAttribute("aria-pressed", String(playing));
     button.disabled = false;
