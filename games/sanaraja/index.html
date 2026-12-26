@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#102c36">
   <title>Sanaraja – Kipinä etsii Säihkettä</title>
-  <link rel="stylesheet" href="style.css?v=2.8">
+  <link rel="stylesheet" href="style.css?v=2.9">
 </head>
 <body>
   <section id="intro-screen" class="intro-screen" aria-labelledby="intro-title">
@@ -104,10 +104,6 @@
       <span class="fullscreen-icon" aria-hidden="true">⛶</span>
       <span class="fullscreen-label">Koko näytölle</span>
     </button>
-    <a class="fullscreen-button home-button game-home-button" href="../../"
-       aria-label="Palaa Oppiluolan aloitusnäytölle" title="Kotiin">
-      <span class="home-button-icon" aria-hidden="true">⌂</span><span class="home-button-label">Kotiin</span>
-    </a>
 
     <div id="score-hud" class="score-hud" aria-live="polite" aria-label="Kokonaispisteet">
       <span class="score-hud-symbol" aria-hidden="true">✦</span>
@@ -280,6 +276,10 @@
       </section>
     </div>
   </main>
+  <a class="fullscreen-button home-button game-home-button" href="../../"
+     aria-label="Palaa Oppiluolan aloitusnäytölle" title="Kotiin">
+    <span class="home-button-icon" aria-hidden="true">⌂</span><span class="home-button-label">Kotiin</span>
+  </a>
   <audio id="background-music" src="audio/taustamusiikki.mp3"
          autoplay loop preload="auto" aria-hidden="true"></audio>
   <script src="game.js?v=2.7"></script>
