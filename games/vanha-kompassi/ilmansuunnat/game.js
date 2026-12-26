@@ -32,7 +32,6 @@
     }
   ];
   const allKeys = directions.map((direction) => direction.key);
-  const cardinalKeys = ["N", "E", "S", "W"];
   const isAdventure = new URLSearchParams(window.location.search).get("seikkailu") === "1";
 
   let voiceEnabled = true;
@@ -46,8 +45,6 @@
   let simonInputIndex = 0;
   let simonRound = 0;
   let simonScore = 0;
-  let simonBest = 0;
-  let simonDirectionCount = 4;
   let simonPhase = "idle";
   let simonAdventure = false;
   let lastWrongDirection = null;
@@ -293,30 +290,21 @@
     $("simon-stage").hidden = true;
     $("simon-end-panel").hidden = true;
     $("simon-score").textContent = "0";
-    $("simon-prompt").textContent = "Valitse ensin harjoituksen vaikeus.";
+    $("simon-prompt").textContent = "Kaikki kahdeksan ilmansuuntaa ovat mukana.";
   }
 
-  function setDifficulty(count) {
-    simonDirectionCount = count;
-    document.querySelectorAll(".difficulty-button").forEach((button) => {
-      const selected = Number(button.dataset.count) === count;
-      button.classList.toggle("selected", selected);
-      button.setAttribute("aria-pressed", String(selected));
-    });
-  }
-
-  function getBest(count) {
+  function getBest() {
     try {
-      return Number(window.localStorage.getItem("oppiluola-kompassi-simon-best-" + count) || 0);
+      return Number(window.localStorage.getItem("oppiluola-kompassi-simon-best-8") || 0);
     } catch (error) {
       return 0;
     }
   }
 
-  function saveBest(count, score) {
+  function saveBest(score) {
     try {
-      const key = "oppiluola-kompassi-simon-best-" + count;
-      const best = Math.max(getBest(count), score);
+      const key = "oppiluola-kompassi-simon-best-8";
+      const best = Math.max(getBest(), score);
       window.localStorage.setItem(key, String(best));
       return best;
     } catch (error) {
@@ -324,8 +312,7 @@
     }
   }
 
-  function startSimon(count, adventure = false) {
-    simonDirectionCount = count;
+  function startSimon(adventure = false) {
     simonAdventure = adventure;
     simonSequence = [];
     simonInputIndex = 0;
@@ -336,17 +323,52 @@
     runToken += 1;
     const token = runToken;
     $("simon-score").textContent = "0";
-    $("simon-best").textContent = String(getBest(count));
+    $("simon-best").textContent = String(getBest());
     $("simon-end-panel").hidden = true;
     $("simon-setup").hidden = true;
     $("simon-stage").hidden = false;
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
     document.querySelectorAll(".simon-pad").forEach((pad) => {
-      const active = count === 8 || cardinalKeys.includes(pad.dataset.direction);
-      pad.classList.toggle("inactive", !active);
-      pad.disabled = !active;
-      pad.classList.remove("is-lit", "is-wrong");
+      pad.classList.remove("inactive", "is-lit", "is-wrong");
+      pad.disabled = false;
     });
     nextSimonRound(token);
+  }
+
+  async function speakDirectionAndWait(text, token) {
+    if (token !== runToken) return;
+    if (!voiceEnabled || !("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+      await delay(720);
+      return;
+    }
+    await new Promise((resolve) => {
+      let finished = false;
+      let fallbackTimer;
+      const finish = () => {
+        if (finished) return;
+        finished = true;
+        window.clearTimeout(fallbackTimer);
+        resolve();
+      };
+      try {
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = "fi-FI";
+        utterance.rate = 0.82;
+        utterance.pitch = 1;
+        utterance.volume = 1;
+        utterance.onend = finish;
+        utterance.onerror = finish;
+        fallbackTimer = window.setTimeout(finish, Math.max(2600, text.length * 280 + 900));
+        window.speechSynthesis.cancel();
+        if (token !== runToken || !voiceEnabled) {
+          finish();
+          return;
+        }
+        window.speechSynthesis.speak(utterance);
+      } catch (error) {
+        finish();
+      }
+    });
   }
 
   async function flashDirection(key, token) {
@@ -355,10 +377,10 @@
     if (!pad) return;
     pad.classList.add("is-lit");
     $("simon-prompt").textContent = byKey[key].label;
-    say(byKey[key].label);
-    await delay(720);
+    await speakDirectionAndWait(byKey[key].label, token);
+    if (token !== runToken) return;
     pad.classList.remove("is-lit");
-    await delay(190);
+    await delay(180);
   }
 
   async function nextSimonRound(token) {
@@ -367,7 +389,7 @@
       finishAdventure();
       return;
     }
-    const available = simonDirectionCount === 4 ? cardinalKeys : allKeys;
+    const available = allKeys;
     const nextKey = available[Math.floor(Math.random() * available.length)];
     simonSequence.push(nextKey);
     simonRound = simonSequence.length;
@@ -393,7 +415,7 @@
       lastWrongDirection = key;
       simonPhase = "over";
       const token = ++runToken;
-      const best = saveBest(simonDirectionCount, simonScore);
+      const best = saveBest(simonScore);
       $("simon-best").textContent = String(best);
       $("simon-end-eyebrow").textContent = "SARJA KATKESI";
       $("simon-end-title").textContent = "Hyvä yritys!";
@@ -417,7 +439,7 @@
       simonPhase = "success";
       simonScore += 10;
       $("simon-score").textContent = String(simonScore);
-      const best = saveBest(simonDirectionCount, simonScore);
+      const best = saveBest(simonScore);
       $("simon-best").textContent = String(best);
       $("simon-prompt").textContent = "Oikein! Hienosti muistettu.";
       $("simon-feedback").textContent = "Seuraavalla kierroksella sarjaan tulee yksi suunta lisää.";
@@ -463,17 +485,14 @@
   $("start-adventure").addEventListener("click", startAdventure);
   $("next-compass-stage").addEventListener("click", nextCompassStage);
   $("compass-to-simon").addEventListener("click", () => {
-    if (isAdventureRun) startSimon(4, true);
+    if (isAdventureRun) startSimon(true);
     else openSimonSetup();
   });
   $("compass-back-menu").addEventListener("click", returnToModuleMenu);
   $("simon-back-menu").addEventListener("click", returnToModuleMenu);
-  $("start-simon").addEventListener("click", () => startSimon(simonDirectionCount, false));
-  $("simon-retry").addEventListener("click", () => startSimon(simonDirectionCount, simonAdventure));
-  $("restart-simon").addEventListener("click", () => startSimon(simonDirectionCount, simonAdventure));
-  document.querySelectorAll(".difficulty-button").forEach((button) => {
-    button.addEventListener("click", () => setDifficulty(Number(button.dataset.count)));
-  });
+  $("start-simon").addEventListener("click", () => startSimon(false));
+  $("simon-retry").addEventListener("click", () => startSimon(simonAdventure));
+  $("restart-simon").addEventListener("click", () => startSimon(simonAdventure));
   document.querySelectorAll(".simon-pad").forEach((pad) => {
     pad.addEventListener("click", () => handleSimonPress(pad.dataset.direction));
   });
@@ -486,6 +505,5 @@
     $("standalone-options").hidden = false;
   }
   setVoiceButton();
-  setDifficulty(4);
-  $("simon-best").textContent = String(getBest(4));
+  $("simon-best").textContent = String(getBest());
 })();
