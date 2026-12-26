@@ -33,6 +33,103 @@
   ];
   const allKeys = directions.map((direction) => direction.key);
   const isAdventure = new URLSearchParams(window.location.search).get("seikkailu") === "1";
+const backgroundMusic = $("background-music");
+  const musicPartPaths = Array.from({ length: 10 }, (_, index) =>
+    "audio/parts/part-" + String(index + 1).padStart(2, "0") + ".bin"
+  );
+  let musicEnabled = true;
+  let musicReady = false;
+  let musicLoadPromise = null;
+
+  function updateMusicButton() {
+    const button = $("music-toggle");
+    const label = $("music-label");
+    if (!button || !label) return;
+    if (!musicReady) {
+      button.disabled = true;
+      button.setAttribute("aria-pressed", "false");
+      label.textContent = "Ladataan…";
+      button.title = "Taustamusiikkia ladataan";
+      return;
+    }
+    button.disabled = false;
+    const playing = !backgroundMusic.paused;
+    button.setAttribute("aria-pressed", String(playing));
+    label.textContent = playing ? "Musiikki pois" : "Musiikki päälle";
+    button.title = playing ? "Sammuta taustamusiikki" : "Käynnistä taustamusiikki";
+    button.setAttribute("aria-label", button.title);
+  }
+
+  function prepareBackgroundMusic() {
+    if (musicReady) return Promise.resolve(true);
+    if (musicLoadPromise) return musicLoadPromise;
+    musicLoadPromise = (async () => {
+      try {
+        const parts = await Promise.all(musicPartPaths.map(async (path) => {
+          const response = await fetch(path);
+          if (!response.ok) throw new Error("Taustamusiikin osaa ei voitu ladata: " + path);
+          return response.arrayBuffer();
+        }));
+        backgroundMusic.src = URL.createObjectURL(new Blob(parts, { type: "audio/mpeg" }));
+        backgroundMusic.volume = 0.22;
+        backgroundMusic.load();
+        musicReady = true;
+        updateMusicButton();
+        return true;
+      } catch (error) {
+        musicLoadPromise = null;
+        const label = $("music-label");
+        if (label) label.textContent = "Musiikki ei latautunut";
+        const button = $("music-toggle");
+        if (button) {
+          button.disabled = false;
+          button.title = "Yritä ladata taustamusiikki uudelleen";
+        }
+        return false;
+      }
+    })();
+    return musicLoadPromise;
+  }
+
+  function startBackgroundMusic() {
+    if (!musicEnabled) return;
+    if (!musicReady) {
+      prepareBackgroundMusic().then((ready) => {
+        if (ready && musicEnabled) {
+          const attempt = backgroundMusic.play();
+          if (attempt && typeof attempt.then === "function") {
+            attempt.then(updateMusicButton).catch(updateMusicButton);
+          }
+        }
+      });
+      return;
+    }
+    try {
+      const attempt = backgroundMusic.play();
+      if (attempt && typeof attempt.then === "function") {
+        attempt.then(updateMusicButton).catch(updateMusicButton);
+      }
+    } catch (error) {
+      updateMusicButton();
+    }
+  }
+
+  function toggleBackgroundMusic() {
+    if (!musicReady) {
+      prepareBackgroundMusic().then((ready) => { if (ready) startBackgroundMusic(); });
+      return;
+    }
+    if (backgroundMusic.paused) {
+      musicEnabled = true;
+      startBackgroundMusic();
+    } else {
+      musicEnabled = false;
+      backgroundMusic.pause();
+      updateMusicButton();
+    }
+  }
+
+
 
   let voiceEnabled = true;
   let compassStage = 0;
@@ -177,6 +274,7 @@
   }
 
   function startAdventure() {
+    startBackgroundMusic();
     enterPlayMode();
     isAdventureRun = true;
     compassScore = 0;
@@ -187,6 +285,7 @@
   }
 
   function openCompass() {
+    startBackgroundMusic();
     enterPlayMode();
     isAdventureRun = false;
     compassScore = 0;
@@ -341,6 +440,7 @@
   }
 
   function openSimonSetup() {
+    startBackgroundMusic();
     enterPlayMode();
     startSimon(false);
   }
@@ -495,6 +595,10 @@
     showView("module-menu");
   }
 
+  $("music-toggle").addEventListener("click", toggleBackgroundMusic);
+  backgroundMusic.addEventListener("play", updateMusicButton);
+  backgroundMusic.addEventListener("pause", updateMusicButton);
+
   $("voice-toggle").addEventListener("click", () => {
     voiceEnabled = !voiceEnabled;
     setVoiceButton();
@@ -524,5 +628,9 @@
   }
   showView("module-menu");
   setVoiceButton();
+  updateMusicButton();
+  prepareBackgroundMusic().then((ready) => {
+    if (ready) startBackgroundMusic();
+  });
   $("simon-best").textContent = String(getBest());
 })();
