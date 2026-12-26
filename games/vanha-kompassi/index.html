@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081b20">
+  <title>Vanha kompassi – Oppiluola</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=MedievalSharp&family=Crimson+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=1.0">
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="../../" aria-label="Takaisin Oppiluolan etusivulle">
+        <span class="brand-mark">✦</span><span>OPPILUOLA</span>
+      </a>
+      <a class="back-link" href="../../"><span aria-hidden="true">←</span> Takaisin luolaan</a>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> KOLMANNEN LUOKAN SEIKKAILU</p>
+        <h1>Vanha <em>kompassi</em></h1>
+        <p class="hero-lead">Löydä suunta, opi lukemaan karttaa ja seuraa jälkiä tuntemattomaan.</p>
+        <p class="hero-text">Vanha kartanlukija on jättänyt jälkeensä kolme tehtävää. Ensin opit tuntemaan ilmansuunnat. Sen jälkeen pääset tutkimaan opaskarttaa ja lopulta suunnistuskarttaa.</p>
+      </div>
+      <div class="hero-object" aria-hidden="true">
+        <div class="object-glow"></div>
+        <img src="../../assets/portal/vanha-kompassi.svg" alt="">
+        <span class="object-caption">SUUNTA NÄYTTÄÄ TIEN</span>
+      </div>
+    </section>
+
+    <section class="adventure-banner" aria-labelledby="adventure-title">
+      <div class="adventure-icon" aria-hidden="true">✧</div>
+      <div class="adventure-copy">
+        <p class="section-kicker">KOKO MATKA</p>
+        <h2 id="adventure-title">Aloita suunnistusseikkailu</h2>
+        <p>Kulje kolme etappia järjestyksessä. Seikkailu alkaa ilmansuunnista.</p>
+      </div>
+      <a class="gold-button" href="ilmansuunnat/?seikkailu=1">Aloita seikkailu <span aria-hidden="true">→</span></a>
+    </section>
+
+    <section class="practice-section" aria-labelledby="practice-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">VALITSE HARJOITUS</p>
+          <h2 id="practice-title">Tai harjoittele yhtä taitoa</h2>
+        </div>
+        <p class="section-note">Voit tulla harjoittelemaan myös suoraan yhtä aihetta.</p>
+      </div>
+      <div class="module-grid">
+        <a class="module-card available" href="ilmansuunnat/">
+          <div class="card-art compass-card-art"><img src="../../assets/portal/vanha-kompassi.svg" alt=""></div>
+          <div class="card-copy">
+            <span class="card-status"><i></i> PELATTAVISSA</span>
+            <h3>Ilmansuunnat</h3>
+            <p>Opettele neljä pääilmansuuntaa ja niiden välissä olevat suunnat.</p>
+            <span class="card-link">Avaa harjoitukset <b aria-hidden="true">↗</b></span>
+          </div>
+        </a>
+        <article class="module-card coming-soon" aria-label="Opaskartta, tulossa">
+          <div class="card-art map-card-art" aria-hidden="true">
+            <svg viewBox="0 0 120 104" role="img" aria-hidden="true">
+              <path d="M10 19 43 9l34 10 32-10v75l-32 10-34-10-33 10z" fill="#e5d1a7" stroke="#8b6735" stroke-width="4" stroke-linejoin="round"/>
+              <path d="m43 9v75m34-65v75" fill="none" stroke="#9b7a4c" stroke-width="2"/>
+              <path d="M21 37 34 29 44 48 59 31 73 50 99 28M21 69 36 58 51 70 66 58 82 73 103 58" fill="none" stroke="#698171" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="59" cy="49" r="6" fill="#a24e35" stroke="#f6e2b9" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="card-copy">
+            <span class="card-status muted"><i></i> TULOSSA</span>
+            <h3>Opaskartta</h3>
+            <p>Tutki kartan merkkejä, reittejä ja paikkoja.</p>
+            <span class="card-link muted-link">Rakennetaan seuraavaksi</span>
+          </div>
+        </article>
+        <article class="module-card coming-soon" aria-label="Suunnistuskartta, tulossa">
+          <div class="card-art orienteering-card-art" aria-hidden="true">
+            <svg viewBox="0 0 120 104" role="img" aria-hidden="true">
+              <path d="M8 11h104v82H8z" fill="#e5d1a7" stroke="#8b6735" stroke-width="4"/>
+              <path d="M16 20h88M16 84h88M21 15v74M99 15v74" stroke="#9b7a4c" stroke-width="2" opacity=".65"/>
+              <path d="m18 72 22-18 12 9 19-25 28 15" fill="none" stroke="#b65c45" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="18" cy="72" r="7" fill="#fff2cf" stroke="#bd5941" stroke-width="3"/>
+              <circle cx="99" cy="53" r="7" fill="#fff2cf" stroke="#bd5941" stroke-width="3"/>
+              <path d="M55 20 68 42H42z" fill="#66806b" opacity=".85"/>
+            </svg>
+          </div>
+          <div class="card-copy">
+            <span class="card-status muted"><i></i> TULOSSA</span>
+            <h3>Suunnistuskartta</h3>
+            <p>Opettele suunnistusmerkit ja seuraa rastilta toiselle.</p>
+            <span class="card-link muted-link">Rakennetaan seuraavaksi</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>VANHA KOMPASSI</span><span class="footer-star">✦</span><span>SUUNTA LÖYTYY HARJOITTELEMALLA</span>
+    </footer>
+  </main>
+</body>
+</html>
