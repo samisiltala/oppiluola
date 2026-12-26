@@ -984,3 +984,72 @@ body.is-playing {
   background-repeat:no-repeat;
   background-attachment:fixed;
 }
+
+
+/* OLD COMPASS 1.8 – shared map in the module menu, larger compass labels and ambient music controls. */
+body.is-module-menu-view,
+body.is-playing {
+  background-color:#17384b;
+  background-image:
+    linear-gradient(rgba(7,28,42,.22),rgba(7,28,42,.30)),
+    url("images/merikartta-sininen.webp");
+  background-position:center center;
+  background-size:cover;
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+}
+body.is-playing .music-toggle,
+.music-toggle {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  min-height:34px;
+  padding:6px 11px;
+  border:1px solid rgba(215,183,120,.58);
+  border-radius:3px 11px 3px 11px;
+  color:#f4e3bf;
+  background:rgba(38,25,14,.72);
+  box-shadow:0 3px 10px rgba(0,0,0,.2);
+  font:700 .65rem Cinzel,Georgia,serif;
+  letter-spacing:.03em;
+}
+.music-toggle:hover:not(:disabled){filter:brightness(1.15)}
+.music-toggle:disabled{opacity:.7;cursor:wait}
+.music-credit{
+  position:fixed;
+  z-index:280;
+  left:12px;
+  bottom:6px;
+  max-width:calc(100% - 24px);
+  padding:3px 8px;
+  border:1px solid rgba(225,193,131,.2);
+  border-radius:4px 8px 4px 8px;
+  color:#f0e2c4;
+  background:rgba(7,25,37,.62);
+  font:500 .58rem "Crimson Pro",Georgia,serif;
+  text-shadow:0 1px 3px rgba(0,0,0,.7);
+}
+.music-credit a{color:#f4d79a;text-decoration:underline;text-underline-offset:2px}
+body.is-playing .direction-slot,
+body.is-playing .direction-fixed,
+body.is-playing .direction-placed{
+  font-size:clamp(.72rem,.95vw,.96rem);
+}
+body.is-playing .direction-tile{
+  font-size:clamp(.72rem,.9vw,.9rem);
+}
+body.is-playing .tile-panel-heading h2{font-size:1.2rem}
+body.is-playing .tile-panel-heading p{font-size:1.04rem;line-height:1.3}
+body.is-playing .feedback{font-size:1.08rem;line-height:1.3}
+@media(max-width:620px){
+  body.is-module-menu-view,body.is-playing{background-attachment:scroll}
+  .music-toggle{min-height:32px;padding:5px 8px;font-size:.59rem;gap:4px}
+  .music-credit{left:6px;bottom:3px;font-size:.48rem;padding:2px 5px}
+  body.is-playing .direction-slot,
+  body.is-playing .direction-fixed,
+  body.is-playing .direction-placed{font-size:.56rem}
+  body.is-playing .direction-tile{font-size:.55rem}
+  body.is-playing .tile-panel-heading p{font-size:.86rem}
+  body.is-playing .feedback{font-size:.9rem}
+}
