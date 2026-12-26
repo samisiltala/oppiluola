@@ -2743,3 +2743,38 @@ body:not(.intro-active)[data-world-level="6"] {
     justify-content: center;
   }
 }
+
+
+/* SANARAJA 2.9 – keep the home control outside the clipped game stage. */
+body:not(.intro-active) > .game-home-button {
+  display: inline-flex;
+  position: fixed;
+  z-index: 300;
+  top: 70px;
+  left: 18px;
+  margin: 0;
+  min-height: 36px;
+  border-color: rgba(233,216,177,.55);
+  background: rgba(5,23,24,.82);
+  color: #fff1d2;
+  box-shadow: 0 5px 18px rgba(0,0,0,.32);
+  backdrop-filter: blur(8px);
+}
+body.intro-active > .game-home-button {
+  display: none;
+}
+body:not(.intro-active) > .game-home-button:hover {
+  border-color: rgba(255,222,150,.95);
+  background: rgba(72,52,27,.88);
+  box-shadow: 0 0 18px rgba(255,210,120,.35), 0 5px 18px rgba(0,0,0,.32);
+}
+@media (max-width: 600px) {
+  body:not(.intro-active) > .game-home-button {
+    top: 58px;
+    left: 10px;
+    width: 38px;
+    min-height: 38px;
+    padding: 6px;
+    justify-content: center;
+  }
+}
