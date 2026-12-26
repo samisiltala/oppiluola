@@ -49,10 +49,66 @@
   let simonAdventure = false;
   let lastWrongDirection = null;
   let runToken = 0;
+  let simonAudioContext = null;
+  const directionTones = {
+    N: 261.63,   // C1
+    NE: 293.66,  // D1
+    E: 329.63,   // E1
+    SE: 349.23,  // F1
+    S: 392.00,   // G1
+    SW: 440.00,  // A1
+    W: 493.88,   // H1
+    NW: 523.25   // C2
+  };
 
   function showView(id) {
     views.forEach((viewId) => { $(viewId).hidden = viewId !== id; });
+    document.body.classList.toggle("is-simon-view", id === "simon-view");
     window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  function unlockSimonAudio() {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) return;
+    try {
+      if (!simonAudioContext || simonAudioContext.state === "closed") {
+        simonAudioContext = new AudioContextClass();
+      }
+      if (simonAudioContext.state === "suspended") {
+        const resume = simonAudioContext.resume();
+        if (resume && typeof resume.catch === "function") resume.catch(() => {});
+      }
+    } catch (error) {
+      // If Web Audio is unavailable, the visual Simon game still works.
+    }
+  }
+
+  function playDirectionTone(key, durationMs = 140) {
+    if (!simonAudioContext || !directionTones[key]) return;
+    try {
+      const context = simonAudioContext;
+      const oscillator = context.createOscillator();
+      const gain = context.createGain();
+      const now = context.currentTime;
+      const duration = Math.max(0.07, durationMs / 1000);
+
+      oscillator.type = "sine";
+      oscillator.frequency.setValueAtTime(directionTones[key], now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.14, now + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      oscillator.connect(gain);
+      gain.connect(context.destination);
+      oscillator.onended = () => {
+        oscillator.disconnect();
+        gain.disconnect();
+      };
+      oscillator.start(now);
+      oscillator.stop(now + duration + 0.025);
+    } catch (error) {
+      // Sound is an enhancement; color and light feedback remain available.
+    }
   }
 
   function enterPlayMode() {
@@ -308,6 +364,7 @@
 
   function startSimon(adventure = false) {
     showView("simon-view");
+    unlockSimonAudio();
     simonAdventure = adventure;
     simonSequence = [];
     simonInputIndex = 0;
@@ -330,52 +387,17 @@
     nextSimonRound(token);
   }
 
-  async function speakDirectionAndWait(text, token) {
-    if (token !== runToken) return;
-    if (!voiceEnabled || !("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
-      await delay(720);
-      return;
-    }
-    await new Promise((resolve) => {
-      let finished = false;
-      let fallbackTimer;
-      const finish = () => {
-        if (finished) return;
-        finished = true;
-        window.clearTimeout(fallbackTimer);
-        resolve();
-      };
-      try {
-        const utterance = new SpeechSynthesisUtterance(text);
-        utterance.lang = "fi-FI";
-        utterance.rate = 0.82;
-        utterance.pitch = 1;
-        utterance.volume = 1;
-        utterance.onend = finish;
-        utterance.onerror = finish;
-        fallbackTimer = window.setTimeout(finish, Math.max(2600, text.length * 280 + 900));
-        window.speechSynthesis.cancel();
-        if (token !== runToken || !voiceEnabled) {
-          finish();
-          return;
-        }
-        window.speechSynthesis.speak(utterance);
-      } catch (error) {
-        finish();
-      }
-    });
-  }
-
   async function flashDirection(key, token) {
     if (token !== runToken) return;
     const pad = document.querySelector('.simon-pad[data-direction="' + key + '"]');
     if (!pad) return;
     pad.classList.add("is-lit");
-    $("simon-prompt").textContent = byKey[key].label;
-    await speakDirectionAndWait(byKey[key].label, token);
+    playDirectionTone(key, 140);
+    $("simon-prompt").textContent = "Katso värit ja kuuntele sävelet...";
+    await delay(175);
     if (token !== runToken) return;
     pad.classList.remove("is-lit");
-    await delay(180);
+    await delay(85);
   }
 
   async function nextSimonRound(token) {
@@ -392,8 +414,8 @@
     simonPhase = "showing";
     $("simon-round").textContent = String(simonRound);
     $("simon-prompt").textContent = "Katso ja kuuntele...";
-    $("simon-feedback").textContent = "Sarja näytetään kohta.";
-    await delay(650);
+    $("simon-feedback").textContent = "Sarja alkaa kohta.";
+    await delay(380);
     for (const key of simonSequence) {
       if (token !== runToken) return;
       await flashDirection(key, token);
@@ -407,6 +429,7 @@
   async function handleSimonPress(key) {
     if (simonPhase !== "input") return;
     if (key !== simonSequence[simonInputIndex]) {
+      playDirectionTone(key, 125);
       lastWrongDirection = key;
       simonPhase = "over";
       const token = ++runToken;
@@ -416,17 +439,18 @@
       $("simon-end-title").textContent = "Hyvä yritys!";
       const expected = byKey[simonSequence[simonInputIndex]].label;
       $("simon-end-copy").textContent = "Pääsit kierrokseen " + simonRound + ". Seuraavaksi olisi ollut " + expected.toLowerCase() + ". Kerää pisteitä ja yritä uudelleen.";
+      $("simon-stage").hidden = true;
       $("simon-end-panel").hidden = false;
-      $("simon-feedback").textContent = "Sarja katkesi. Yritetäänkö uudelleen?";
-      say("Yritä uudelleen");
       document.querySelectorAll(".simon-pad").forEach((pad) => { pad.disabled = true; });
+      $("simon-retry").focus({ preventScroll: true });
       return;
     }
 
     const pad = document.querySelector('.simon-pad[data-direction="' + key + '"]');
     pad.classList.add("is-lit");
+    playDirectionTone(key, 125);
     $("simon-prompt").textContent = byKey[key].label;
-    await delay(230);
+    await delay(145);
     pad.classList.remove("is-lit");
     simonInputIndex += 1;
 
@@ -438,7 +462,6 @@
       $("simon-best").textContent = String(best);
       $("simon-prompt").textContent = "Oikein! Hienosti muistettu.";
       $("simon-feedback").textContent = "Seuraavalla kierroksella sarjaan tulee yksi suunta lisää.";
-      say("Oikein!");
       const token = runToken;
       await delay(950);
       if (token !== runToken) return;
@@ -453,7 +476,6 @@
     simonPhase = "finished";
     runToken += 1;
     showView("adventure-complete");
-    say("Seikkailun ensimmäinen etappi on valmis.");
   }
 
   function returnToModuleMenu() {
