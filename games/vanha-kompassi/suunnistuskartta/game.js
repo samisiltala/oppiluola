@@ -200,6 +200,7 @@
     bestScore = readBestScore();
 
     $("active-mode-name").textContent = MODE_NAMES[mode];
+    $("game-view").dataset.mode = mode;
     $("timer-wrap").classList.remove("urgent");
     renderScoreboard();
     renderTimer();
