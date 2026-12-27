@@ -440,6 +440,10 @@ const backgroundMusic = $("background-music");
     $("simon-score").textContent = "0";
     $("simon-best").textContent = String(getBest());
     $("simon-end-panel").hidden = true;
+    $("simon-continue-adventure").hidden = true;
+    $("simon-retry").className = "primary-button";
+    $("simon-retry").textContent = "Yritä uudelleen ↻";
+    $("simon-back-menu").hidden = false;
     $("simon-setup").hidden = true;
     $("simon-stage").hidden = false;
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
@@ -538,6 +542,23 @@ const backgroundMusic = $("background-music");
   function finishAdventure() {
     simonPhase = "finished";
     runToken += 1;
+    const best = saveBest(simonScore);
+    $("simon-best").textContent = String(best);
+    $("simon-end-eyebrow").textContent = "ETAPPI SUORITETTU";
+    $("simon-end-title").textContent = "Suuntamuisti hallussa!";
+    $("simon-end-copy").textContent = "Mahtavaa! Toistit viisi kierrosta pitenevää suuntasarjaa. Haluatko jatkaa seikkailua opaskarttaan vai kokeilla muistipeliä uudelleen?";
+    $("simon-stage").hidden = true;
+    $("simon-end-panel").hidden = false;
+    $("simon-continue-adventure").hidden = false;
+    $("simon-retry").className = "quiet-button";
+    $("simon-retry").textContent = "Kokeile uudelleen ↻";
+    $("simon-back-menu").hidden = true;
+    $("simon-continue-adventure").focus({ preventScroll: true });
+  }
+
+  function continueAdventure() {
+    if (!simonAdventure || simonPhase !== "finished") return;
+    $("simon-end-panel").hidden = true;
     showView("adventure-complete");
   }
 
@@ -575,6 +596,7 @@ const backgroundMusic = $("background-music");
   $("simon-back-menu").addEventListener("click", returnToModuleMenu);
   $("start-simon").addEventListener("click", () => startSimon(false));
   $("simon-retry").addEventListener("click", () => startSimon(simonAdventure));
+  $("simon-continue-adventure").addEventListener("click", continueAdventure);
   $("restart-simon").addEventListener("click", () => startSimon(simonAdventure));
   document.querySelectorAll(".simon-pad").forEach((pad) => {
     pad.addEventListener("click", () => handleSimonPress(pad.dataset.direction));
