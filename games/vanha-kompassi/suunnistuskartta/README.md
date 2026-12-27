@@ -31,3 +31,13 @@ Ulkoasu on tarkoituksella selkeä ja pelimäinen: tumma metsätausta, suuret neo
 - Karttamerkkikuvat näytetään lähes valkoisella alustalla sekä päätehtävässä että kuvavaihtoehdoissa.
 - Nimi-kuva-tehtävän sanakortti säilyttää tumman taustan ja vaalean tekstin.
 - Pelinäkymät on sovitettu selaimen koko näkyvään alueeseen; sivun vieritys on estetty.
+
+
+## Musiikki ja putkibonus (seuraava testipäivitys)
+
+- Taustamusiikin tiedostonimi on `background-music.mp3`.
+- Musiikki käynnistyy pelimuodon valinnan yhteydessä selaimen käyttäjäeleestä ja jatkuu kierroksen ajan silmukkana.
+- Äänikytkin ohjaa sekä taustamusiikkia että äänitehosteita.
+- Kolmen oikein vastatun tehtävän putki antaa nyt +2 bonuspistettä. Kolme putkipalloa täyttyy näkyvästi, ja bonusviesti näkyy ennen seuraavaa tehtävää.
+- Pitkät vastausnimet rivittyvät painikkeiden sisällä.
+- Pelinäkymä pyytää selaimelta koko näytön tilaa pelimuodon valinnassa; jos selain estää pyynnön, peli käyttää silti koko käytettävissä olevan näkymän.
