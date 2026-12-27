@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=3.2">
+  <link rel="stylesheet" href="style.css?v=3.3">
 </head>
 <body>
   <header class="site-header">
@@ -18,7 +18,7 @@
     </a>
     <div class="header-actions">
       <button id="sound-toggle" class="sound-toggle" type="button" aria-pressed="true" aria-label="Äänitehosteet päällä">
-        <span id="sound-icon" aria-hidden="true">♫</span><span id="sound-label">ÄÄNET ON</span>
+        <span id="sound-icon" aria-hidden="true">♫</span><span id="sound-label">MUSIIKKI ON</span>
       </button>
       <a class="back-link" href="../">⌂ KOTI</a>
     </div>
@@ -74,7 +74,12 @@
           </div>
           <div class="hud-stat streak-stat">
             <span class="hud-label">PUTKI</span>
-            <strong id="streak">0 / 3</strong>
+            <div id="streak-meter" class="streak-meter" aria-label="Putki 0/3">
+              <span class="streak-pip"></span>
+              <span class="streak-pip"></span>
+              <span class="streak-pip"></span>
+              <strong id="streak">0 / 3</strong>
+            </div>
           </div>
           <span id="active-mode-name" class="sr-only"></span>
           <span id="correct-count" class="sr-only">0</span>
@@ -122,6 +127,7 @@
     <p id="load-error" class="load-error" hidden>PELIN LATAAMINEN EPÄONNISTUI. PÄIVITÄ SIVU.</p>
   </main>
 
-  <script src="game.js?v=2.2"></script>
+  <audio id="background-music" src="background-music.mp3" preload="none" loop></audio>
+  <script src="game.js?v=2.3"></script>
 </body>
 </html>
