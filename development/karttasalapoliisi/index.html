@@ -196,6 +196,16 @@
     @media(max-width:600px){#directionToggle{font-size:10px;padding:5px 7px;}}
     [hidden] {display:none !important;}
 
+    /* Seikkailun valmistumisruutu ennen diplomin avaamista */
+    #adventureVictory {position:fixed;inset:0;z-index:900;display:grid;place-items:center;padding:clamp(14px,3vw,32px);background:radial-gradient(ellipse at center,#405d43ed 0%,#17251bf5 76%);}
+    #adventureVictory[hidden] {display:none !important;}
+    .victory-card {width:min(720px,94vw);padding:clamp(24px,5vw,54px);border:3px double #f1d58d;border-radius:16px;background:linear-gradient(145deg,#304d35,#1c3022);color:#fff4d6;text-align:center;box-shadow:0 20px 70px #000b,inset 0 0 35px #f4d98e18;animation:diplomaArrive .7s ease-out both;}
+    .victory-kicker {color:#f4d58c;font-size:clamp(12px,1.8vw,16px);font-weight:800;letter-spacing:.2em;}
+    .victory-title {margin:14px 0;color:#ffe08a;font-size:clamp(28px,6vw,52px);line-height:1.08;text-shadow:0 3px 12px #0008;}
+    .victory-copy {max-width:540px;margin:0 auto 24px;font-size:clamp(15px,2.2vw,20px);line-height:1.6;}
+    #openDiploma {min-width:min(360px,100%);min-height:64px;padding:15px 24px;border:2px solid #ffe6a3;border-radius:9px;color:#263a27;background:linear-gradient(#ffe49a,#d9a944);box-shadow:0 6px 0 #805b24,0 10px 24px #0006;font-size:clamp(17px,2.4vw,22px);font-weight:900;letter-spacing:.08em;}
+    #openDiploma:hover {filter:brightness(1.1);transform:translateY(-2px);}
+    
     /* Seikkailun päätösdiplomi */
     #diplomaScreen { position:fixed; inset:0; z-index:1000; display:grid; place-items:center; padding:clamp(12px,3vw,30px); background:radial-gradient(ellipse at center,#405d43ef 0%,#17251bf5 72%); }
     #diplomaScreen[hidden] { display:none !important; }
@@ -345,6 +355,15 @@
       <div class="hint">Vinkki: lähennä hiiren rullalla tai +/−-painikkeilla. Siirrä karttaa vetämällä. Palauta näkymä ↺ -painikkeesta.</div>
     </main>
   </div>
+
+  <section id="adventureVictory" hidden aria-labelledby="victoryTitle" role="dialog" aria-modal="true">
+    <div class="victory-card">
+      <div class="victory-kicker">VANHAN KOMPASSIN SEIKKAILU</div>
+      <h2 class="victory-title" id="victoryTitle">SEIKKAILU SUORITETTU!</h2>
+      <p class="victory-copy">Hienoa! Olet tehnyt 20 onnistunutta löytöä molemmissa karttamerkkitehtävissä. Olet ansainnut suunnistajan diplomin!</p>
+      <button id="openDiploma" type="button">AVAA DIPLOMI</button>
+    </div>
+  </section>
 
   <section id="diplomaScreen" hidden aria-labelledby="diplomaTitle" role="dialog" aria-modal="true">
     <div class="diploma-card">
@@ -579,10 +598,13 @@
                 window.VanhaKompassiAdventure.setStage('complete');
               }
               document.getElementById('question').textContent = 'MOLEMMAT TEHTÄVÄSUUNNAT SUORITETTU!';
-              feedback.textContent = 'Hienoa! Olet suorittanut molemmat karttamerkkitehtävät. Diplomi on ansaittu!';
+              feedback.textContent = '';
               next.hidden = true;
+              document.getElementById('adventureEndControls').hidden = true;
+              document.getElementById('adventureExit').hidden = true;
+              document.getElementById('adventureVictory').hidden = false;
+              document.getElementById('openDiploma').focus();
               celebrate();
-              showDiploma();
               return;
             }
           }
@@ -948,6 +970,10 @@
         } finally {
           importTargetsFile.value = '';
         }
+      });
+      document.getElementById('openDiploma').addEventListener('click', () => {
+        document.getElementById('adventureVictory').hidden = true;
+        showDiploma();
       });
       document.getElementById('diplomaReturn').addEventListener('click', () => {
         window.VanhaKompassiAdventure?.end();
