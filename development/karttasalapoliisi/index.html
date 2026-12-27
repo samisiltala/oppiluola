@@ -295,6 +295,9 @@
           </select>
           <button id="saveTarget" type="button" disabled>Tallenna kohta</button>
           <button id="undoTarget" type="button">Poista viimeinen</button>
+          <button id="exportTargets" type="button">Vie pisteet tiedostoon</button>
+          <button id="importTargets" type="button">Tuo pisteet tiedostosta</button>
+          <input id="importTargetsFile" type="file" accept="application/json,.json" hidden>
         </div>
         <div id="playControls" hidden>
           <div id="gameIntro">Etsi oikeat merkit kartalta. Mitä nopeammin löydät, sitä enemmän pisteitä!</div>
@@ -742,6 +745,55 @@
         }
       });
       document.getElementById('undoTarget').addEventListener('click', () => { targets.pop(); persistTargets(); });
+      document.getElementById('exportTargets').addEventListener('click', () => {
+        const backup = {
+          format: 'karttasalapoliisi-targets',
+          version: 1,
+          targets
+        };
+        const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'karttasalapoliisi-pisteet.json';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+        panelText.textContent = `Varmuuskopio ladattu. Mukana on ${targets.length} karttakohdetta.`;
+      });
+      const importTargetsFile = document.getElementById('importTargetsFile');
+      document.getElementById('importTargets').addEventListener('click', () => importTargetsFile.click());
+      importTargetsFile.addEventListener('change', async () => {
+        const file = importTargetsFile.files && importTargetsFile.files[0];
+        if (!file) return;
+        try {
+          const data = JSON.parse(await file.text());
+          const imported = Array.isArray(data) ? data : data.targets;
+          if (!Array.isArray(imported) || imported.length > 10 ||
+              imported.some(point => !point || !Number.isFinite(point.x) ||
+                !Number.isFinite(point.y) || !categories.includes(point.category))) {
+            throw new Error('Tiedoston pisteet eivät ole kelvollisia tähän peliin.');
+          }
+          if (!confirm(`Tuodaanko ${imported.length} kohdetta? Nykyiset ${targets.length} kohdetta korvataan tällä laitteella.`)) return;
+          const previous = targets;
+          targets = imported.map(point => ({ x: point.x, y: point.y, category: point.category }));
+          try {
+            localStorage.setItem('karttasalapoliisiTargets', JSON.stringify(targets));
+          } catch (error) {
+            targets = previous;
+            throw error;
+          }
+          pendingPoint = null;
+          saveTarget.disabled = true;
+          renderTargets();
+          panelText.textContent = `Tuonti onnistui: ${targets.length} karttakohdetta on nyt tallennettu tähän selaimeen.`;
+        } catch (error) {
+          panelText.textContent = `Tuonti epäonnistui: ${error.message}`;
+        } finally {
+          importTargetsFile.value = '';
+        }
+      });
       document.getElementById('nextQuestion').addEventListener('click', () => { if (gameOver) { document.getElementById('nextQuestion').textContent='Seuraava tehtävä'; document.getElementById('nextQuestion').disabled=false; setMode('play'); } else askQuestion(); });
       document.getElementById('directionToggle').addEventListener('click', () => { reverseMode = !reverseMode; document.getElementById('directionToggle').textContent = reverseMode ? 'Vaihda: etsi selitys' : 'Vaihda: etsi karttamerkki'; askQuestion(); });
       renderTargets();
