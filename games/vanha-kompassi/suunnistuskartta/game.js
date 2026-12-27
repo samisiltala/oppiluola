@@ -259,7 +259,7 @@
     }
 
     $("feedback").dataset.kind = "";
-    $("feedback").textContent = "Valitse yksi neljästä vaihtoehdosta.";
+    $("feedback").textContent = "";
     $("question-counter").textContent = "MERKKI " + (answeredCount + 1);
     renderChoices();
   }
