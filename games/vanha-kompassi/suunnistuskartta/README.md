@@ -1,39 +1,25 @@
-# Suunnistuskartta – karttamerkkien tietopankki
+# Suunnistuskartta – karttamerkkien tietopankki ja harjoituspeli
 
-Tämä kansio sisältää suunnistuskarttapelin karttamerkkien aineiston. Tässä vaiheessa mukana on vain tietopankki; pelinäkymää, kysymystyyppejä tai etenemislogiikkaa ei ole vielä rakennettu.
+Tämä kansio sisältää karttamerkkien aineiston ja ensimmäisen pelattavan harjoitusversion.
 
-## Tiedostot
+## Tietopankki
 
-- `karttamerkit.json`: merkkien tunnisteet, nimet, ryhmät ja lähdetaulukon järjestys.
-- `karttamerkit.svg`: yksittäiset SVG-symbolit, joihin JSON viittaa `symbolId)-kentällä.
+- `karttamerkit.json`: 35 merkin tunnisteet, nimet, ryhmät ja kuvaukset.
+- `karttamerkit.svg`: yksittäiset SVG-symbolit.
+- `karttamerkit-esikatselu.html`: merkkien esikatselugalleria.
 
-## Aineiston periaatteet
+Nimet ja kuvaukset on siirretty käyttäjän toimittamasta *Yleisimmät karttamerkit* -taulukosta. SVG-kuvat ovat taulukon perusteella uudelleen piirrettyjä havainneversioita, eivät virallinen tai mittatarkka suunnistuskarttamerkkien standardikirjasto.
 
-- Nimet on siirretty käyttäjän toimittamasta *Yleisimmät karttamerkit* -taulukosta.
-- Lähteen kolme saraketta on säilytetty ryhmittelyssä ja järjestyksessä.
-- Pilkulla yhdistetyt nimet on toistaiseksi säilytetty yhtenä lähdemerkintänä.
-- SVG-kuvat ovat taulukon perusteella puhtaaksi piirrettyjä havainneversioita. Ne eivät ole virallinen tai mittatarkka suunnistuskarttamerkkien standardikirjasto.
-- `description` on toistaiseksi `null`: kuvauksia ei ole lisätty ilman erillistä sopimista.
+## Harjoituspeli
 
-## Käyttö myöhemmin
-
-JSON-tietueen `symbolId` kertoo, mikä symboli näytetään. Esimerkiksi vesialueen voi näyttää näin:
-
-```html
-<svg viewBox="0 0 160 90" role="img" aria-label="Vesialue">
-  <use href="karttamerkit.svg#vesialue"></use>
-</svg>
-```
-
-Kun pelin kulku suunnitellaan, samaa JSON-aineistoa voidaan käyttää sekä merkistä nimeen että nimestä merkkiin -tehtävissä.
-
-
-## Ensimmäinen pelattava kokeiluversio
-
-- `index.html`, `style.css` ja `game.js` muodostavat karttamerkkien minuuttihaasteen.
+- `index.html`, `style.css` ja `game.js` muodostavat Karttamerkkien haasteen.
 - Pelimuodot: kuvasta nimeen ja nimestä kuvaan.
-- Kaikki 35 vastausvaihtoehtoa näytetään samalla sivulla.
+- Jokaisessa tehtävässä näytetään neljä vaihtoehtoa.
 - Peliaika on 60 sekuntia.
-- Pisteet: ensimmäisellä yrityksellä +2, toisella +1 ja kolmannella −1. Kolme peräkkäistä oikein tuo +1 bonuspisteen.
+- Pisteet: ensimmäisellä yrityksellä +2, toisella +1 ja kolmannella −1.
+- Kolme peräkkäin oikein ratkaistua tehtävää antaa +1 bonuspisteen.
+- Äänitehosteet voi kytkeä päälle tai pois.
 - Ennätykset tallennetaan selaimen paikalliseen tallennustilaan erikseen kummallekin pelimuodolle.
-- Tämä on kokeiluversio. Ulkoasua, vastausruudukon kokoa ja pisteytyksen tuntumaa arvioidaan käytännön testissä ennen jatkokehitystä.
+- `old-map-background.webp` on käyttäjän toimittamasta vanhan kartan kuvasta tehty kevyt, pehmennetty taustaversio.
+
+Tämä on kokeiluversio. Ulkoasua, kuvien kokoa, neljän vaihtoehdon asettelua ja pisteytyksen tuntumaa arvioidaan käytännön testissä ennen jatkokehitystä.
