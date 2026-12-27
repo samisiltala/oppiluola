@@ -353,6 +353,8 @@
     (() => {
       const isAdventure = new URLSearchParams(window.location.search).get('seikkailu') === '1';
       let adventureCompleted = false;
+      let adventureDirections = { normal: false, reverse: false };
+      let adventureTotalScore = 0;
       const viewport = document.getElementById('viewport');
       const image = document.getElementById('mapImage');
       const readout = document.getElementById('zoomReadout');
@@ -421,7 +423,7 @@
         document.getElementById('editorToggle').textContent = editorMode ? 'Sulje opettajan työkalut' : 'Opettajalle';
         document.getElementById('dashboard').hidden = mode !== 'home';
         document.getElementById('homeToggle').hidden = mode === 'home';
-        document.getElementById('directionToggle').hidden = mode !== 'play';
+        document.getElementById('directionToggle').hidden = mode !== 'play' || isAdventure;
         document.getElementById('directionToggle').textContent = reverseMode ? 'Vaihda: etsi selitys' : 'Vaihda: etsi karttamerkki';
         document.getElementById('gameHud').hidden = mode !== 'play';
         editorControls.hidden = !editorMode;
@@ -432,7 +434,14 @@
             ? 'Tutki karttaa rauhassa. Voit zoomata hiiren rullalla tai +/−-painikkeilla ja liikuttaa karttaa vetämällä. Valitse sitten oikea vastaus.'
             : 'Valitse Pelaa ja lähde tutkimaan suunnistuskarttaa! Voit zoomata hiiren rullalla tai +/−-painikkeilla ja liikuttaa karttaa vetämällä.';
         document.getElementById('scoreLine').hidden = mode !== 'play';
-        if (mode === 'play') { score = 0; streak = 0; lives = 3; questionsDone = 0; gameOver = false; updateHud(); document.getElementById('bonusBig').textContent = '—'; }
+        if (mode === 'play') {
+          score = 0; streak = 0; lives = 3; questionsDone = 0; gameOver = false;
+          if (isAdventure) {
+            adventureDirections = { normal: false, reverse: false };
+            adventureTotalScore = 0;
+          }
+          updateHud(); document.getElementById('bonusBig').textContent = '—';
+        }
         pendingPoint = null;
         saveTarget.disabled = true;
         if (mode === 'play') askQuestion();
@@ -532,24 +541,55 @@
       }
       function finishGame() {
         gameOver = true;
-        adventureCompleted = isAdventure && questionsDone >= 20;
-        if (adventureCompleted && window.VanhaKompassiAdventure) {
-          window.VanhaKompassiAdventure.complete('karttasalapoliisi');
-          window.VanhaKompassiAdventure.setStage('complete');
+        const roundPassed = lives > 0 && questionsDone >= 20;
+        const answers = document.getElementById('answers');
+        const feedback = document.getElementById('feedback');
+        const next = document.getElementById('nextQuestion');
+        answers.innerHTML = '';
+
+        if (isAdventure) {
+          if (roundPassed) {
+            adventureTotalScore += score;
+            if (reverseMode) adventureDirections.reverse = true;
+            else adventureDirections.normal = true;
+            adventureCompleted = adventureDirections.normal && adventureDirections.reverse;
+
+            if (adventureCompleted) {
+              if (window.VanhaKompassiAdventure) {
+                window.VanhaKompassiAdventure.complete('karttasalapoliisi');
+                window.VanhaKompassiAdventure.setStage('complete');
+              }
+              document.getElementById('question').textContent = 'MOLEMMAT TEHTÄVÄSUUNNAT SUORITETTU!';
+              feedback.textContent = 'Hienoa! Olet suorittanut molemmat karttamerkkitehtävät. Diplomi on ansaittu!';
+              next.hidden = true;
+              celebrate();
+              showDiploma();
+              return;
+            }
+
+            reverseMode = !reverseMode;
+            document.getElementById('question').textContent = 'ENSIMMÄINEN OSUUS SUORITETTU!';
+            feedback.textContent = reverseMode
+              ? 'Hienoa! Seuraavaksi harjoitellaan karttamerkin tunnistamista ja sen löytämistä kartalta.'
+              : 'Hienoa! Seuraavaksi etsitään kartalta oikea kohde ja tunnistetaan sen merkki.';
+            next.textContent = reverseMode ? 'ALOITA MERKISTÄ KARTTAAN' : 'ALOITA KARTASTA MERKKIIN';
+          } else {
+            document.getElementById('question').textContent = 'YRITYS PÄÄTTYI';
+            feedback.textContent = 'Elämät loppuivat ennen kuin kaikki 20 tehtävää valmistuivat. Yritä tämä tehtäväosuus uudelleen!';
+            next.textContent = 'YRITÄ UUDELLEEN';
+          }
+          next.disabled = false;
+          next.hidden = false;
+          celebrate();
+          return;
         }
+
         document.getElementById('question').textContent = lives <= 0 ? 'Elämät loppuivat!' : 'Kaikki 20 tehtävää suoritettu!';
-        document.getElementById('answers').innerHTML = '';
-        document.getElementById('feedback').textContent = adventureCompleted
-          ? `Hienoa! Suunnistusseikkailu on suoritettu. Kierroksen tulos: ${score} pistettä.`
-          : `Kierroksen tulos: ${score} pistettä · Oikeita vastauksia ${questionsDone - (3-lives)} / ${questionsDone}`;
-        document.getElementById('nextQuestion').textContent = adventureCompleted ? 'PÄÄTÄ SEIKKAILU' : 'Pelaa uudelleen';
-        document.getElementById('nextQuestion').disabled = false;
-        document.getElementById('nextQuestion').hidden = false;
+        feedback.textContent = `Kierroksen tulos: ${score} pistettä · Oikeita vastauksia ${questionsDone - (3-lives)} / ${questionsDone}`;
+        next.textContent = 'Pelaa uudelleen';
+        next.disabled = false;
+        next.hidden = false;
         celebrate();
-        if (adventureCompleted) {
-          document.getElementById('nextQuestion').hidden = true;
-          showDiploma();
-        }
       }
 
       function playDiplomaFanfare() {
@@ -579,7 +619,7 @@
         } catch (_) {}
       }
       function showDiploma() {
-        document.getElementById('diplomaScore').textContent = 'SEIKKAILUN TULOS · ' + score + ' PISTETTÄ';
+        document.getElementById('diplomaScore').textContent = 'SEIKKAILUN TULOS · ' + adventureTotalScore + ' PISTETTÄ';
         document.getElementById('diplomaDate').textContent = new Intl.DateTimeFormat('fi-FI', { dateStyle: 'long' }).format(new Date());
         document.getElementById('diplomaScreen').hidden = false;
         document.getElementById('diplomaReturn').focus();
@@ -890,14 +930,22 @@
       });
       document.getElementById('nextQuestion').addEventListener('click', () => {
         if (gameOver) {
-          if (adventureCompleted) {
-            window.VanhaKompassiAdventure?.end();
-            window.location.href = '../../games/vanha-kompassi/?seikkailu=valmis';
-            return;
-          }
+          if (adventureCompleted) return;
           document.getElementById('nextQuestion').textContent = 'Seuraava tehtävä';
           document.getElementById('nextQuestion').disabled = false;
-          setMode('play');
+          if (isAdventure) {
+            // Siirrytään seuraavaan suuntaan tai uusitaan epäonnistunut osuus.
+            if (lives > 0 && questionsDone >= 20) {
+              score = 0; streak = 0; lives = 3; questionsDone = 0; gameOver = false;
+              updateHud();
+              document.getElementById('bonusBig').textContent = '—';
+              askQuestion();
+            } else {
+              setMode('play');
+            }
+          } else {
+            setMode('play');
+          }
         } else askQuestion();
       });
       document.getElementById('directionToggle').addEventListener('click', () => { reverseMode = !reverseMode; document.getElementById('directionToggle').textContent = reverseMode ? 'Vaihda: etsi selitys' : 'Vaihda: etsi karttamerkki'; askQuestion(); });
