@@ -157,7 +157,9 @@
   }
 
   function formatTime(value) {
-    return "00:" + String(value).padStart(2, "0");
+    const minutes = Math.floor(value / 60);
+    const seconds = value % 60;
+    return String(minutes).padStart(2, "0") + ":" + String(seconds).padStart(2, "0");
   }
 
   function renderTimer() {
