@@ -521,3 +521,24 @@ body {
   .image-choice { min-height:12.5vh; }
   .image-choice svg { height:10.5vh; }
 }
+
+
+/* Keep the word prompt on the dark panel; give map symbols clean white paper. */
+#game-view[data-mode="image-to-text"] .target-card {
+  background:#fffefa;
+  border:2px solid #f4f7ed;
+  box-shadow:0 2px 12px rgba(0,0,0,.22),inset 0 0 0 3px rgba(255,255,255,.75);
+}
+#game-view[data-mode="image-to-text"] .target-card .target-symbol {
+  background:#fffefa;
+  border-radius:8px;
+}
+#game-view[data-mode="text-to-image"] .target-card {
+  background:transparent;
+  border:0;
+  box-shadow:none;
+}
+#game-view[data-mode="text-to-image"] .target-name {
+  color:#fff;
+  text-shadow:0 0 16px rgba(38,221,214,.42),0 4px 12px rgba(0,0,0,.4);
+}
