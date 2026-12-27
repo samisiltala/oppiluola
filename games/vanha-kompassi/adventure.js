@@ -68,24 +68,21 @@
       window.location.assign(url);
     };
 
-    if (path.includes("/ilmansuunnat/") || state.stage === "directions") {
+    if (path.includes("/ilmansuunnat/")) {
       finish([], "find", "/development/porvoo-arcade/?seikkailu=1");
-    } else if (path.includes("/porvoo-arcade/") ||
-               state.stage === "find" || state.stage === "identify") {
+    } else if (path.includes("/porvoo-arcade/")) {
       finish(
         ["opaskartta-find", "opaskartta-identify"],
         "karttamerkit",
         "/games/vanha-kompassi/suunnistuskartta/?seikkailu=1"
       );
-    } else if (path.includes("/suunnistuskartta/") ||
-               state.stage === "karttamerkit") {
+    } else if (path.includes("/suunnistuskartta/")) {
       finish(
         ["karttamerkit-image-to-text", "karttamerkit-text-to-image"],
         "karttasalapoliisi",
         "/development/karttasalapoliisi/?seikkailu=1"
       );
-    } else if (path.includes("/karttasalapoliisi/") ||
-               state.stage === "karttasalapoliisi") {
+    } else if (path.includes("/karttasalapoliisi/")) {
       finish(
         ["karttasalapoliisi"],
         "complete",
