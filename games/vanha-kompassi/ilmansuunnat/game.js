@@ -339,7 +339,6 @@ const backgroundMusic = $("background-music");
   function selectTile(key) {
     selectedTile = key;
     $("compass-feedback").textContent = byKey[key].label + ": mieti, missä suunnassa se on kompassiin nähden.";
-    say(byKey[key].label);
     updateSelectedTile();
   }
 
@@ -472,10 +471,6 @@ const backgroundMusic = $("background-music");
 
   async function nextSimonRound(token) {
     if (token !== runToken) return;
-    if (simonAdventure && simonRound >= 5) {
-      finishAdventure();
-      return;
-    }
     const available = allKeys;
     const nextKey = available[Math.floor(Math.random() * available.length)];
     simonSequence.push(nextKey);
@@ -535,7 +530,11 @@ const backgroundMusic = $("background-music");
       const token = runToken;
       await delay(950);
       if (token !== runToken) return;
-      nextSimonRound(token);
+      if (simonAdventure && simonRound >= 5) {
+        finishAdventure();
+      } else {
+        nextSimonRound(token);
+      }
     } else {
       $("simon-prompt").textContent = "Hyvä! Jatka sarjaa.";
       $("simon-feedback").textContent = "Oikein. Muista vielä seuraavat suunnat.";
