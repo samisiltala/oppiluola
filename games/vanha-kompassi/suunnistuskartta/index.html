@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#263a31">
+  <title>Karttamerkkien minuuttihaaste – Oppiluola</title>
+  <link rel="stylesheet" href="style.css?v=1.0">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../" aria-label="Takaisin vanhaan kompassiin">
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <span><small>VANHA KOMPASSI</small><strong>SUUNNISTUSKARTTA</strong></span>
+    </a>
+    <a class="back-link" href="../">← Takaisin kompassiin</a>
+  </header>
+
+  <main class="app-shell">
+    <section id="loading-view" class="screen loading-view">
+      <div class="loading-mark" aria-hidden="true">✦</div>
+      <h1>Ladataan karttamerkkejä</h1>
+      <p>Valmistellaan 35 karttamerkin tietopankkia…</p>
+    </section>
+
+    <section id="mode-view" class="screen" hidden>
+      <div class="intro">
+        <p class="eyebrow">KARTTAMERKKIEN HARJOITTELU</p>
+        <h1>Karttamerkkien minuuttihaaste</h1>
+        <p class="intro-copy">Tunnista suunnistuskartan merkit. Sinulla on yksi minuutti aikaa kerätä mahdollisimman paljon pisteitä.</p>
+        <div class="rule-strip">
+          <span>35 vaihtoehtoa</span><i></i><span>60 sekuntia</span><i></i><span>Omat ennätykset</span>
+        </div>
+      </div>
+
+      <div class="mode-grid">
+        <button class="mode-card" type="button" data-mode="image-to-text">
+          <span class="mode-number">01</span>
+          <span class="mode-art mode-art-symbol" aria-hidden="true">
+            <svg viewBox="0 0 160 90"><use href="karttamerkit.svg#suo"></use></svg>
+          </span>
+          <span class="mode-card-copy">
+            <strong>Kuvasta nimeen</strong>
+            <small>Näet yhden karttamerkin. Valitse sen oikea nimi 35 vaihtoehdon joukosta.</small>
+          </span>
+          <span class="mode-arrow" aria-hidden="true">→</span>
+        </button>
+
+        <button class="mode-card" type="button" data-mode="text-to-image">
+          <span class="mode-number">02</span>
+          <span class="mode-art mode-art-text" aria-hidden="true">Suo</span>
+          <span class="mode-card-copy">
+            <strong>Nimestä kuvaan</strong>
+            <small>Näet merkin nimen. Valitse oikea karttamerkki 35 kuvan joukosta.</small>
+          </span>
+          <span class="mode-arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+
+      <div class="scoring-note">
+        <strong>Pisteet</strong>
+        <span>1. yritys +2</span><span>2. yritys +1</span><span>3. yritys −1</span><span>3 oikein peräkkäin +1 bonus</span>
+      </div>
+      <p class="mode-footnote">Kaikki vaihtoehdot näkyvät yhtä aikaa. Merkit vaihtuvat satunnaisessa järjestyksessä, eikä sama merkki toistu ennen kuin kaikki 35 ovat tulleet vastaan.</p>
+    </section>
+
+    <section id="game-view" class="screen game-view" hidden>
+      <div class="game-topline">
+        <div class="mode-label">
+          <p class="eyebrow">MINUUTTIHAASTE</p>
+          <strong id="active-mode-name">Kuvasta nimeen</strong>
+        </div>
+        <div class="timer-wrap">
+          <span class="timer-label">AIKAA</span>
+          <strong id="timer" class="timer">01:00</strong>
+          <div class="timer-track"><span id="timer-bar"></span></div>
+        </div>
+        <button id="change-mode-button" class="text-button" type="button">Vaihda pelimuotoa</button>
+      </div>
+
+      <div class="scoreboard" aria-live="polite">
+        <div class="score-cell score-main"><span>PISTEET</span><strong id="score">0</strong></div>
+        <div class="score-cell"><span>OIKEIN</span><strong id="correct-count">0</strong></div>
+        <div class="score-cell"><span>PUTKI</span><strong id="streak">0 / 3</strong></div>
+        <div class="score-cell"><span>TEHTÄVIÄ</span><strong id="answered-count">0</strong></div>
+      </div>
+
+      <section class="question-panel" aria-live="polite">
+        <div class="question-copy">
+          <p class="eyebrow" id="question-kicker">TUNNISTA KARTTAMERKKI</p>
+          <h1 id="question-title">Mikä karttamerkki tämä on?</h1>
+        </div>
+        <div id="target-card" class="target-card"></div>
+      </section>
+
+      <div class="answer-heading">
+        <h2 id="answer-heading">Valitse oikea selitys</h2>
+        <span>35 vaihtoehtoa</span>
+      </div>
+      <div id="feedback" class="feedback" role="status" aria-live="polite">Valitse oikea vaihtoehto.</div>
+      <div id="choices" class="choices text-choices" role="group" aria-label="Vastausvaihtoehdot"></div>
+      <p class="game-footnote">Kolme yritystä jokaiseen merkkiin. Kolme peräkkäistä oikein ratkaistua tehtävää tuo bonuspisteen.</p>
+    </section>
+
+    <section id="result-view" class="screen result-view" hidden>
+      <div class="result-medallion" aria-hidden="true">✦</div>
+      <p class="eyebrow">MINUUTTI ON KULUNUT</p>
+      <h1>Hyvä suoritus!</h1>
+      <p id="result-mode" class="result-mode">Kuvasta nimeen</p>
+      <div class="final-score">
+        <span>KERÄSIT PISTEITÄ</span>
+        <strong id="final-score">0</strong>
+      </div>
+      <div class="result-stats">
+        <div><span>Oikein</span><strong id="final-correct">0</strong></div>
+        <div><span>Tehtäviä</span><strong id="final-answered">0</strong></div>
+        <div><span>Ennätys</span><strong id="final-best">0</strong></div>
+      </div>
+      <p id="result-message" class="result-message">Kokeile uudelleen ja ylitä oma ennätyksesi!</p>
+      <div class="result-actions">
+        <button id="replay-button" class="primary-button" type="button">Pelaa uudelleen ↻</button>
+        <button id="choose-mode-button" class="secondary-button" type="button">Valitse pelimuoto</button>
+      </div>
+    </section>
+
+    <p id="load-error" class="load-error" hidden>Karttamerkkien lataaminen ei onnistunut. Päivitä sivu tai palaa myöhemmin uudelleen.</p>
+  </main>
+
+  <footer class="page-footer"><span>OPPILUOLA</span><span>✦</span><span>KARTTAMERKKIEN MINUUTTIHAASTE</span></footer>
+  <script src="game.js?v=1.0"></script>
+</body>
+</html>
