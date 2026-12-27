@@ -75,7 +75,7 @@
       "sourceColumn": 1,
       "sourceOrder": 1,
       "symbolId": "korkeuskayra",
-      "description": null
+      "description": "korkeuskäyrä"
     },
     {
       "id": "kukkula",
@@ -84,7 +84,7 @@
       "sourceColumn": 1,
       "sourceOrder": 2,
       "symbolId": "kukkula",
-      "description": null
+      "description": "kukkula"
     },
     {
       "id": "kumpare",
@@ -93,7 +93,7 @@
       "sourceColumn": 1,
       "sourceOrder": 3,
       "symbolId": "kumpare",
-      "description": null
+      "description": "kumpare"
     },
     {
       "id": "kuoppa",
@@ -102,7 +102,7 @@
       "sourceColumn": 1,
       "sourceOrder": 4,
       "symbolId": "kuoppa",
-      "description": null
+      "description": "kuoppa"
     },
     {
       "id": "pieni-jyrkanne",
@@ -111,7 +111,7 @@
       "sourceColumn": 1,
       "sourceOrder": 5,
       "symbolId": "pieni-jyrkanne",
-      "description": null
+      "description": "pieni jyrkänne"
     },
     {
       "id": "iso-jyrkanne",
@@ -120,7 +120,7 @@
       "sourceColumn": 1,
       "sourceOrder": 6,
       "symbolId": "iso-jyrkanne",
-      "description": null
+      "description": "iso jyrkänne"
     },
     {
       "id": "louhikko",
@@ -129,7 +129,7 @@
       "sourceColumn": 1,
       "sourceOrder": 7,
       "symbolId": "louhikko",
-      "description": null
+      "description": "louhikko"
     },
     {
       "id": "pieni-kivi-iso-kivi",
@@ -138,7 +138,7 @@
       "sourceColumn": 1,
       "sourceOrder": 8,
       "symbolId": "pieni-kivi-iso-kivi",
-      "description": null
+      "description": "pieni kivi, iso kivi"
     },
     {
       "id": "rakennus",
@@ -147,7 +147,7 @@
       "sourceColumn": 1,
       "sourceOrder": 9,
       "symbolId": "rakennus",
-      "description": null
+      "description": "rakennus"
     },
     {
       "id": "raunio",
@@ -156,7 +156,7 @@
       "sourceColumn": 1,
       "sourceOrder": 10,
       "symbolId": "raunio",
-      "description": null
+      "description": "raunio"
     },
     {
       "id": "erittain-selva-kuvioraja",
@@ -165,7 +165,7 @@
       "sourceColumn": 1,
       "sourceOrder": 11,
       "symbolId": "erittain-selva-kuvioraja",
-      "description": null
+      "description": "erittäin selvä kuvioraja"
     },
     {
       "id": "selva-kuvioraja",
@@ -174,7 +174,7 @@
       "sourceColumn": 1,
       "sourceOrder": 12,
       "symbolId": "selva-kuvioraja",
-      "description": null
+      "description": "selvä kuvioraja"
     },
     {
       "id": "avokallio",
@@ -183,7 +183,7 @@
       "sourceColumn": 1,
       "sourceOrder": 13,
       "symbolId": "avokallio",
-      "description": null
+      "description": "avokallio"
     },
     {
       "id": "vesialue",
@@ -192,7 +192,7 @@
       "sourceColumn": 1,
       "sourceOrder": 14,
       "symbolId": "vesialue",
-      "description": null
+      "description": "vesialue"
     },
     {
       "id": "levea-oja-pieni-oja",
@@ -201,7 +201,7 @@
       "sourceColumn": 2,
       "sourceOrder": 1,
       "symbolId": "levea-oja-pieni-oja",
-      "description": null
+      "description": "leveä oja, pieni oja"
     },
     {
       "id": "epaselva-oja",
@@ -210,7 +210,7 @@
       "sourceColumn": 2,
       "sourceOrder": 2,
       "symbolId": "epaselva-oja",
-      "description": null
+      "description": "epäselvä oja"
     },
     {
       "id": "suo",
@@ -219,7 +219,7 @@
       "sourceColumn": 2,
       "sourceOrder": 3,
       "symbolId": "suo",
-      "description": null
+      "description": "suo"
     },
     {
       "id": "soistuva-maa",
@@ -228,7 +228,7 @@
       "sourceColumn": 2,
       "sourceOrder": 4,
       "symbolId": "soistuva-maa",
-      "description": null
+      "description": "soistuva maa"
     },
     {
       "id": "kaivo",
@@ -237,7 +237,7 @@
       "sourceColumn": 2,
       "sourceOrder": 5,
       "symbolId": "kaivo",
-      "description": null
+      "description": "kaivo"
     },
     {
       "id": "maantie",
@@ -246,7 +246,7 @@
       "sourceColumn": 2,
       "sourceOrder": 6,
       "symbolId": "maantie",
-      "description": null
+      "description": "maantie"
     },
     {
       "id": "ajo-pyoratie-ajopolku",
@@ -255,7 +255,7 @@
       "sourceColumn": 2,
       "sourceOrder": 7,
       "symbolId": "ajo-pyoratie-ajopolku",
-      "description": null
+      "description": "ajo-/pyörätie, ajopolku"
     },
     {
       "id": "polku-pieni-polku",
@@ -264,7 +264,7 @@
       "sourceColumn": 2,
       "sourceOrder": 8,
       "symbolId": "polku-pieni-polku",
-      "description": null
+      "description": "polku, pieni polku"
     },
     {
       "id": "linja",
@@ -273,7 +273,7 @@
       "sourceColumn": 2,
       "sourceOrder": 9,
       "symbolId": "linja",
-      "description": null
+      "description": "linja"
     },
     {
       "id": "rautatie",
@@ -282,7 +282,7 @@
       "sourceColumn": 2,
       "sourceOrder": 10,
       "symbolId": "rautatie",
-      "description": null
+      "description": "rautatie"
     },
     {
       "id": "sahkolinja",
@@ -291,7 +291,7 @@
       "sourceColumn": 3,
       "sourceOrder": 1,
       "symbolId": "sahkolinja",
-      "description": null
+      "description": "sähkölinja"
     },
     {
       "id": "aita",
@@ -300,7 +300,7 @@
       "sourceColumn": 3,
       "sourceOrder": 2,
       "symbolId": "aita",
-      "description": null
+      "description": "aita"
     },
     {
       "id": "korkea-aita",
@@ -309,7 +309,7 @@
       "sourceColumn": 3,
       "sourceOrder": 3,
       "symbolId": "korkea-aita",
-      "description": null
+      "description": "korkea aita"
     },
     {
       "id": "avoin-alue",
@@ -318,7 +318,7 @@
       "sourceColumn": 3,
       "sourceOrder": 4,
       "symbolId": "avoin-alue",
-      "description": null
+      "description": "avoin alue"
     },
     {
       "id": "avoin-maasto",
@@ -327,7 +327,7 @@
       "sourceColumn": 3,
       "sourceOrder": 5,
       "symbolId": "avoin-maasto",
-      "description": null
+      "description": "avoin maasto"
     },
     {
       "id": "kentta",
@@ -336,7 +336,7 @@
       "sourceColumn": 3,
       "sourceOrder": 6,
       "symbolId": "kentta",
-      "description": null
+      "description": "kenttä"
     },
     {
       "id": "hakkuualue",
@@ -345,7 +345,7 @@
       "sourceColumn": 3,
       "sourceOrder": 7,
       "symbolId": "hakkuualue",
-      "description": null
+      "description": "hakkuualue"
     },
     {
       "id": "tiheikko-hidastava-metsa",
@@ -354,7 +354,7 @@
       "sourceColumn": 3,
       "sourceOrder": 8,
       "symbolId": "tiheikko-hidastava-metsa",
-      "description": null
+      "description": "tiheikkö, hidastava metsä"
     },
     {
       "id": "vaikeakulkuinen-maapohja",
@@ -363,7 +363,7 @@
       "sourceColumn": 3,
       "sourceOrder": 9,
       "symbolId": "vaikeakulkuinen-maapohja",
-      "description": null
+      "description": "vaikeakulkuinen maapohja"
     },
     {
       "id": "viljelty-maa",
@@ -372,7 +372,7 @@
       "sourceColumn": 3,
       "sourceOrder": 10,
       "symbolId": "viljelty-maa",
-      "description": null
+      "description": "viljelty maa"
     },
     {
       "id": "pihamaa",
@@ -381,7 +381,7 @@
       "sourceColumn": 3,
       "sourceOrder": 11,
       "symbolId": "pihamaa",
-      "description": null
+      "description": "pihamaa"
     }
   ]
 }
