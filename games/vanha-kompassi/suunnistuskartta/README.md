@@ -23,3 +23,11 @@ Nimet ja kuvaukset on siirretty käyttäjän toimittamasta *Yleisimmät karttame
 - `forest-background.webp` on käyttäjän lähettämä metsäkuva, pienennettynä pelin taustakäyttöön.
 
 Ulkoasu on tarkoituksella selkeä ja pelimäinen: tumma metsätausta, suuret neonkeltaiset vastauspainikkeet, pelifontit ja mahdollisimman vähän ohjetekstiä.
+
+
+## Ulkoasun 3.1 tarkennukset
+
+- Vastaus- ja valikkopainikkeiden väri on vaihdettu pehmeään vaaleanvihreään.
+- Karttamerkkikuvat näytetään lähes valkoisella alustalla sekä päätehtävässä että kuvavaihtoehdoissa.
+- Nimi-kuva-tehtävän sanakortti säilyttää tumman taustan ja vaalean tekstin.
+- Pelinäkymät on sovitettu selaimen koko näkyvään alueeseen; sivun vieritys on estetty.
