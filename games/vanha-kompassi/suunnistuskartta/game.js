@@ -28,10 +28,32 @@
   let bestScore = 0;
   let soundEnabled = true;
   let audioContext = null;
+  let backgroundMusic = null;
 
   function showScreen(id) {
     screens.forEach((screenId) => { $(screenId).hidden = screenId !== id; });
+    document.body.classList.toggle("game-active", id === "game-view" || id === "result-view");
     window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  function requestGameFullscreen() {
+    if (document.fullscreenElement || !document.documentElement.requestFullscreen) return;
+    try {
+      const request = document.documentElement.requestFullscreen({ navigationUI: "hide" });
+      if (request && typeof request.catch === "function") request.catch(() => {});
+    } catch (error) {
+      // The game still fills the browser viewport when fullscreen is unavailable.
+    }
+  }
+
+  function exitGameFullscreen() {
+    if (!document.fullscreenElement || !document.exitFullscreen) return;
+    try {
+      const request = document.exitFullscreen();
+      if (request && typeof request.catch === "function") request.catch(() => {});
+    } catch (error) {
+      // Ignore fullscreen exit errors; viewport layout remains usable.
+    }
   }
 
   function shuffle(items) {
@@ -131,11 +153,27 @@
     updateSoundButton();
   }
 
+  function startBackgroundMusic() {
+    if (!soundEnabled || !backgroundMusic) return;
+    try {
+      backgroundMusic.volume = 0.24;
+      const playback = backgroundMusic.play();
+      if (playback && typeof playback.catch === "function") playback.catch(() => {});
+    } catch (error) {
+      // Browser autoplay rules may block music; the game still works normally.
+    }
+  }
+
+  function stopBackgroundMusic() {
+    if (!backgroundMusic) return;
+    try { backgroundMusic.pause(); } catch (error) {}
+  }
+
   function updateSoundButton() {
     $("sound-toggle").setAttribute("aria-pressed", String(soundEnabled));
-    $("sound-toggle").setAttribute("aria-label", soundEnabled ? "Äänitehosteet päällä" : "Äänitehosteet pois");
+    $("sound-toggle").setAttribute("aria-label", soundEnabled ? "Musiikki ja äänitehosteet päällä" : "Musiikki ja äänitehosteet pois");
     $("sound-icon").textContent = soundEnabled ? "♫" : "♪";
-    $("sound-label").textContent = soundEnabled ? "Äänet päällä" : "Äänet pois";
+    $("sound-label").textContent = soundEnabled ? "MUSIIKKI ON" : "MUSIIKKI OFF";
   }
 
   function toggleSound() {
@@ -146,13 +184,25 @@
       // Preferences simply remain temporary if browser storage is unavailable.
     }
     updateSoundButton();
-    if (soundEnabled) playSound("correct");
+    if (soundEnabled) {
+      if (!$("mode-view").hidden) return;
+      startBackgroundMusic();
+      playSound("correct");
+    } else {
+      stopBackgroundMusic();
+    }
   }
 
   function renderScoreboard() {
     $("score").textContent = String(score);
     $("correct-count").textContent = String(correctCount);
     $("streak").textContent = String(streak) + " / 3";
+    const streakMeter = $("streak-meter");
+    streakMeter.setAttribute("aria-label", "Putki " + streak + " / 3");
+    streakMeter.classList.toggle("is-bonus", streak === 3);
+    streakMeter.querySelectorAll(".streak-pip").forEach((pip, index) => {
+      pip.classList.toggle("is-lit", index < streak);
+    });
     $("best-score").textContent = String(bestScore);
   }
 
@@ -206,8 +256,10 @@
     renderTimer();
     showScreen("game-view");
 
-    // Starting from a button click unlocks sound playback in the browser.
+    // The mode button is a user gesture, so it can start music and request fullscreen.
+    requestGameFullscreen();
     getAudioContext();
+    startBackgroundMusic();
     timerHandle = window.setInterval(() => {
       secondsLeft = Math.max(0, secondsLeft - 1);
       renderTimer();
@@ -235,6 +287,10 @@
       finishGame();
       return;
     }
+
+    // Keep the full 3/3 streak visible until the bonus message has been shown.
+    if (streak >= 3) streak = 0;
+    renderScoreboard();
 
     currentMark = nextMark();
     attempts = 0;
@@ -313,22 +369,23 @@
       streak += 1;
 
       let message = points > 0 ? "Oikein! +" + points + " pistettä." : "Oikein kolmannella yrityksellä. −1 piste.";
+      let bonusEarned = false;
       button.classList.add("is-correct");
       playSound("correct");
 
       if (streak === 3) {
-        score += 1;
-        streak = 0;
-        message += " Kolme oikein peräkkäin – bonus +1!";
+        score += 2;
+        bonusEarned = true;
+        message = "✦ BONUS +2 PISTETTÄ! ✦";
         playSound("bonus");
       }
 
-      $("feedback").dataset.kind = "success";
+      $("feedback").dataset.kind = bonusEarned ? "bonus" : "success";
       $("feedback").textContent = message;
       locked = true;
       disableChoices();
       renderScoreboard();
-      scheduleNextQuestion();
+      scheduleNextQuestion(bonusEarned ? 1350 : 850);
       return;
     }
 
@@ -399,6 +456,8 @@
     clearInterval(timerHandle);
     clearTimeout(advanceHandle);
     locked = true;
+    stopBackgroundMusic();
+    exitGameFullscreen();
     showScreen("mode-view");
   }
 
@@ -412,6 +471,11 @@
 
   async function loadDatabase() {
     try {
+      backgroundMusic = $("background-music");
+      if (backgroundMusic) {
+        backgroundMusic.loop = true;
+        backgroundMusic.volume = 0.24;
+      }
       const response = await fetch("karttamerkit.json", { cache: "no-store" });
       if (!response.ok) throw new Error("HTTP " + response.status);
       database = await response.json();
