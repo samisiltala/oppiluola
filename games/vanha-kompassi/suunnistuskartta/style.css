@@ -542,3 +542,106 @@ body {
   color:#fff;
   text-shadow:0 0 16px rgba(38,221,214,.42),0 4px 12px rgba(0,0,0,.4);
 }
+
+
+/* Music, streak feedback and compact child-friendly answer labels. */
+.streak-stat { grid-template-columns:auto auto; }
+.streak-meter {
+  display:flex;
+  align-items:center;
+  gap:clamp(4px,.65vw,8px);
+}
+.streak-pip {
+  display:block;
+  width:clamp(9px,1.15vw,13px);
+  height:clamp(9px,1.15vw,13px);
+  flex:0 0 auto;
+  border:1px solid rgba(142,246,230,.64);
+  border-radius:50%;
+  background:rgba(142,246,230,.1);
+  box-shadow:inset 0 0 4px rgba(0,0,0,.36);
+  transition:background .16s ease,box-shadow .16s ease,transform .16s ease;
+}
+.streak-pip.is-lit {
+  border-color:#b9ffb5;
+  background:#91f18a;
+  box-shadow:0 0 10px rgba(145,255,138,.8),inset 0 0 3px rgba(255,255,255,.55);
+  transform:scale(1.08);
+}
+.streak-meter.is-bonus .streak-pip.is-lit {
+  animation:streak-glow .45s ease-in-out infinite alternate;
+}
+.streak-count {
+  margin-left:3px;
+  color:#d5fff3!important;
+  font-size:clamp(.66rem,1vw,.83rem)!important;
+  text-shadow:0 0 10px rgba(95,246,218,.45)!important;
+}
+@keyframes streak-glow {
+  from { box-shadow:0 0 6px rgba(145,255,138,.55); }
+  to { box-shadow:0 0 15px rgba(145,255,138,.95); }
+}
+.feedback[data-kind="bonus"] {
+  color:#d4ff9c;
+  font:800 clamp(.86rem,1.25vw,1.08rem) "Orbitron",sans-serif;
+  letter-spacing:.07em;
+  text-shadow:0 0 15px rgba(161,255,115,.66);
+}
+.text-choice {
+  white-space:normal;
+  overflow-wrap:anywhere;
+  word-break:normal;
+  hyphens:auto;
+  line-height:1.12;
+  padding:clamp(7px,1.1vh,12px) clamp(7px,1vw,15px);
+  font-size:clamp(.68rem,1.12vw,1.03rem);
+  min-height:clamp(58px,9vh,88px);
+}
+.choice { text-wrap:balance; }
+.image-choice {
+  background:linear-gradient(145deg,#e7f2e3,#d1e6c9);
+}
+.image-choice svg {
+  background:#fff;
+  border:1px solid #eef5eb;
+  border-radius:9px;
+}
+.audio-hidden {
+  position:absolute;
+  width:1px;
+  height:1px;
+  opacity:0;
+  pointer-events:none;
+}
+body.game-active .site-header { display:none; }
+body.game-active .app-shell {
+  width:min(1320px,100%);
+  height:100dvh;
+  min-height:0;
+  padding:clamp(9px,1.7vh,18px) clamp(12px,2vw,26px);
+}
+body.game-active .game-view {
+  height:100%;
+  max-height:100%;
+}
+@media(max-height:760px) {
+  .text-choice {
+    min-height:clamp(50px,7.8vh,68px);
+    padding:5px 7px;
+    font-size:clamp(.62rem,1vw,.91rem);
+    line-height:1.06;
+  }
+  .streak-pip { width:9px; height:9px; }
+  .streak-count { font-size:.62rem!important; }
+}
+@media(max-width:620px) {
+  .streak-pip { width:8px; height:8px; }
+  .streak-meter { gap:4px; }
+  .streak-count { font-size:.58rem!important; }
+  .text-choice {
+    min-height:clamp(55px,9vh,76px);
+    padding:6px 6px;
+    font-size:clamp(.62rem,2.4vw,.78rem);
+    line-height:1.08;
+  }
+}
