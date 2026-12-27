@@ -553,7 +553,6 @@
 
         if (isAdventure) {
           const finishedDirection = reverseMode ? 'reverse' : 'normal';
-          const otherDirection = reverseMode ? 'normal' : 'reverse';
           adventureFinishedDirection = finishedDirection;
           if (roundPassed) {
             if (!adventureDirections[finishedDirection]) adventureTotalScore += score;
@@ -572,6 +571,7 @@
               showDiploma();
               return;
             }
+          }
 
           const isSecondRound = adventureSecondDirection !== null;
           document.getElementById('question').textContent = roundPassed
