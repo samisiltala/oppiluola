@@ -41,3 +41,6 @@ Ulkoasu on tarkoituksella selkeä ja pelimäinen: tumma metsätausta, suuret neo
 - Kolmen oikein vastatun tehtävän putki antaa nyt +2 bonuspistettä. Kolme putkipalloa täyttyy näkyvästi, ja bonusviesti näkyy ennen seuraavaa tehtävää.
 - Pitkät vastausnimet rivittyvät painikkeiden sisällä.
 - Pelinäkymä pyytää selaimelta koko näytön tilaa pelimuodon valinnassa; jos selain estää pyynnön, peli käyttää silti koko käytettävissä olevan näkymän.
+
+
+**Äänitiedosto lisätään erikseen:** sijoita ladattu `background-music.mp3` tähän kansioon. Pelikoodi viittaa tähän tiedostonimeen.
