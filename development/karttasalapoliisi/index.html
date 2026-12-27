@@ -313,8 +313,11 @@
     </main>
   </div>
 
+  <script src="../../games/vanha-kompassi/adventure.js?v=1"></script>
   <script>
     (() => {
+      const isAdventure = new URLSearchParams(window.location.search).get('seikkailu') === '1';
+      let adventureCompleted = false;
       const viewport = document.getElementById('viewport');
       const image = document.getElementById('mapImage');
       const readout = document.getElementById('zoomReadout');
@@ -494,10 +497,17 @@
       }
       function finishGame() {
         gameOver = true;
+        adventureCompleted = isAdventure && questionsDone >= 20;
+        if (adventureCompleted && window.VanhaKompassiAdventure) {
+          window.VanhaKompassiAdventure.complete('karttasalapoliisi');
+          window.VanhaKompassiAdventure.setStage('complete');
+        }
         document.getElementById('question').textContent = lives <= 0 ? 'Elämät loppuivat!' : 'Kaikki 20 tehtävää suoritettu!';
         document.getElementById('answers').innerHTML = '';
-        document.getElementById('feedback').textContent = `Kierroksen tulos: ${score} pistettä · Oikeita vastauksia ${questionsDone - (3-lives)} / ${questionsDone}`;
-        document.getElementById('nextQuestion').textContent = 'Pelaa uudelleen';
+        document.getElementById('feedback').textContent = adventureCompleted
+          ? `Hienoa! Suunnistusseikkailu on suoritettu. Kierroksen tulos: ${score} pistettä.`
+          : `Kierroksen tulos: ${score} pistettä · Oikeita vastauksia ${questionsDone - (3-lives)} / ${questionsDone}`;
+        document.getElementById('nextQuestion').textContent = adventureCompleted ? 'PÄÄTÄ SEIKKAILU' : 'Pelaa uudelleen';
         document.getElementById('nextQuestion').disabled = false;
         document.getElementById('nextQuestion').hidden = false;
         celebrate();
@@ -712,6 +722,11 @@
       document.getElementById('editorToggle').addEventListener('click', () => setMode(editorMode ? 'home' : 'edit'));
       document.getElementById('homeToggle').addEventListener('click', () => setMode('home'));
       document.getElementById('compassHome').addEventListener('click', () => {
+        if (isAdventure && adventureCompleted) {
+          window.VanhaKompassiAdventure?.end();
+          window.location.href = '../../games/vanha-kompassi/?seikkailu=valmis';
+          return;
+        }
         window.location.href = '../../games/vanha-kompassi/';
       });
       // Fullscreen is requested directly from the player's click, as browsers require a user gesture.
@@ -796,7 +811,18 @@
           importTargetsFile.value = '';
         }
       });
-      document.getElementById('nextQuestion').addEventListener('click', () => { if (gameOver) { document.getElementById('nextQuestion').textContent='Seuraava tehtävä'; document.getElementById('nextQuestion').disabled=false; setMode('play'); } else askQuestion(); });
+      document.getElementById('nextQuestion').addEventListener('click', () => {
+        if (gameOver) {
+          if (adventureCompleted) {
+            window.VanhaKompassiAdventure?.end();
+            window.location.href = '../../games/vanha-kompassi/?seikkailu=valmis';
+            return;
+          }
+          document.getElementById('nextQuestion').textContent = 'Seuraava tehtävä';
+          document.getElementById('nextQuestion').disabled = false;
+          setMode('play');
+        } else askQuestion();
+      });
       document.getElementById('directionToggle').addEventListener('click', () => { reverseMode = !reverseMode; document.getElementById('directionToggle').textContent = reverseMode ? 'Vaihda: etsi selitys' : 'Vaihda: etsi karttamerkki'; askQuestion(); });
       renderTargets();
       // Avaa peli suoraan, jos tehtäväpankki on jo rakennettu. Muussa tapauksessa näytä aloitusnäkymä.
