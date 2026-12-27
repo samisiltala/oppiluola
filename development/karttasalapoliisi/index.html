@@ -326,7 +326,7 @@
           <div id="question"></div>
           <div id="answers"></div>
           <div id="feedback" role="status" aria-live="polite"></div>
-          <button id="nextQuestion" type="button">Seuraava tehtävä</button>
+          <div id="adventureEndControls" hidden style="display:grid;gap:7px;"><button id="nextQuestion" type="button">Seuraava tehtävä</button><button id="adventureExit" type="button">Jatka seuraavaan</button></div><button id="nextQuestion" type="button">Seuraava tehtävä</button>
         </div>
         <div id="targetCount">Tallennettuja kohteita: 0 / 10</div>
       </section>
@@ -356,6 +356,8 @@
       let adventureDirections = { normal: false, reverse: false };
       let adventureTotalScore = 0;
       let adventureInitialized = false;
+      let adventureSecondDirection = null;
+      let adventureFinishedDirection = null;
       const viewport = document.getElementById('viewport');
       const image = document.getElementById('mapImage');
       const readout = document.getElementById('zoomReadout');
@@ -550,10 +552,12 @@
         answers.innerHTML = '';
 
         if (isAdventure) {
+          const finishedDirection = reverseMode ? 'reverse' : 'normal';
+          const otherDirection = reverseMode ? 'normal' : 'reverse';
+          adventureFinishedDirection = finishedDirection;
           if (roundPassed) {
-            adventureTotalScore += score;
-            if (reverseMode) adventureDirections.reverse = true;
-            else adventureDirections.normal = true;
+            if (!adventureDirections[finishedDirection]) adventureTotalScore += score;
+            adventureDirections[finishedDirection] = true;
             adventureCompleted = adventureDirections.normal && adventureDirections.reverse;
 
             if (adventureCompleted) {
@@ -569,19 +573,24 @@
               return;
             }
 
-            reverseMode = !reverseMode;
-            document.getElementById('question').textContent = 'ENSIMMÄINEN OSUUS SUORITETTU!';
-            feedback.textContent = reverseMode
-              ? 'Hienoa! Seuraavaksi harjoitellaan karttamerkin tunnistamista ja sen löytämistä kartalta.'
-              : 'Hienoa! Seuraavaksi etsitään kartalta oikea kohde ja tunnistetaan sen merkki.';
-            next.textContent = reverseMode ? 'ALOITA MERKISTÄ KARTTAAN' : 'ALOITA KARTASTA MERKKIIN';
-          } else {
-            document.getElementById('question').textContent = 'YRITYS PÄÄTTYI';
-            feedback.textContent = 'Elämät loppuivat ennen kuin kaikki 20 tehtävää valmistuivat. Yritä tämä tehtäväosuus uudelleen!';
-            next.textContent = 'YRITÄ UUDELLEEN';
-          }
+          const isSecondRound = adventureSecondDirection !== null;
+          document.getElementById('question').textContent = roundPassed
+            ? (isSecondRound ? 'TOINEN OSUUS SUORITETTU!' : 'ENSIMMÄINEN OSUUS SUORITETTU!')
+            : 'YRITYS PÄÄTTYI';
+          feedback.textContent = roundPassed
+            ? (isSecondRound
+                ? 'Hienoa! Toinen tehtäväosuus on valmis. Voit vielä yrittää uudelleen tai päättää seikkailun.'
+                : 'Hienoa! Ensimmäinen osuus on valmis. Voit yrittää sitä uudelleen tai jatkaa seuraavaan tehtävään.')
+            : (isSecondRound
+                ? 'Elämät loppuivat. Voit yrittää tätä osuutta uudelleen tai päättää seikkailun.'
+                : 'Elämät loppuivat. Voit yrittää tätä osuutta uudelleen tai jatkaa seuraavaan tehtävään.');
+          next.textContent = 'YRITÄ UUDELLEEN';
           next.disabled = false;
           next.hidden = false;
+          const exit = document.getElementById('adventureExit');
+          exit.hidden = false;
+          exit.textContent = isSecondRound ? 'PÄÄTÄ SEIKKAILU' : 'JATKA SEURAAVAAN';
+          document.getElementById('adventureEndControls').hidden = false;
           celebrate();
           return;
         }
@@ -933,22 +942,26 @@
       document.getElementById('nextQuestion').addEventListener('click', () => {
         if (gameOver) {
           if (adventureCompleted) return;
-          document.getElementById('nextQuestion').textContent = 'Seuraava tehtävä';
-          document.getElementById('nextQuestion').disabled = false;
           if (isAdventure) {
-            // Siirrytään seuraavaan suuntaan tai uusitaan epäonnistunut osuus.
-            if (lives > 0 && questionsDone >= 20) {
-              score = 0; streak = 0; lives = 3; questionsDone = 0; gameOver = false;
-              updateHud();
-              document.getElementById('bonusBig').textContent = '—';
-              askQuestion();
-            } else {
-              setMode('play');
-            }
-          } else {
-            setMode('play');
+            reverseMode = adventureFinishedDirection === 'reverse';
+            document.getElementById('adventureEndControls').hidden = true;
+            document.getElementById('adventureExit').hidden = true;
           }
+          setMode('play');
         } else askQuestion();
+      });
+      document.getElementById('adventureExit').addEventListener('click', () => {
+        if (!isAdventure || !gameOver) return;
+        if (adventureSecondDirection === null) {
+          adventureSecondDirection = adventureFinishedDirection === 'normal' ? 'reverse' : 'normal';
+          reverseMode = adventureSecondDirection === 'reverse';
+          document.getElementById('adventureEndControls').hidden = true;
+          document.getElementById('adventureExit').hidden = true;
+          setMode('play');
+          return;
+        }
+        window.VanhaKompassiAdventure?.end();
+        window.location.href = '../../games/vanha-kompassi/';
       });
       document.getElementById('directionToggle').addEventListener('click', () => { reverseMode = !reverseMode; document.getElementById('directionToggle').textContent = reverseMode ? 'Vaihda: etsi selitys' : 'Vaihda: etsi karttamerkki'; askQuestion(); });
       renderTargets();
