@@ -92,5 +92,22 @@
       <span>VANHA KOMPASSI</span><span class="footer-star">✦</span><span>SUUNTA LÖYTYY HARJOITTELEMALLA</span>
     </footer>
   </main>
+  <script>
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("seikkailu") !== "valmis") return;
+
+      const banner = document.querySelector(".adventure-banner");
+      if (!banner) return;
+
+      banner.querySelector(".section-kicker").textContent = "SEIKKAILU SUORITETTU";
+      banner.querySelector("h2").textContent = "Onneksi olkoon, kartanlukija!";
+      banner.querySelector(".adventure-copy p:last-child").textContent =
+        "Olet kulkenut kaikki etapit ja suorittanut Vanhan kompassin suunnistusseikkailun.";
+      const link = banner.querySelector(".gold-button");
+      link.href = "ilmansuunnat/?seikkailu=1";
+      link.innerHTML = 'Aloita uusi seikkailu <span aria-hidden="true">→</span>';
+    })();
+  </script>
 </body>
 </html>
