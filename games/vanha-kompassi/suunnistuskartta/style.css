@@ -112,7 +112,7 @@ button { cursor:pointer; }
 .mode-card-copy small { margin-bottom:8px; color:rgba(0,0,0,.62); font:800 .59rem "Orbitron",sans-serif; letter-spacing:.12em; }
 .mode-card-copy strong { color:#080f0b; font:800 clamp(1.02rem,1.8vw,1.5rem) "Orbitron",sans-serif; line-height:1.23; }
 .mode-arrow { color:#172017; font:800 1.7rem "Orbitron",sans-serif; }
-.game-view { max-width:1100px; margin:0 auto; padding-top:5px; }
+.game-view { position:relative; max-width:1100px; margin:0 auto; padding-top:5px; }
 .game-topline {
   display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:15px;
   margin-bottom:16px;
