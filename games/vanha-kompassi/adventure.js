@@ -40,6 +40,63 @@
     }
   }
 
+
+  // Kehittäjän oikotie: Ctrl + Shift + Alt + oikea nuoli.
+  // Toimii vain aktiivisen seikkailun sivuilla.
+  function handleDeveloperSkip(event) {
+    if (!event.ctrlKey || !event.shiftKey || !event.altKey ||
+        event.key !== "ArrowRight" || event.repeat) return;
+
+    const target = event.target;
+    if (target && (
+      target.isContentEditable ||
+      /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)
+    )) return;
+
+    const state = read();
+    if (!state.active) return;
+
+    const path = window.location.pathname;
+    const finish = (tasks, stage, url, end = false) => {
+      tasks.forEach((task) => {
+        if (!state.completed.includes(task)) state.completed.push(task);
+      });
+      state.stage = stage;
+      if (end) state.active = false;
+      if (!write(state)) return;
+      event.preventDefault();
+      window.location.assign(url);
+    };
+
+    if (path.includes("/ilmansuunnat/") || state.stage === "directions") {
+      finish([], "find", "/development/porvoo-arcade/?seikkailu=1");
+    } else if (path.includes("/porvoo-arcade/") ||
+               state.stage === "find" || state.stage === "identify") {
+      finish(
+        ["opaskartta-find", "opaskartta-identify"],
+        "karttamerkit",
+        "/games/vanha-kompassi/suunnistuskartta/?seikkailu=1"
+      );
+    } else if (path.includes("/suunnistuskartta/") ||
+               state.stage === "karttamerkit") {
+      finish(
+        ["karttamerkit-image-to-text", "karttamerkit-text-to-image"],
+        "karttasalapoliisi",
+        "/development/karttasalapoliisi/?seikkailu=1"
+      );
+    } else if (path.includes("/karttasalapoliisi/") ||
+               state.stage === "karttasalapoliisi") {
+      finish(
+        ["karttasalapoliisi"],
+        "complete",
+        "/games/vanha-kompassi/?seikkailu=valmis",
+        true
+      );
+    }
+  }
+
+  window.addEventListener("keydown", handleDeveloperSkip, true);
+
   window.VanhaKompassiAdventure = Object.freeze({
     key: KEY,
     getState: read,
