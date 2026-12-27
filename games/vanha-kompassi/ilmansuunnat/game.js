@@ -526,7 +526,7 @@ const backgroundMusic = $("background-music");
       const best = saveBest(simonScore);
       $("simon-best").textContent = String(best);
       $("simon-prompt").textContent = "Oikein! Hienosti muistettu.";
-      $("simon-feedback").textContent = "Seuraavalla kierroksella sarjaan tulee yksi suunta lisää.";
+      $("simon-feedback").textContent = simonAdventure && simonRound >= 5 ? "Viimeinenkin sarja oikein!" : "Seuraavalla kierroksella sarjaan tulee yksi suunta lisää.";
       const token = runToken;
       await delay(950);
       if (token !== runToken) return;
