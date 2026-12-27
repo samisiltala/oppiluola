@@ -196,6 +196,27 @@
     @media(max-width:600px){#directionToggle{font-size:10px;padding:5px 7px;}}
     [hidden] {display:none !important;}
 
+    /* Seikkailun päätösdiplomi */
+    #diplomaScreen { position:fixed; inset:0; z-index:1000; display:grid; place-items:center; padding:clamp(12px,3vw,30px); background:radial-gradient(ellipse at center,#405d43ef 0%,#17251bf5 72%); }
+    #diplomaScreen[hidden] { display:none !important; }
+    .diploma-card { position:relative; width:min(760px,96vw); max-height:94dvh; overflow:auto; padding:clamp(18px,4vw,42px); color:#46351f; text-align:center; background:linear-gradient(135deg,#fff5d8,#ead6a7 48%,#f8ebc9); border:clamp(5px,.8vw,9px) double #98723b; outline:2px solid #f4d98e; outline-offset:-13px; box-shadow:0 24px 80px #000b,inset 0 0 35px #a77a3533; animation:diplomaArrive .9s cubic-bezier(.18,.8,.25,1) both; }
+    .diploma-card:before,.diploma-card:after { content:'✦'; position:absolute; color:#a77b36; font-size:clamp(20px,3vw,32px); top:13px; }
+    .diploma-card:before { left:17px; }.diploma-card:after { right:17px; }
+    .diploma-kicker { color:#80602d; font:700 clamp(10px,1.3vw,13px) Georgia,serif; letter-spacing:.28em; }
+    .diploma-compass { width:clamp(58px,9vw,88px); height:clamp(58px,9vw,88px); margin:8px auto 4px; display:grid; place-items:center; border:2px solid #a77b36; border-radius:50%; color:#87602b; font-size:clamp(42px,6vw,62px); line-height:1; box-shadow:0 0 0 5px #a77b3622,inset 0 0 12px #a77b3622; }
+    .diploma-title { margin:8px 0 5px; color:#4b3922; font:800 clamp(27px,5.5vw,49px) Georgia,serif; letter-spacing:.055em; text-shadow:0 1px #fff8; }
+    .diploma-rule { width:min(390px,75%); height:2px; margin:14px auto 18px; background:linear-gradient(90deg,transparent,#a77b36,transparent); }
+    .diploma-copy { max-width:570px; margin:0 auto; color:#5b482f; font:clamp(14px,2vw,19px)/1.65 Georgia,serif; }
+    .diploma-achievement { margin:16px auto 12px; color:#765522; font:italic clamp(14px,1.8vw,17px) Georgia,serif; }
+    .diploma-score { display:inline-block; margin:3px auto 15px; padding:7px 18px; border:1px solid #b18b4d; border-radius:999px; color:#6b4d20; font:700 13px Georgia,serif; background:#fff8e4a8; }
+    .diploma-footer { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:10px; color:#80633a; font:12px Georgia,serif; }
+    .diploma-seal { width:58px; height:58px; flex:0 0 58px; display:grid; place-items:center; border:3px double #f5d58b; border-radius:50%; color:#f8e7b6; background:radial-gradient(circle,#9b3429,#641f1b); box-shadow:0 2px 6px #57371c66; font-size:27px; }
+    #diplomaReturn { display:block; min-width:min(310px,90%); min-height:50px; margin:clamp(16px,3vh,26px) auto 0; padding:12px 22px; border:2px solid #f6d88c; border-radius:7px; color:#fff4d4; background:linear-gradient(#496d4a,#243f2c); box-shadow:0 5px 0 #17291c,0 8px 18px #3c2b1666; font:800 clamp(13px,1.8vw,16px) Georgia,serif; letter-spacing:.09em; }
+    #diplomaReturn:hover { filter:brightness(1.13); transform:translateY(-2px); }
+    @keyframes diplomaArrive { 0% { opacity:0; transform:translateY(35px) scale(.88) rotate(-1.5deg); } 65% { opacity:1; transform:translateY(-5px) scale(1.015) rotate(.3deg); } 100% { opacity:1; transform:translateY(0) scale(1) rotate(0); } }
+    @media(max-height:560px) { .diploma-card { padding:12px 20px; } .diploma-compass { width:44px;height:44px;font-size:32px;margin:3px auto; } .diploma-rule { margin:7px auto 9px; } .diploma-achievement { margin:8px auto; } .diploma-seal { width:42px;height:42px;flex-basis:42px;font-size:20px; } #diplomaReturn { margin-top:10px;min-height:42px; } }
+
+
     #dashboard {position:absolute; z-index:20; inset:0; display:flex; align-items:center; justify-content:center; padding:clamp(14px,3vw,34px); background:linear-gradient(180deg,#17251b35 0%,#17251b12 48%,#17251b55 100%),url('assets/metsapolku.webp') center/cover no-repeat;}
     .dash-card {width:min(820px,100%); border:0; border-radius:0; background:transparent; padding:clamp(12px,3vw,28px); box-shadow:none; text-align:center; backdrop-filter:none;}
     .dash-title {font-size:clamp(30px,5vw,54px); line-height:1.05; color:#ffe08a; margin:0 0 7px; letter-spacing:.035em; text-shadow:0 3px 12px #07150b,2px 2px #14251b;}
@@ -312,6 +333,20 @@
       <div class="hint">Vinkki: lähennä hiiren rullalla tai +/−-painikkeilla. Siirrä karttaa vetämällä. Palauta näkymä ↺ -painikkeesta.</div>
     </main>
   </div>
+
+  <section id="diplomaScreen" hidden aria-labelledby="diplomaTitle" role="dialog" aria-modal="true">
+    <div class="diploma-card">
+      <div class="diploma-kicker">VANHAN KOMPASSIN SEIKKAILU</div>
+      <div class="diploma-compass" aria-hidden="true">⌖</div>
+      <h2 class="diploma-title" id="diplomaTitle">SUUNNISTAJAN DIPLOMI</h2>
+      <div class="diploma-rule"></div>
+      <p class="diploma-copy">Tällä todistetaan, että diplomin haltija on suorittanut Vanhan kompassin suunnistusseikkailun ja osoittanut taitonsa kartanlukijana, karttamerkkien tunnistajana sekä suunnistajana.</p>
+      <p class="diploma-achievement">Rohkeasti matkaan – kartta näyttää tien!</p>
+      <div class="diploma-score" id="diplomaScore">SEIKKAILUN TULOS · 0 PISTETTÄ</div>
+      <div class="diploma-footer"><span id="diplomaDate"></span><span class="diploma-seal" aria-hidden="true">★</span><span>VANHA KOMPASSI</span></div>
+      <button id="diplomaReturn" type="button">TAKAISIN OPPILUOLAAN</button>
+    </div>
+  </section>
 
   <script src="../../games/vanha-kompassi/adventure.js?v=2"></script>
   <script>
@@ -511,6 +546,44 @@
         document.getElementById('nextQuestion').disabled = false;
         document.getElementById('nextQuestion').hidden = false;
         celebrate();
+        if (adventureCompleted) {
+          document.getElementById('nextQuestion').hidden = true;
+          showDiploma();
+        }
+      }
+
+      function playDiplomaFanfare() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          audioContext ||= new AudioCtx();
+          if (audioContext.state === 'suspended') audioContext.resume();
+          const now = audioContext.currentTime;
+          const notes = [
+            [523.25, 0, .28], [659.25, .22, .28], [783.99, .44, .32],
+            [1046.5, .72, .52], [783.99, 1.12, .22], [1046.5, 1.34, .68],
+            [1318.5, 1.92, .85]
+          ];
+          notes.forEach(([frequency, offset, duration], index) => {
+            const osc = audioContext.createOscillator();
+            const gain = audioContext.createGain();
+            osc.type = index > 3 ? 'triangle' : 'sine';
+            osc.frequency.setValueAtTime(frequency, now + offset);
+            gain.gain.setValueAtTime(.0001, now + offset);
+            gain.gain.exponentialRampToValueAtTime(index > 3 ? .12 : .085, now + offset + .025);
+            gain.gain.setValueAtTime(index > 3 ? .12 : .085, now + offset + duration * .55);
+            gain.gain.exponentialRampToValueAtTime(.0001, now + offset + duration);
+            osc.connect(gain); gain.connect(audioContext.destination);
+            osc.start(now + offset); osc.stop(now + offset + duration + .03);
+          });
+        } catch (_) {}
+      }
+      function showDiploma() {
+        document.getElementById('diplomaScore').textContent = 'SEIKKAILUN TULOS · ' + score + ' PISTETTÄ';
+        document.getElementById('diplomaDate').textContent = new Intl.DateTimeFormat('fi-FI', { dateStyle: 'long' }).format(new Date());
+        document.getElementById('diplomaScreen').hidden = false;
+        document.getElementById('diplomaReturn').focus();
+        playDiplomaFanfare();
       }
       function playBonusDing() {
         try {
@@ -810,6 +883,10 @@
         } finally {
           importTargetsFile.value = '';
         }
+      });
+      document.getElementById('diplomaReturn').addEventListener('click', () => {
+        window.VanhaKompassiAdventure?.end();
+        window.location.href = '../../';
       });
       document.getElementById('nextQuestion').addEventListener('click', () => {
         if (gameOver) {
