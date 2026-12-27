@@ -5,6 +5,7 @@
   const screens = ["loading-view", "mode-view", "game-view", "result-view"];
   const GAME_SECONDS = 60;
   const BEST_PREFIX = "oppiluola-orienteering-minute-best-";
+  const SOUND_KEY = "oppiluola-orienteering-sound";
   const MODE_NAMES = {
     "image-to-text": "Kuvasta nimeen",
     "text-to-image": "Nimestä kuvaan"
@@ -25,6 +26,8 @@
   let advanceHandle = null;
   let locked = false;
   let bestScore = 0;
+  let soundEnabled = true;
+  let audioContext = null;
 
   function showScreen(id) {
     screens.forEach((screenId) => { $(screenId).hidden = screenId !== id; });
@@ -54,17 +57,107 @@
     return svg;
   }
 
+  function getAudioContext() {
+    if (!soundEnabled) return null;
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) return null;
+
+    try {
+      if (!audioContext || audioContext.state === "closed") {
+        audioContext = new AudioContextClass();
+      }
+      if (audioContext.state === "suspended") {
+        const resume = audioContext.resume();
+        if (resume && typeof resume.catch === "function") resume.catch(() => {});
+      }
+      return audioContext;
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function tone(frequency, startAt, duration, volume, type) {
+    const context = getAudioContext();
+    if (!context) return;
+
+    try {
+      const oscillator = context.createOscillator();
+      const gain = context.createGain();
+      const start = context.currentTime + startAt;
+      oscillator.type = type || "sine";
+      oscillator.frequency.setValueAtTime(frequency, start);
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(volume, start + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+      oscillator.connect(gain);
+      gain.connect(context.destination);
+      oscillator.onended = () => {
+        oscillator.disconnect();
+        gain.disconnect();
+      };
+      oscillator.start(start);
+      oscillator.stop(start + duration + 0.025);
+    } catch (error) {
+      // The sound effect is optional; the game remains playable without it.
+    }
+  }
+
+  function playSound(kind) {
+    if (!soundEnabled) return;
+    if (kind === "correct") {
+      tone(523.25, 0, 0.16, 0.11, "sine");
+      tone(659.25, 0.11, 0.19, 0.1, "sine");
+      tone(783.99, 0.22, 0.24, 0.09, "sine");
+    } else if (kind === "wrong") {
+      tone(210, 0, 0.11, 0.075, "triangle");
+      tone(155, 0.075, 0.13, 0.055, "triangle");
+    } else if (kind === "bonus") {
+      tone(659.25, 0, 0.14, 0.1, "sine");
+      tone(783.99, 0.1, 0.14, 0.1, "sine");
+      tone(987.77, 0.2, 0.26, 0.12, "sine");
+    } else if (kind === "finish") {
+      tone(523.25, 0, 0.22, 0.08, "sine");
+      tone(659.25, 0.18, 0.22, 0.08, "sine");
+      tone(783.99, 0.36, 0.35, 0.09, "sine");
+    }
+  }
+
+  function loadSoundPreference() {
+    try {
+      soundEnabled = window.localStorage.getItem(SOUND_KEY) !== "off";
+    } catch (error) {
+      soundEnabled = true;
+    }
+    updateSoundButton();
+  }
+
+  function updateSoundButton() {
+    $("sound-toggle").setAttribute("aria-pressed", String(soundEnabled));
+    $("sound-toggle").setAttribute("aria-label", soundEnabled ? "Äänitehosteet päällä" : "Äänitehosteet pois");
+    $("sound-icon").textContent = soundEnabled ? "♫" : "♪";
+    $("sound-label").textContent = soundEnabled ? "Äänet päällä" : "Äänet pois";
+  }
+
+  function toggleSound() {
+    soundEnabled = !soundEnabled;
+    try {
+      window.localStorage.setItem(SOUND_KEY, soundEnabled ? "on" : "off");
+    } catch (error) {
+      // Preferences simply remain temporary if browser storage is unavailable.
+    }
+    updateSoundButton();
+    if (soundEnabled) playSound("correct");
+  }
+
   function renderScoreboard() {
     $("score").textContent = String(score);
     $("correct-count").textContent = String(correctCount);
     $("streak").textContent = String(streak) + " / 3";
-    $("answered-count").textContent = String(answeredCount);
+    $("best-score").textContent = String(bestScore);
   }
 
   function formatTime(value) {
-    const minutes = Math.floor(value / 60);
-    const seconds = value % 60;
-    return String(minutes).padStart(2, "0") + ":" + String(seconds).padStart(2, "0");
+    return "00:" + String(value).padStart(2, "0");
   }
 
   function renderTimer() {
@@ -110,6 +203,8 @@
     renderTimer();
     showScreen("game-view");
 
+    // Starting from a button click unlocks sound playback in the browser.
+    getAudioContext();
     timerHandle = window.setInterval(() => {
       secondsLeft = Math.max(0, secondsLeft - 1);
       renderTimer();
@@ -147,11 +242,13 @@
     if (mode === "image-to-text") {
       $("question-kicker").textContent = "TUNNISTA KARTTAMERKKI";
       $("question-title").textContent = "Mikä karttamerkki tämä on?";
+      $("question-hint").textContent = "Katso merkkiä tarkasti ja valitse oikea nimi.";
       $("answer-heading").textContent = "Valitse oikea selitys";
       target.append(makeSymbol(currentMark, "target-symbol"));
     } else {
       $("question-kicker").textContent = "TUNNISTA KARTTAMERKIN KUVA";
       $("question-title").textContent = "Miltä tämä karttamerkki näyttää?";
+      $("question-hint").textContent = "Lue nimi ja etsi sitä vastaava karttamerkki.";
       $("answer-heading").textContent = "Valitse oikea karttamerkki";
       const name = document.createElement("div");
       name.className = "target-name";
@@ -160,28 +257,30 @@
     }
 
     $("feedback").dataset.kind = "";
-    $("feedback").textContent = "Valitse oikea vaihtoehto.";
+    $("feedback").textContent = "Valitse yksi neljästä vaihtoehdosta.";
+    $("question-counter").textContent = "MERKKI " + (answeredCount + 1);
     renderChoices();
   }
 
   function renderChoices() {
     const choices = $("choices");
     choices.replaceChildren();
-    choices.className = "choices " + (mode === "image-to-text" ? "text-choices" : "image-choices");
-    choices.setAttribute("aria-label", mode === "image-to-text" ? "35 tekstivaihtoehtoa" : "35 karttamerkkikuvaa");
 
-    const allMarks = shuffle(database.marks);
-    allMarks.forEach((mark) => {
+    const distractors = shuffle(database.marks.filter((mark) => mark.id !== currentMark.id)).slice(0, 3);
+    const options = shuffle([currentMark, ...distractors]);
+
+    options.forEach((mark, index) => {
       const button = document.createElement("button");
       button.type = "button";
-      button.className = mode === "image-to-text" ? "choice" : "choice image-choice";
+      button.className = mode === "image-to-text" ? "choice text-choice" : "choice image-choice";
       button.dataset.markId = mark.id;
+      button.dataset.option = String(index + 1);
 
       if (mode === "image-to-text") {
         button.textContent = mark.description || mark.name;
       } else {
         button.setAttribute("aria-label", mark.description || mark.name);
-        button.title = "Karttamerkki";
+        button.title = "Karttamerkki " + (index + 1);
         button.append(makeSymbol(mark));
       }
 
@@ -211,12 +310,16 @@
       streak += 1;
 
       let message = points > 0 ? "Oikein! +" + points + " pistettä." : "Oikein kolmannella yrityksellä. −1 piste.";
-      if (streak % 3 === 0) {
+      button.classList.add("is-correct");
+      playSound("correct");
+
+      if (streak === 3) {
         score += 1;
+        streak = 0;
         message += " Kolme oikein peräkkäin – bonus +1!";
+        playSound("bonus");
       }
 
-      button.classList.add("is-correct");
       $("feedback").dataset.kind = "success";
       $("feedback").textContent = message;
       locked = true;
@@ -228,6 +331,7 @@
 
     button.disabled = true;
     button.classList.add("is-wrong");
+    playSound("wrong");
 
     const remaining = 3 - attempts;
     if (remaining > 0) {
@@ -246,14 +350,22 @@
     $("feedback").textContent = "Kolme yritystä käytetty. Oikea vastaus: " +
       (currentMark.description || currentMark.name) + ". −1 piste.";
     renderScoreboard();
-    scheduleNextQuestion();
+    scheduleNextQuestion(1200);
   }
 
-  function scheduleNextQuestion() {
+  function scheduleNextQuestion(delayMs = 850) {
     advanceHandle = window.setTimeout(() => {
       if (secondsLeft > 0) nextQuestion();
       else finishGame();
-    }, 720);
+    }, delayMs);
+  }
+
+  function getRank(value) {
+    if (value >= 30) return "Suunnistusmestari";
+    if (value >= 20) return "Karttataituri";
+    if (value >= 10) return "Taitava kartanlukija";
+    if (value >= 1) return "Retkeilijän alku";
+    return "Harjoittelija";
   }
 
   function finishGame() {
@@ -271,10 +383,13 @@
     $("final-correct").textContent = String(correctCount);
     $("final-answered").textContent = String(answeredCount);
     $("final-best").textContent = String(bestScore);
+    $("result-rank").textContent = getRank(score);
+    $("result-title").textContent = score > oldBest ? "Uusi ennätys!" : "Hieno suoritus!";
     $("result-message").textContent = score > oldBest
-      ? "Uusi ennätys! Hienosti tehty."
+      ? "Löysit uuden ennätystuloksen. Vieläkö pystyt parantamaan sitä?"
       : "Kokeile uudelleen ja ylitä oma ennätyksesi!";
     showScreen("result-view");
+    playSound("finish");
   }
 
   function returnToModes() {
@@ -287,6 +402,7 @@
   document.querySelectorAll("[data-mode]").forEach((button) => {
     button.addEventListener("click", () => startGame(button.dataset.mode));
   });
+  $("sound-toggle").addEventListener("click", toggleSound);
   $("change-mode-button").addEventListener("click", returnToModes);
   $("choose-mode-button").addEventListener("click", returnToModes);
   $("replay-button").addEventListener("click", () => startGame(mode));
@@ -307,6 +423,7 @@
     }
   }
 
+  loadSoundPreference();
   showScreen("loading-view");
   loadDatabase();
 })();
