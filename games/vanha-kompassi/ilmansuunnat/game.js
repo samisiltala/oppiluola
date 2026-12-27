@@ -235,6 +235,9 @@ const backgroundMusic = $("background-music");
   }
 
   function startAdventure() {
+    if (window.VanhaKompassiAdventure) {
+      window.VanhaKompassiAdventure.begin();
+    }
     startBackgroundMusic();
     enterPlayMode();
     isAdventureRun = true;
