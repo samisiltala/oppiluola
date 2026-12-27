@@ -1,0 +1,387 @@
+{
+  "schemaVersion": "1.0.0",
+  "title": "Yleisimmät karttamerkit",
+  "language": "fi",
+  "source": {
+    "type": "user-provided-reference-image",
+    "title": "Yleisimmät karttamerkit",
+    "transcription": "Nimet on siirretty käyttäjän lähettämästä taulukosta alkuperäisessä kirjoitusasussa.",
+    "artwork": "SVG-symbolit ovat taulukon kuvien perusteella piirrettyjä havainneversioita. Ne eivät ole virallinen karttamerkkiaineisto tai mittatarkka standardikirjasto."
+  },
+  "symbolSheet": "karttamerkit.svg",
+  "groups": [
+    {
+      "id": "maastonmuodot-ja-kohteet",
+      "name": "Maaston muodot ja kohteet",
+      "sourceColumn": 1,
+      "markIds": [
+        "korkeuskayra",
+        "kukkula",
+        "kumpare",
+        "kuoppa",
+        "pieni-jyrkanne",
+        "iso-jyrkanne",
+        "louhikko",
+        "pieni-kivi-iso-kivi",
+        "rakennus",
+        "raunio",
+        "erittain-selva-kuvioraja",
+        "selva-kuvioraja",
+        "avokallio",
+        "vesialue"
+      ]
+    },
+    {
+      "id": "vedet-ja-kulkureitit",
+      "name": "Vedet ja kulkureitit",
+      "sourceColumn": 2,
+      "markIds": [
+        "levea-oja-pieni-oja",
+        "epaselva-oja",
+        "suo",
+        "soistuva-maa",
+        "kaivo",
+        "maantie",
+        "ajo-pyoratie-ajopolku",
+        "polku-pieni-polku",
+        "linja",
+        "rautatie"
+      ]
+    },
+    {
+      "id": "rakenteet-ja-maapohja",
+      "name": "Rakenteet ja maapohja",
+      "sourceColumn": 3,
+      "markIds": [
+        "sahkolinja",
+        "aita",
+        "korkea-aita",
+        "avoin-alue",
+        "avoin-maasto",
+        "kentta",
+        "hakkuualue",
+        "tiheikko-hidastava-metsa",
+        "vaikeakulkuinen-maapohja",
+        "viljelty-maa",
+        "pihamaa"
+      ]
+    }
+  ],
+  "marks": [
+    {
+      "id": "korkeuskayra",
+      "name": "korkeuskäyrä",
+      "categoryId": "maastonmuodot-ja-kohteet",
+      "sourceColumn": 1,
+      "sourceOrder": 1,
+      "symbolId": "korkeuskayra",
+      "description": null
+    },
+    {
+      "id": "kukkula",
+      "name": "kukkula",
+      "categoryId": "maastonmuodot-ja-kohteet",
+      "sourceColumn": 1,
+      "sourceOrder": 2,
+      "symbolId": "kukkula",
+      "description": null
+    },
+    {
+      "id": "kumpare",
+      "name": "kumpare",
+      "categoryId": "maastonmuodot-ja-kohteet",
+      "sourceColumn": 1,
+      "sourceOrder": 3,
+      "symbolId": "kumpare",
+      "description": null
+    },
+    {
+      "id": "kuoppa",
+      "name": "kuoppa",
+      "categoryId": "maastonmuodot-ja-kohteet",
+      "sourceColumn": 1,
+      "sourceOrder": 4,
+      "symbolId": "kuoppa",
+      "description": null
+    },
+    {
+      "id": "pieni-jyrkanne",
+      "name": "pieni jyrkänne",
+      "categoryId": "maastonmuodot-ja-kohteet",
+      "sourceColumn": 1,
+      "sourceOrder": 5,
+      "symbolId": "pieni-jyrkanne",
+      "description": null
+    },
+    {
+      "id": "iso-jyrkanne",
+      "name": "iso jyrkänne",
+      "categoryId": "maastonmuodot-ja-kohteet",
+      "sourceColumn": 1,
+      "sourceOrder": 6,
+      "symbolId": "iso-jyrkanne",
+      "description": null
+    },
+    {
+      "id": "louhikko",
+      "name": "louhikko",
+      "categoryId": "maastonmuodot-ja-kohteet",
+      "sourceColumn": 1,
+      "sourceOrder": 7,
+      "symbolId": "louhikko",
+      "description": null
+    },
+    {
+      "id": "pieni-kivi-iso-kivi",
+      "name": "pieni kivi, iso kivi",
+      "categoryId": "maastonmuodot-ja-kohteet",
+      "sourceColumn": 1,
+      "sourceOrder": 8,
+      "symbolId": "pieni-kivi-iso-kivi",
+      "description": null
+    },
+    {
+      "id": "rakennus",
+      "name": "rakennus",
+      "categoryId": "maastonmuodot-ja-kohteet",
+      "sourceColumn": 1,
+      "sourceOrder": 9,
+      "symbolId": "rakennus",
+      "description": null
+    },
+    {
+      "id": "raunio",
+      "name": "raunio",
+      "categoryId": "maastonmuodot-ja-kohteet",
+      "sourceColumn": 1,
+      "sourceOrder": 10,
+      "symbolId": "raunio",
+      "description": null
+    },
+    {
+      "id": "erittain-selva-kuvioraja",
+      "name": "erittäin selvä kuvioraja",
+      "categoryId": "maastonmuodot-ja-kohteet",
+      "sourceColumn": 1,
+      "sourceOrder": 11,
+      "symbolId": "erittain-selva-kuvioraja",
+      "description": null
+    },
+    {
+      "id": "selva-kuvioraja",
+      "name": "selvä kuvioraja",
+      "categoryId": "maastonmuodot-ja-kohteet",
+      "sourceColumn": 1,
+      "sourceOrder": 12,
+      "symbolId": "selva-kuvioraja",
+      "description": null
+    },
+    {
+      "id": "avokallio",
+      "name": "avokallio",
+      "categoryId": "maastonmuodot-ja-kohteet",
+      "sourceColumn": 1,
+      "sourceOrder": 13,
+      "symbolId": "avokallio",
+      "description": null
+    },
+    {
+      "id": "vesialue",
+      "name": "vesialue",
+      "categoryId": "maastonmuodot-ja-kohteet",
+      "sourceColumn": 1,
+      "sourceOrder": 14,
+      "symbolId": "vesialue",
+      "description": null
+    },
+    {
+      "id": "levea-oja-pieni-oja",
+      "name": "leveä oja, pieni oja",
+      "categoryId": "vedet-ja-kulkureitit",
+      "sourceColumn": 2,
+      "sourceOrder": 1,
+      "symbolId": "levea-oja-pieni-oja",
+      "description": null
+    },
+    {
+      "id": "epaselva-oja",
+      "name": "epäselvä oja",
+      "categoryId": "vedet-ja-kulkureitit",
+      "sourceColumn": 2,
+      "sourceOrder": 2,
+      "symbolId": "epaselva-oja",
+      "description": null
+    },
+    {
+      "id": "suo",
+      "name": "suo",
+      "categoryId": "vedet-ja-kulkureitit",
+      "sourceColumn": 2,
+      "sourceOrder": 3,
+      "symbolId": "suo",
+      "description": null
+    },
+    {
+      "id": "soistuva-maa",
+      "name": "soistuva maa",
+      "categoryId": "vedet-ja-kulkureitit",
+      "sourceColumn": 2,
+      "sourceOrder": 4,
+      "symbolId": "soistuva-maa",
+      "description": null
+    },
+    {
+      "id": "kaivo",
+      "name": "kaivo",
+      "categoryId": "vedet-ja-kulkureitit",
+      "sourceColumn": 2,
+      "sourceOrder": 5,
+      "symbolId": "kaivo",
+      "description": null
+    },
+    {
+      "id": "maantie",
+      "name": "maantie",
+      "categoryId": "vedet-ja-kulkureitit",
+      "sourceColumn": 2,
+      "sourceOrder": 6,
+      "symbolId": "maantie",
+      "description": null
+    },
+    {
+      "id": "ajo-pyoratie-ajopolku",
+      "name": "ajo-/pyörätie, ajopolku",
+      "categoryId": "vedet-ja-kulkureitit",
+      "sourceColumn": 2,
+      "sourceOrder": 7,
+      "symbolId": "ajo-pyoratie-ajopolku",
+      "description": null
+    },
+    {
+      "id": "polku-pieni-polku",
+      "name": "polku, pieni polku",
+      "categoryId": "vedet-ja-kulkureitit",
+      "sourceColumn": 2,
+      "sourceOrder": 8,
+      "symbolId": "polku-pieni-polku",
+      "description": null
+    },
+    {
+      "id": "linja",
+      "name": "linja",
+      "categoryId": "vedet-ja-kulkureitit",
+      "sourceColumn": 2,
+      "sourceOrder": 9,
+      "symbolId": "linja",
+      "description": null
+    },
+    {
+      "id": "rautatie",
+      "name": "rautatie",
+      "categoryId": "vedet-ja-kulkureitit",
+      "sourceColumn": 2,
+      "sourceOrder": 10,
+      "symbolId": "rautatie",
+      "description": null
+    },
+    {
+      "id": "sahkolinja",
+      "name": "sähkölinja",
+      "categoryId": "rakenteet-ja-maapohja",
+      "sourceColumn": 3,
+      "sourceOrder": 1,
+      "symbolId": "sahkolinja",
+      "description": null
+    },
+    {
+      "id": "aita",
+      "name": "aita",
+      "categoryId": "rakenteet-ja-maapohja",
+      "sourceColumn": 3,
+      "sourceOrder": 2,
+      "symbolId": "aita",
+      "description": null
+    },
+    {
+      "id": "korkea-aita",
+      "name": "korkea aita",
+      "categoryId": "rakenteet-ja-maapohja",
+      "sourceColumn": 3,
+      "sourceOrder": 3,
+      "symbolId": "korkea-aita",
+      "description": null
+    },
+    {
+      "id": "avoin-alue",
+      "name": "avoin alue",
+      "categoryId": "rakenteet-ja-maapohja",
+      "sourceColumn": 3,
+      "sourceOrder": 4,
+      "symbolId": "avoin-alue",
+      "description": null
+    },
+    {
+      "id": "avoin-maasto",
+      "name": "avoin maasto",
+      "categoryId": "rakenteet-ja-maapohja",
+      "sourceColumn": 3,
+      "sourceOrder": 5,
+      "symbolId": "avoin-maasto",
+      "description": null
+    },
+    {
+      "id": "kentta",
+      "name": "kenttä",
+      "categoryId": "rakenteet-ja-maapohja",
+      "sourceColumn": 3,
+      "sourceOrder": 6,
+      "symbolId": "kentta",
+      "description": null
+    },
+    {
+      "id": "hakkuualue",
+      "name": "hakkuualue",
+      "categoryId": "rakenteet-ja-maapohja",
+      "sourceColumn": 3,
+      "sourceOrder": 7,
+      "symbolId": "hakkuualue",
+      "description": null
+    },
+    {
+      "id": "tiheikko-hidastava-metsa",
+      "name": "tiheikkö, hidastava metsä",
+      "categoryId": "rakenteet-ja-maapohja",
+      "sourceColumn": 3,
+      "sourceOrder": 8,
+      "symbolId": "tiheikko-hidastava-metsa",
+      "description": null
+    },
+    {
+      "id": "vaikeakulkuinen-maapohja",
+      "name": "vaikeakulkuinen maapohja",
+      "categoryId": "rakenteet-ja-maapohja",
+      "sourceColumn": 3,
+      "sourceOrder": 9,
+      "symbolId": "vaikeakulkuinen-maapohja",
+      "description": null
+    },
+    {
+      "id": "viljelty-maa",
+      "name": "viljelty maa",
+      "categoryId": "rakenteet-ja-maapohja",
+      "sourceColumn": 3,
+      "sourceOrder": 10,
+      "symbolId": "viljelty-maa",
+      "description": null
+    },
+    {
+      "id": "pihamaa",
+      "name": "pihamaa",
+      "categoryId": "rakenteet-ja-maapohja",
+      "sourceColumn": 3,
+      "sourceOrder": 11,
+      "symbolId": "pihamaa",
+      "description": null
+    }
+  ]
+}
