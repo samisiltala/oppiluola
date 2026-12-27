@@ -6,6 +6,8 @@
   const GAME_SECONDS = 60;
   const BEST_PREFIX = "oppiluola-orienteering-minute-best-";
   const SOUND_KEY = "oppiluola-orienteering-sound";
+  const isAdventure = new URLSearchParams(window.location.search).get("seikkailu") === "1";
+  const ADVENTURE_TASKS = ["karttamerkit-image-to-text", "karttamerkit-text-to-image"];
   const MODE_NAMES = {
     "image-to-text": "Kuvasta nimeen",
     "text-to-image": "Nimestä kuvaan"
@@ -448,6 +450,21 @@
     $("result-message").textContent = score > oldBest
       ? "Löysit uuden ennätystuloksen. Vieläkö pystyt parantamaan sitä?"
       : "Kokeile uudelleen ja ylitä oma ennätyksesi!";
+    if (isAdventure && window.VanhaKompassiAdventure) {
+      const task = mode === "image-to-text"
+        ? "karttamerkit-image-to-text"
+        : "karttamerkit-text-to-image";
+      window.VanhaKompassiAdventure.complete(task);
+    }
+
+    const bothAdventureModesComplete = isAdventure &&
+      window.VanhaKompassiAdventure &&
+      ADVENTURE_TASKS.every((task) => window.VanhaKompassiAdventure.isComplete(task));
+
+    $("choose-mode-button").textContent = bothAdventureModesComplete
+      ? "JATKA SEIKKAILUA"
+      : "VALITSE HARJOITUS";
+
     showScreen("result-view");
     playSound("finish");
   }
@@ -466,7 +483,18 @@
   });
   $("sound-toggle").addEventListener("click", toggleSound);
   $("change-mode-button").addEventListener("click", returnToModes);
-  $("choose-mode-button").addEventListener("click", returnToModes);
+  $("choose-mode-button").addEventListener("click", () => {
+    const bothAdventureModesComplete = isAdventure &&
+      window.VanhaKompassiAdventure &&
+      ADVENTURE_TASKS.every((task) => window.VanhaKompassiAdventure.isComplete(task));
+
+    if (bothAdventureModesComplete) {
+      window.VanhaKompassiAdventure.setStage("karttasalapoliisi");
+      window.location.href = "../../../development/karttasalapoliisi/?seikkailu=1";
+      return;
+    }
+    returnToModes();
+  });
   $("replay-button").addEventListener("click", () => startGame(mode));
 
   async function loadDatabase() {
