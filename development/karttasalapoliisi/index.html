@@ -246,6 +246,7 @@
         <button id="editorToggle" type="button">Opettajalle</button>
         <button id="directionToggle" type="button" hidden>Vaihda tehtävää</button>
         <button id="homeToggle" type="button">Valikko</button>
+        <button id="compassHome" type="button" title="Takaisin Vanhaan kompassiin" aria-label="Takaisin Vanhaan kompassiin">⌂ Kompassi</button>
         <button id="zoomOut" type="button" title="Loitonna" aria-label="Loitonna">−</button>
         <span id="zoomReadout">100 %</span><button id="zoomIn" type="button" title="Lähennä" aria-label="Lähennä">+</button>
         <button id="resetView" type="button" title="Palauta näkymä" aria-label="Palauta näkymä">↺</button>
@@ -710,6 +711,9 @@
       viewport.addEventListener('pointercancel', endPointer);
       document.getElementById('editorToggle').addEventListener('click', () => setMode(editorMode ? 'home' : 'edit'));
       document.getElementById('homeToggle').addEventListener('click', () => setMode('home'));
+      document.getElementById('compassHome').addEventListener('click', () => {
+        window.location.href = '../../games/vanha-kompassi/';
+      });
       // Fullscreen is requested directly from the player's click, as browsers require a user gesture.
       async function enterGameFullscreen() {
         const root = document.querySelector('.app');
