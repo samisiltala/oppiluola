@@ -26,3 +26,14 @@ JSON-tietueen `symbolId` kertoo, mikä symboli näytetään. Esimerkiksi vesialu
 ```
 
 Kun pelin kulku suunnitellaan, samaa JSON-aineistoa voidaan käyttää sekä merkistä nimeen että nimestä merkkiin -tehtävissä.
+
+
+## Ensimmäinen pelattava kokeiluversio
+
+- `index.html`, `style.css` ja `game.js` muodostavat karttamerkkien minuuttihaasteen.
+- Pelimuodot: kuvasta nimeen ja nimestä kuvaan.
+- Kaikki 35 vastausvaihtoehtoa näytetään samalla sivulla.
+- Peliaika on 60 sekuntia.
+- Pisteet: ensimmäisellä yrityksellä +2, toisella +1 ja kolmannella −1. Kolme peräkkäistä oikein tuo +1 bonuspisteen.
+- Ennätykset tallennetaan selaimen paikalliseen tallennustilaan erikseen kummallekin pelimuodolle.
+- Tämä on kokeiluversio. Ulkoasua, vastausruudukon kokoa ja pisteytyksen tuntumaa arvioidaan käytännön testissä ennen jatkokehitystä.
