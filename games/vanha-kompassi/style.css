@@ -273,3 +273,6 @@ body {
     url("ilmansuunnat/images/merikartta-sininen.webp") center center / cover fixed no-repeat,
     #10282a;
 }
+
+/* Merikarttatausta: selkeä URL ja välimuistin päivitys. */
+body{background-color:#17384b!important;background-image:linear-gradient(135deg,rgba(5,20,29,.42),rgba(7,28,37,.34)),url("./ilmansuunnat/images/merikartta-sininen.webp")!important;background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important;background-attachment:fixed!important}
