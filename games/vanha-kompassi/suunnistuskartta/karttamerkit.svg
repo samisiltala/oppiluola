@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+<pattern id="suo-viivat" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 2 H6" stroke="#55b5d5" stroke-width="1.6"/></pattern>
+<pattern id="soistuva-kuvio" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M2 2 l2 2 M7 6 l2 2" stroke="#55b5d5" stroke-width="2" stroke-linecap="round"/></pattern>
+<pattern id="hakkuu-ristikko" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#f7e6bd"/><path d="M0 0 L9 9 M9 0 L0 9" stroke="#d8ad5a" stroke-width="1.2"/></pattern>
+<pattern id="vaikea-raidat" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#e1efe0"/><path d="M2 0 V7" stroke="#8ac69a" stroke-width="2"/></pattern>
+<pattern id="viljelty-pisteet" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#edc05a"/><circle cx="3" cy="3" r="1.5" fill="#9b792b"/><circle cx="8" cy="8" r="1.2" fill="#9b792b"/></pattern>
+</defs>
+<symbol id="korkeuskayra" viewBox="0 0 160 90"><path d="M9 55 C29 10 54 8 79 30 S126 61 151 22" fill="none" stroke="#b77c43" stroke-width="4" stroke-linecap="round"/><path d="M9 72 C30 28 55 27 81 47 S126 76 151 39" fill="none" stroke="#b77c43" stroke-width="3.5" stroke-linecap="round"/></symbol>
+<symbol id="kukkula" viewBox="0 0 160 90"><ellipse cx="80" cy="45" rx="35" ry="19" transform="rotate(32 80 45)" fill="none" stroke="#b77c43" stroke-width="4"/></symbol>
+<symbol id="kumpare" viewBox="0 0 160 90"><circle cx="80" cy="45" r="5.5" fill="#b77c43"/></symbol>
+<symbol id="kuoppa" viewBox="0 0 160 90"><path d="M70 31 Q80 68 90 31" fill="none" stroke="#b77c43" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="pieni-jyrkanne" viewBox="0 0 160 90"><path d="M105 15 L68 76" fill="none" stroke="#171717" stroke-width="5"/><path d="M72 28 L85 32 M66 39 L79 43 M60 50 L73 54 M54 61 L67 65" fill="none" stroke="#171717" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="iso-jyrkanne" viewBox="0 0 160 90"><path d="M112 10 L62 81" fill="none" stroke="#171717" stroke-width="7"/><path d="M73 22 L90 30 M65 34 L82 42 M57 46 L74 54 M49 58 L66 66 M42 69 L58 77" fill="none" stroke="#171717" stroke-width="5" stroke-linecap="round"/></symbol>
+<symbol id="louhikko" viewBox="0 0 160 90"><g fill="#171717"><path d="M29 24 l9 -5 5 9 -10 4z"/><path d="M67 20 l10 2 -3 10 -11 -3z"/><path d="M112 24 l10 -5 6 8 -11 7z"/><path d="M45 52 l8 -7 8 7 -8 8z"/><path d="M91 54 l8 -8 9 6 -7 10z"/><path d="M132 59 l7 -5 6 8 -8 5z"/></g></symbol>
+<symbol id="pieni-kivi-iso-kivi" viewBox="0 0 160 90"><circle cx="53" cy="46" r="6" fill="#171717"/><circle cx="108" cy="46" r="10" fill="#171717"/></symbol>
+<symbol id="rakennus" viewBox="0 0 160 90"><path d="M31 22 H101 V45 H131 V70 H31 Z" fill="#171717"/></symbol>
+<symbol id="raunio" viewBox="0 0 160 90"><rect x="45" y="16" width="70" height="58" fill="none" stroke="#171717" stroke-width="5" stroke-dasharray="17 8"/></symbol>
+<symbol id="erittain-selva-kuvioraja" viewBox="0 0 160 90"><path d="M20 70 L56 24 L144 24" fill="none" stroke="#171717" stroke-width="4" stroke-linecap="square"/></symbol>
+<symbol id="selva-kuvioraja" viewBox="0 0 160 90"><path d="M22 30 L107 30 L132 77" fill="none" stroke="#171717" stroke-width="4" stroke-dasharray="2 7" stroke-linecap="round"/></symbol>
+<symbol id="avokallio" viewBox="0 0 160 90"><path d="M31 56 L40 25 L73 14 L121 26 L143 57 L102 78 L53 75 Z" fill="#c6c9c8"/></symbol>
+<symbol id="vesialue" viewBox="0 0 160 90"><ellipse cx="80" cy="45" rx="48" ry="29" transform="rotate(-23 80 45)" fill="#139fca"/></symbol>
+<symbol id="levea-oja-pieni-oja" viewBox="0 0 160 90"><path d="M20 17 L66 40 L138 40" fill="none" stroke="#35a9d1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 27 L66 50" fill="none" stroke="#35a9d1" stroke-width="2.5" stroke-linecap="round"/></symbol>
+<symbol id="epaselva-oja" viewBox="0 0 160 90"><path d="M18 67 L140 20" fill="none" stroke="#35a9d1" stroke-width="3.5" stroke-dasharray="9 6" stroke-linecap="round"/></symbol>
+<symbol id="suo" viewBox="0 0 160 90"><path d="M27 29 Q44 12 74 21 L127 18 Q146 30 134 58 L110 76 L48 72 Q17 60 27 29Z" fill="url(#suo-viivat)"/></symbol>
+<symbol id="soistuva-maa" viewBox="0 0 160 90"><path d="M24 24 Q50 8 82 24 L135 47 Q146 58 124 72 L65 76 L25 51Z" fill="url(#soistuva-kuvio)"/></symbol>
+<symbol id="kaivo" viewBox="0 0 160 90"><circle cx="80" cy="45" r="7" fill="none" stroke="#35a9d1" stroke-width="4"/><circle cx="80" cy="45" r="2" fill="#35a9d1"/></symbol>
+<symbol id="maantie" viewBox="0 0 160 90"><path d="M25 73 C39 54 36 25 57 22 S103 45 136 29" fill="none" stroke="#8b6948" stroke-width="12" stroke-linecap="round"/><path d="M25 73 C39 54 36 25 57 22 S103 45 136 29" fill="none" stroke="#ead6ad" stroke-width="5" stroke-linecap="round"/></symbol>
+<symbol id="ajo-pyoratie-ajopolku" viewBox="0 0 160 90"><path d="M16 19 C36 34 49 69 78 68 C100 67 115 45 145 38" fill="none" stroke="#171717" stroke-width="6" stroke-linecap="round"/><path d="M87 64 L119 79 L151 68" fill="none" stroke="#171717" stroke-width="3.5" stroke-dasharray="10 5"/></symbol>
+<symbol id="polku-pieni-polku" viewBox="0 0 160 90"><path d="M10 44 L82 44 L144 15" fill="none" stroke="#282828" stroke-width="3" stroke-dasharray="11 5"/><path d="M82 44 L145 72" fill="none" stroke="#282828" stroke-width="2" stroke-dasharray="6 5"/></symbol>
+<symbol id="linja" viewBox="0 0 160 90"><path d="M18 26 L72 49 L145 42" fill="none" stroke="#555" stroke-width="3" stroke-dasharray="17 7"/></symbol>
+<symbol id="rautatie" viewBox="0 0 160 90"><path d="M18 32 L143 61" fill="none" stroke="#171717" stroke-width="4"/><g stroke="#171717" stroke-width="4"><path d="M30 22 L26 43"/><path d="M57 28 L53 50"/><path d="M84 34 L80 56"/><path d="M111 40 L107 62"/><path d="M138 47 L134 68"/></g></symbol>
+<symbol id="sahkolinja" viewBox="0 0 160 90"><path d="M20 66 L55 24 L119 24 L148 55" fill="none" stroke="#171717" stroke-width="3.5"/><g stroke="#171717" stroke-width="3"><path d="M51 18 L59 30"/><path d="M112 18 L120 30"/></g></symbol>
+<symbol id="aita" viewBox="0 0 160 90"><path d="M20 25 L133 25 L145 66" fill="none" stroke="#171717" stroke-width="4"/><g stroke="#171717" stroke-width="2.5"><path d="M38 25 L34 36"/><path d="M73 25 L69 36"/><path d="M108 25 L104 36"/></g></symbol>
+<symbol id="korkea-aita" viewBox="0 0 160 90"><path d="M35 72 L35 17 L125 17 L140 72" fill="none" stroke="#171717" stroke-width="4"/><g stroke="#171717" stroke-width="2.5"><path d="M35 32 L47 36"/><path d="M35 51 L47 55"/><path d="M125 32 L137 36"/><path d="M129 51 L141 55"/></g></symbol>
+<symbol id="avoin-alue" viewBox="0 0 160 90"><path d="M22 26 L143 18 L126 66 L73 77 L39 62Z" fill="#f3bd46"/></symbol>
+<symbol id="avoin-maasto" viewBox="0 0 160 90"><path d="M21 20 L143 32 L128 65 L78 79 L37 62Z" fill="#f7dfa9"/></symbol>
+<symbol id="kentta" viewBox="0 0 160 90"><rect x="33" y="15" width="94" height="62" fill="#dda875"/></symbol>
+<symbol id="hakkuualue" viewBox="0 0 160 90"><path d="M23 18 L142 25 L130 75 L54 79 L30 53Z" fill="url(#hakkuu-ristikko)"/></symbol>
+<symbol id="tiheikko-hidastava-metsa" viewBox="0 0 160 90"><path d="M17 25 Q39 17 64 25 L145 25 L138 69 Q99 84 54 71 L18 66Z" fill="#b9ddc0"/></symbol>
+<symbol id="vaikeakulkuinen-maapohja" viewBox="0 0 160 90"><path d="M18 18 H143 V74 H18Z" fill="url(#vaikea-raidat)"/></symbol>
+<symbol id="viljelty-maa" viewBox="0 0 160 90"><path d="M18 25 L143 17 L137 66 L52 78 L18 58Z" fill="url(#viljelty-pisteet)"/></symbol>
+<symbol id="pihamaa" viewBox="0 0 160 90"><rect x="34" y="16" width="92" height="60" fill="#aeb51a"/></symbol>
+</svg>
