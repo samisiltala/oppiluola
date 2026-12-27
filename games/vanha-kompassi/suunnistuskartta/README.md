@@ -17,8 +17,12 @@ Tämä kansio sisältää suunnistuskarttapelin karttamerkkien aineiston. Täss�
 
 ## Käyttö myöhemmin
 
-SVG-symbolin voi näyttää esimerkiksi osoitteella:
+JSON-tietueen `symbolId` kertoo, mikä symboli näytetään. Esimerkiksi vesialueen voi näyttää näin:
 
-`karttamerkit.svg#vesialue`
+```html
+<svg viewBox="0 0 160 90" role="img" aria-label="Vesialue">
+  <use href="karttamerkit.svg#vesialue"></use>
+</svg>
+```
 
 Kun pelin kulku suunnitellaan, samaa JSON-aineistoa voidaan käyttää sekä merkistä nimeen että nimestä merkkiin -tehtävissä.
