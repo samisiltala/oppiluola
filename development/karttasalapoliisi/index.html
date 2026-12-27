@@ -363,7 +363,8 @@
   <script src="../../games/vanha-kompassi/adventure.js?v=2"></script>
   <script>
     (() => {
-      const isAdventure = new URLSearchParams(window.location.search).get('seikkailu') === '1';
+      const adventureState = window.VanhaKompassiAdventure?.getState?.();
+      const isAdventure = new URLSearchParams(window.location.search).get('seikkailu') === '1' || adventureState?.active === true;
       document.getElementById('adventureRules').hidden = !isAdventure;
       let adventureCompleted = false;
       let adventureDirections = { normal: false, reverse: false };
