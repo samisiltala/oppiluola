@@ -1,6 +1,6 @@
-# Suunnistuskartta – karttamerkkien tietopankki ja harjoituspeli
+# Suunnistuskartta – karttamerkkien haaste
 
-Tämä kansio sisältää karttamerkkien aineiston ja ensimmäisen pelattavan harjoitusversion.
+Tämä kansio sisältää karttamerkkien tietopankin ja lapsille suunnatun minuuttihaasteen.
 
 ## Tietopankki
 
@@ -20,6 +20,6 @@ Nimet ja kuvaukset on siirretty käyttäjän toimittamasta *Yleisimmät karttame
 - Kolme peräkkäin oikein ratkaistua tehtävää antaa +1 bonuspisteen.
 - Äänitehosteet voi kytkeä päälle tai pois.
 - Ennätykset tallennetaan selaimen paikalliseen tallennustilaan erikseen kummallekin pelimuodolle.
-- `old-map-background.webp` on käyttäjän toimittamasta vanhan kartan kuvasta tehty kevyt, pehmennetty taustaversio.
+- `forest-background.webp` on käyttäjän lähettämä metsäkuva, pienennettynä pelin taustakäyttöön.
 
-Tämä on kokeiluversio. Ulkoasua, kuvien kokoa, neljän vaihtoehdon asettelua ja pisteytyksen tuntumaa arvioidaan käytännön testissä ennen jatkokehitystä.
+Ulkoasu on tarkoituksella selkeä ja pelimäinen: tumma metsätausta, suuret neonkeltaiset vastauspainikkeet, pelifontit ja mahdollisimman vähän ohjetekstiä.
