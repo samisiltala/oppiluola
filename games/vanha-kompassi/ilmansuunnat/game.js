@@ -496,16 +496,18 @@ const backgroundMusic = $("background-music");
     if (key !== simonSequence[simonInputIndex]) {
       playDirectionTone(key, 125);
       lastWrongDirection = key;
-      simonPhase = "over";
+      simonPhase = "finished";
       const token = ++runToken;
       const best = saveBest(simonScore);
       $("simon-best").textContent = String(best);
       $("simon-end-eyebrow").textContent = "SARJA KATKESI";
       $("simon-end-title").textContent = "Hyvä yritys!";
       const expected = byKey[simonSequence[simonInputIndex]].label;
-      $("simon-end-copy").textContent = "Pääsit kierrokseen " + simonRound + ". Seuraavaksi olisi ollut " + expected.toLowerCase() + ". Kerää pisteitä ja yritä uudelleen.";
+      $("simon-end-copy").textContent = "Muistit " + simonRound + " kierrosta ja keräsit " + simonScore + " pistettä. Seuraavaksi olisi tullut " + expected.toLowerCase() + ". Haluatko jatkaa seikkailua vai kokeilla uudelleen?";
       $("simon-stage").hidden = true;
       $("simon-end-panel").hidden = false;
+      $("simon-continue-adventure").hidden = !simonAdventure;
+      $("simon-back-menu").hidden = simonAdventure;
       document.querySelectorAll(".simon-pad").forEach((pad) => { pad.disabled = true; });
       $("simon-retry").focus({ preventScroll: true });
       return;
@@ -526,36 +528,15 @@ const backgroundMusic = $("background-music");
       const best = saveBest(simonScore);
       $("simon-best").textContent = String(best);
       $("simon-prompt").textContent = "Oikein! Hienosti muistettu.";
-      $("simon-feedback").textContent = simonAdventure && simonRound >= 5 ? "Viimeinenkin sarja oikein!" : "Seuraavalla kierroksella sarjaan tulee yksi suunta lisää.";
+      $("simon-feedback").textContent = "Seuraavalla kierroksella sarjaan tulee yksi suunta lisää.";
       const token = runToken;
       await delay(950);
       if (token !== runToken) return;
-      if (simonAdventure && simonRound >= 5) {
-        finishAdventure();
-      } else {
-        nextSimonRound(token);
-      }
+      nextSimonRound(token);
     } else {
       $("simon-prompt").textContent = "Hyvä! Jatka sarjaa.";
       $("simon-feedback").textContent = "Oikein. Muista vielä seuraavat suunnat.";
     }
-  }
-
-  function finishAdventure() {
-    simonPhase = "finished";
-    runToken += 1;
-    const best = saveBest(simonScore);
-    $("simon-best").textContent = String(best);
-    $("simon-end-eyebrow").textContent = "ETAPPI SUORITETTU";
-    $("simon-end-title").textContent = "Suuntamuisti hallussa!";
-    $("simon-end-copy").textContent = "Mahtavaa! Toistit viisi kierrosta pitenevää suuntasarjaa. Haluatko jatkaa seikkailua opaskarttaan vai kokeilla muistipeliä uudelleen?";
-    $("simon-stage").hidden = true;
-    $("simon-end-panel").hidden = false;
-    $("simon-continue-adventure").hidden = false;
-    $("simon-retry").className = "quiet-button";
-    $("simon-retry").textContent = "Kokeile uudelleen ↻";
-    $("simon-back-menu").hidden = true;
-    $("simon-continue-adventure").focus({ preventScroll: true });
   }
 
   function continueAdventure() {
