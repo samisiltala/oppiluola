@@ -264,3 +264,12 @@ h1, h2, h3, p { margin-top: 0; }
   .card-art{height:65px}
   .footer{padding:6px 0 8px}
 }
+
+
+/* Vanhan kompassin etusivun taustaksi sama sininen merikartta kuin pelissä. */
+body {
+  background:
+    linear-gradient(135deg, rgba(5,20,29,.68), rgba(7,28,37,.58)),
+    url("ilmansuunnat/images/merikartta-sininen.webp") center center / cover fixed no-repeat,
+    #10282a;
+}
