@@ -396,7 +396,12 @@
         pendingPoint = null;
         saveTarget.disabled = true;
         if (mode === 'play') askQuestion();
-        else { document.getElementById('question').textContent = ''; document.getElementById('answers').innerHTML = ''; }
+        else {
+          document.getElementById('question').textContent = '';
+          document.getElementById('answers').innerHTML = '';
+          if (editorMode) renderTargets();
+          else targetLayer.innerHTML = '';
+        }
       }
       function askQuestion() {
         const q = document.getElementById('question');
