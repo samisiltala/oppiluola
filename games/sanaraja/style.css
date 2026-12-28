@@ -2800,7 +2800,7 @@ body:not(.intro-active) > .game-home-button:hover {
 }
 .practice-room-shade { position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgba(18,12,7,.16), rgba(18,12,7,.04) 48%, rgba(18,12,7,.22)); }
 .practice-parchment {
-  width: min(590px, 100%); margin-left: min(34vw, 400px); padding: clamp(22px, 3.5vw, 38px);
+  width: min(590px, 43vw); margin-right: min(20vw, 280px); padding: clamp(22px, 3.5vw, 38px);
   border: 1px solid rgba(104,67,31,.65); border-radius: 8px 17px 9px 16px;
   background: linear-gradient(145deg, rgba(255,244,211,.96), rgba(226,194,139,.96));
   color: #49301b; box-shadow: 0 16px 42px rgba(22,12,4,.4), inset 0 0 22px rgba(126,79,31,.14);
