@@ -153,8 +153,9 @@ function makeCard(c){
  const card=document.createElement("div");card.className="piece";card.draggable=false;
  const isTiny=assistedCountries.has(c.code)||(c.bw<9&&c.bh<9);
  if(isTiny)card.classList.add("tiny-piece");
- const pad=isTiny?2:5;
- const mini=svgEl("svg",{viewBox:[c.x-pad,c.y-pad,Math.max(c.bw,pad*2)+pad*2,Math.max(c.bh,pad*2)+pad*2].join(" ")});
+ const pad=isTiny?Math.max(3,Math.max(c.bw,c.bh)*0.18):5;
+ const tinySpan=Math.max(c.bw,c.bh,0.025)*1.8;
+ const mini=svgEl("svg",{viewBox:isTiny?[c.cx-tinySpan/2,c.cy-tinySpan/2,tinySpan,tinySpan].join(" "):[c.x-pad,c.y-pad,Math.max(c.bw,pad*2)+pad*2,Math.max(c.bh,pad*2)+pad*2].join(" ")});
  for(const d of c.paths)mini.appendChild(svgEl("path",{d,fill:c.fill,stroke:"#fff","stroke-width":"2","vector-effect":"non-scaling-stroke"}));
  const label=document.createElement("span");label.textContent=c.name;card.append(mini,label);
  card.addEventListener("pointerdown",e=>startDrag(e,c,card));
