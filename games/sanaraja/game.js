@@ -228,21 +228,28 @@ function applyWorldBackground() {
     (scene ? scene.image : 'images/kipina-metsa.webp');
   const gameScreen = $('game-screen');
 
-  // Inline styles are deliberate here: the active world must override any
-  // older stylesheet background rule or cached CSS selector.
-  const backgroundLayers = state.practiceMode
-    ? `linear-gradient(180deg, rgba(20, 12, 5, .08), rgba(20, 12, 5, .18)), url("${imagePath}?v=1")`
-    : `linear-gradient(180deg, rgba(3, 14, 17, .22), rgba(3, 14, 17, .34)), url("${imagePath}?v=2.1")`;
-
-  // Set both the page and the game canvas explicitly. This avoids dependence
-  // on CSS selector order and keeps the background visible around the scene.
-  [document.body, gameScreen].forEach(element => {
-    element.style.backgroundImage = backgroundLayers;
-    element.style.backgroundSize = 'cover';
-    element.style.backgroundPosition = 'center center';
-    element.style.backgroundRepeat = 'no-repeat';
-    element.style.backgroundAttachment = 'fixed';
-  });
+  // In practice mode the image belongs only to the practice-room panel.
+  // Clearing the page and game canvas backgrounds prevents a second copy
+  // from showing behind the panel.
+  if (state.practiceMode) {
+    document.body.style.backgroundImage = 'none';
+    gameScreen.style.backgroundImage = 'none';
+    $('practice-room').style.backgroundImage =
+      `linear-gradient(180deg, rgba(20, 12, 5, .08), rgba(20, 12, 5, .18)), url("${imagePath}?v=2")`;
+    $('practice-room').style.backgroundSize = 'cover';
+    $('practice-room').style.backgroundPosition = 'center center';
+    $('practice-room').style.backgroundRepeat = 'no-repeat';
+  } else {
+    const backgroundLayers = `linear-gradient(180deg, rgba(3, 14, 17, .22), rgba(3, 14, 17, .34)), url("${imagePath}?v=2.1")`;
+    [document.body, gameScreen].forEach(element => {
+      element.style.backgroundImage = backgroundLayers;
+      element.style.backgroundSize = 'cover';
+      element.style.backgroundPosition = 'center center';
+      element.style.backgroundRepeat = 'no-repeat';
+      element.style.backgroundAttachment = 'fixed';
+    });
+    $('practice-room').style.backgroundImage = '';
+  }
 
   document.body.dataset.worldLevel = String(levelNumber);
 }
@@ -1105,7 +1112,7 @@ async function init() {
     $('restart-adventure-button').addEventListener('click', restartAdventure);
     $('practice-difficulty').addEventListener('input', updatePracticeDifficulty);
     $('practice-start-button').addEventListener('click', beginPractice);
-    $('practice-menu-button').addEventListener('click', returnToPracticeRoom);
+    $('practice-menu-button').addEventListener('click', leavePracticeForIntro);
     $('practice-back-intro').addEventListener('click', leavePracticeForIntro);
     updatePracticeDifficulty();
     window.addEventListener('keydown', handleDeveloperShortcut);
