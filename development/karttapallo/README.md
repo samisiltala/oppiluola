@@ -37,3 +37,10 @@ Tiedostorakenne voi täsmentyä prototyypin aikana. Tärkeintä on, että samaa 
 4. Yksittäinen maa voidaan värittää ja tunnistaa napsauttamalla.
 5. Kartta skaalautuu selaimen eri kokoihin.
 6. Pienten maiden geometriat säilyvät aineistossa, vaikka niiden visuaalinen ja pelillinen käsittely suunnitellaan erikseen.
+
+
+## Nykyinen aineistoversio
+
+Ensimmäisessä rajatussa GeoJSON-aineistossa on 49 maata. Mukana ovat myös Venäjä, Turkki, Kypros sekä Kaukasuksen valtiot Armenia, Azerbaidžan ja Georgia, jotta Euroopan itä- ja kaakkoisreunaa voidaan tarkastella kokonaisuutena. Kazakstania ei ole otettu tähän Euroopan perusrajaukseen.
+
+**Tarkistettava rajatapaus:** Natural Earthin yleisessä maaluettelossa Kosovo ei ole erillinen kohde, vaan se sisältyy Serbian geometriaan. Kosovo voidaan lisätä myöhemmin omana pelialueenaan erillisestä, dokumentoidusta rajageometriasta. Tämä ratkaistaan ennen kuin maiden lukumäärää tai palapelin tehtävälistaa lukitaan.
