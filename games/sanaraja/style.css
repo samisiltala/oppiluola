@@ -2778,3 +2778,62 @@ body:not(.intro-active) > .game-home-button:hover {
     justify-content: center;
   }
 }
+
+
+/* SANARAJA – harjoitteluareena ja vaikeusvalitsin. */
+.intro-game-choices { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.start-practice {
+  display: inline-flex; align-items: center; justify-content: center; gap: 14px;
+  min-height: 58px; padding: 15px 25px; border: 1px solid rgba(232,205,151,.55);
+  border-radius: 14px; background: rgba(31,53,48,.82); color: #f5e8c9;
+  font: inherit; font-size: 1rem; font-weight: 850; letter-spacing: .04em;
+  cursor: pointer; box-shadow: 0 8px 24px rgba(0,0,0,.24); transition: .18s ease;
+}
+.start-practice:hover { transform: translateY(-2px); border-color: #f2c879; background: rgba(74,58,34,.9); }
+.start-practice .start-arrow { color: #f2c879; font-size: 1.3rem; }
+.practice-room[hidden] { display: none !important; }
+#game-screen .practice-room {
+  position: relative; display: grid; place-items: center; min-height: 100vh;
+  padding: clamp(18px, 4vw, 48px); overflow: hidden;
+  background: url("images/harjoitteluareena.webp?v=1") center / cover no-repeat;
+  isolation: isolate;
+}
+.practice-room-shade { position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgba(18,12,7,.16), rgba(18,12,7,.04) 48%, rgba(18,12,7,.22)); }
+.practice-parchment {
+  width: min(590px, 100%); margin-left: min(34vw, 400px); padding: clamp(22px, 3.5vw, 38px);
+  border: 1px solid rgba(104,67,31,.65); border-radius: 8px 17px 9px 16px;
+  background: linear-gradient(145deg, rgba(255,244,211,.96), rgba(226,194,139,.96));
+  color: #49301b; box-shadow: 0 16px 42px rgba(22,12,4,.4), inset 0 0 22px rgba(126,79,31,.14);
+}
+.practice-kicker { margin: 0 0 7px; color: #946126; font-size: .72rem; font-weight: 950; letter-spacing: .16em; }
+.practice-parchment h1 { margin: 0; color: #4a2d18; font-family: Georgia, serif; font-size: clamp(1.7rem, 3.6vw, 2.45rem); }
+.practice-intro { margin: 9px 0 25px; color: #6a4b2d; line-height: 1.5; }
+.practice-parchment h2 { margin: 0 0 13px; color: #4b321f; font-family: Georgia, serif; font-size: 1.18rem; }
+.practice-scale-labels { display: flex; justify-content: space-between; color: #77512b; font-size: .85rem; font-weight: 850; }
+.practice-range { display: block; width: 100%; margin: 15px 0 5px; accent-color: #a56d2e; cursor: pointer; }
+.practice-scale-ticks { display: flex; justify-content: space-between; color: #a87534; font-size: .75rem; }
+.practice-level-card { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 5px 12px; margin: 20px 0 22px; padding: 15px 17px; border: 1px solid rgba(118,77,34,.32); border-radius: 9px; background: rgba(255,250,231,.54); }
+.practice-level-card span { font-family: Georgia, serif; font-size: 1.35rem; font-weight: 800; }
+.practice-level-card strong { color: #8a5524; font-size: 1rem; }
+.practice-level-card p { grid-column: 1 / -1; margin: 0; color: #735334; font-size: .9rem; }
+.practice-room-actions { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+.practice-back-button, .practice-start-button { min-height: 44px; padding: 10px 15px; border-radius: 9px; font: inherit; font-weight: 800; cursor: pointer; }
+.practice-back-button { border: 1px solid rgba(98,66,34,.35); background: rgba(255,249,228,.55); color: #674725; }
+.practice-start-button { border: 1px solid #6f481f; background: linear-gradient(145deg, #9c6a31, #70451f); color: #fff0cf; box-shadow: 0 4px 12px rgba(73,43,17,.24); }
+.practice-kipina-note { position: absolute; left: 3%; bottom: 2%; color: #fff0cf; font-size: .85rem; font-weight: 800; text-shadow: 0 2px 6px #000; }
+#game-screen #game-stage[hidden] { display: none !important; }
+#game-screen #game-stage .practice-menu-button { margin-right: auto; }
+#game-screen .practice-room[hidden] { display: none !important; }
+#game-screen:has(.practice-room:not([hidden])) .score-hud { display: none; }
+#game-screen[data-practice="true"] .character-side { display: none; }
+#game-screen[data-practice="true"] .play-column { width: min(900px, 92vw); margin: 0 auto; }
+#game-screen[data-practice="true"] .sentence-panel { background: rgba(255,247,224,.9); color: #3e2a19; border-color: rgba(111,73,35,.55); }
+#game-screen[data-practice="true"] .sentence-topline,
+#game-screen[data-practice="true"] .sentence-help { color: #74502c; }
+#game-screen[data-practice="true"] .score-hud { background: rgba(35,24,14,.82); }
+#game-screen[data-practice="true"] .game-stage { padding-top: 85px; }
+@media (max-width: 760px) {
+  #game-screen .practice-parchment { margin: 0; width: min(560px, 100%); }
+  #game-screen .practice-room { align-items: end; padding: 18px 14px 28px; }
+  #game-screen .practice-kipina-note { display: none; }
+}
