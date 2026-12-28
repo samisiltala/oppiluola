@@ -79,9 +79,14 @@
             <p id="speech-note" class="speech-note" aria-live="polite"></p>
           </article>
 
-          <button id="start-adventure" class="start-adventure" type="button">
-            <span>Aloita seikkailu</span><span class="start-arrow" aria-hidden="true">→</span>
-          </button>
+          <div class="intro-game-choices">
+            <button id="start-adventure" class="start-adventure" type="button">
+              <span>Aloita seikkailu</span><span class="start-arrow" aria-hidden="true">→</span>
+            </button>
+            <button id="start-practice" class="start-practice" type="button">
+              <span>Harjoittele</span><span class="start-arrow" aria-hidden="true">✦</span>
+            </button>
+          </div>
         </div>
       </main>
 
@@ -105,6 +110,32 @@
       <span class="fullscreen-label">Koko näytölle</span>
     </button>
 
+    <section id="practice-room" class="practice-room" hidden aria-labelledby="practice-room-title">
+      <div class="practice-room-shade" aria-hidden="true"></div>
+      <div class="practice-parchment">
+        <p class="practice-kicker">KIPINÄN KIRJASTO</p>
+        <h1 id="practice-room-title">Harjoitteluareena</h1>
+        <p class="practice-intro">Valitse sopiva haaste. Voit harjoitella niin kauan kuin haluat!</p>
+        <h2>Kuinka vaikean harjoituksen haluat?</h2>
+        <div class="practice-scale-labels"><span>Helppo</span><span>Vaikea</span></div>
+        <input id="practice-difficulty" class="practice-range" type="range" min="1" max="6" step="1" value="3"
+               aria-label="Harjoituksen vaikeustaso">
+        <div class="practice-scale-ticks" aria-hidden="true">
+          <span>✦</span><span>✦</span><span>✦</span><span>✦</span><span>✦</span><span>✦</span>
+        </div>
+        <div class="practice-level-card" aria-live="polite">
+          <span id="practice-level-name">Reipas</span>
+          <strong id="practice-word-count">6 sanaa</strong>
+          <p id="practice-level-description">Sopiva haaste harjoitteluun.</p>
+        </div>
+        <div class="practice-room-actions">
+          <button id="practice-back-intro" class="practice-back-button" type="button">← Alkuvalikkoon</button>
+          <button id="practice-start-button" class="practice-start-button" type="button">Aloita harjoittelu →</button>
+        </div>
+      </div>
+      <div class="practice-kipina-note" aria-hidden="true">Kipinä kannustaa sinua!</div>
+    </section>
+
     <div id="score-hud" class="score-hud" aria-live="polite" aria-label="Kokonaispisteet">
       <span class="score-hud-symbol" aria-hidden="true">✦</span>
       <span class="score-hud-label">PISTEET</span>
@@ -112,7 +143,7 @@
       <span id="score-reward" class="score-reward" aria-hidden="true"></span>
     </div>
 
-    <div class="game-stage">
+    <div class="game-stage" id="game-stage">
       <aside class="character-side" aria-label="Kipinä-seuralainen">
         <img class="character-portrait" src="images/kipina-avatar.webp" alt="Kipinä-lohikäärme">
         <div id="feedback" class="speech-bubble" role="status" aria-live="polite" hidden>
@@ -150,6 +181,7 @@
         </section>
 
         <div class="game-actions">
+          <button id="practice-menu-button" class="button button-quiet" type="button" hidden>← Harjoitteluhuoneeseen</button>
           <button id="check-button" class="button button-primary" type="button">Tarkista</button>
           <button id="next-button" class="button button-primary" type="button" hidden>Seuraava lause →</button>
         </div>
