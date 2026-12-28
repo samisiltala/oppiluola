@@ -4,13 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Karttapallo – Euroopan palapeli</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--ink:#243443;--muted:#657582;--paper:#f5f1e7;--sea:#dce9ed;--green:#4c8066}
 *{box-sizing:border-box}
-body{margin:0;background:#000;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+body{margin:0;background:#000;color:#fff;font-family:"Orbitron",system-ui,sans-serif}
 header{padding:18px 22px 12px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-h1{font-size:clamp(23px,3vw,34px);margin:0 0 3px}p{margin:0;color:var(--muted)}header p{color:#fff}
-#progress{font-weight:700;font-size:18px;white-space:nowrap}
+h1{font-size:clamp(23px,3vw,34px);margin:0 0 3px;font-weight:700;letter-spacing:1px}p{margin:0;color:var(--muted)}header p{color:#fff;font-size:12px;letter-spacing:.4px}
+#progress{font-weight:700;font-size:15px;white-space:nowrap;letter-spacing:1px}
 main{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:12px;padding:0 12px 12px;height:calc(100dvh - 78px);min-height:480px}
 .board{position:relative;background:#e8e1d1;border:1px solid #d5cbb7;border-radius:16px;padding:8px;min-width:0;min-height:0}
 #map{display:block;width:100%;height:100%;background:var(--sea);border-radius:10px;touch-action:none}
@@ -25,23 +28,24 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:12px;padding:0 1
 @keyframes targetPulse{from{opacity:.35;r:5}to{opacity:1;r:11}}
 #tray{background:#fffdf8;border:1px solid #ddd5c5;border-radius:16px;padding:12px;overflow:auto;min-width:0}
 .tray-head{position:sticky;top:-12px;background:#fffdf8;padding:2px 0 10px;z-index:2}
-.tray-head strong{font-size:17px}.tray-head small{display:block;color:var(--muted);margin-top:3px}
+.tray-head strong{font-size:15px;letter-spacing:1px;color:#243443}.tray-head small{display:block;color:#657582;margin-top:5px;font-size:10px;line-height:1.55}
 #pieces{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .piece{border:1px solid #d9d4c8;border-radius:10px;background:#f8f6ef;padding:5px;cursor:grab;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;touch-action:none;user-select:none}
 .piece:hover{border-color:#819c8b;background:#f0f5ef}.piece:active{cursor:grabbing}
 .piece svg{width:100%;height:48px;display:block;overflow:visible}
-.piece span{font-size:12px;font-weight:650;text-align:center;line-height:1.2}
+.piece span{font-family:system-ui,sans-serif;font-size:12px;font-weight:750;text-align:center;line-height:1.2}
 .piece[hidden]{display:none}
-#message{font-size:14px;color:var(--muted);padding:10px 2px 0;min-height:42px}
+#message{font-size:10px;letter-spacing:.2px;color:#657582;padding:10px 2px 0;min-height:42px;line-height:1.5}
 .modebar{display:flex;gap:7px;margin:0 0 10px;flex-wrap:wrap}
-.modebar button{flex:1;padding:8px 7px;font-size:13px}
+.modebar button{flex:1;padding:8px 7px;font-size:10px;letter-spacing:.3px}
 .modebar button.active{background:#315f49;color:#fff;border-color:#315f49}
-.game-info{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px;font-size:14px;color:var(--muted)}
+.game-info{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px;font-size:10px;color:var(--muted)}
 #timer{font-size:19px;font-weight:750;color:var(--ink);font-variant-numeric:tabular-nums}
-#sound{padding:6px 9px;font-size:12px}
+#sound,#music{padding:6px 8px;font-size:9px;white-space:nowrap}
 .actions{display:flex;gap:8px;margin-top:8px}
-button{border:1px solid #b9c8bd;background:#edf3ed;color:#284b39;border-radius:9px;padding:9px 12px;font:inherit;font-weight:650;cursor:pointer}
+button{border:1px solid #b9c8bd;background:#edf3ed;color:#284b39;border-radius:9px;padding:9px 12px;font:inherit;font-size:10px;font-weight:700;letter-spacing:.4px;cursor:pointer}
 button:hover{background:#e1eee3}
+.music-credit{font-family:system-ui,sans-serif;font-size:9px;line-height:1.35;color:#7a8490;margin:-3px 0 9px}
 #map.dragover{outline:4px solid #7da68c;outline-offset:-5px}
 @media(max-width:850px){main{grid-template-columns:1fr;height:auto;min-height:0}.board{height:58vh;min-height:380px}#tray{max-height:38vh}#pieces{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:520px){header{align-items:flex-start;flex-direction:column}main{padding:0 8px 8px}.board{height:52vh;min-height:330px}#pieces{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -62,7 +66,9 @@ button:hover{background:#e1eee3}
  <aside id="tray">
   <div class="tray-head"><strong>Maapalat</strong><small>Valitse pala ja raahaa se kartalle. Oikein sijoitettu pala lukittuu.</small></div>
   <div class="modebar"><button id="training" class="active" type="button">Harjoittele</button><button id="game" type="button">Pelaa aikaa vastaan</button></div>
-  <div class="game-info"><span id="mode-label">Harjoittelumoodi</span><span id="timer" hidden>00:00</span><button id="sound" type="button" aria-pressed="true">🔊 Ääni</button></div>
+  <div class="game-info"><span id="mode-label">Harjoittelumoodi</span><span id="timer" hidden>00:00</span><button id="sound" type="button" aria-pressed="true">🔊 Ääni</button><button id="music" type="button" aria-pressed="false">♫ Musiikki</button></div>
+  <audio id="background-music" src="audio/clavier-music-peaceful-relaxing-piano-music-271857.mp3" loop preload="none"></audio>
+  <div class="music-credit">Musiikki: “Peaceful relaxing piano music” – Clavier Music / Pixabay</div>
   <div id="pieces"></div>
   <div id="message" aria-live="polite">Aloita raahaamalla jokin maa kartalle.</div>
   <div class="actions"><button id="shuffle" type="button">Sekoita palat</button><button id="reset" type="button">Aloita alusta</button></div>
@@ -239,6 +245,12 @@ async function start(){
 }
 document.getElementById("training").addEventListener("click",()=>setMode("training"));
 document.getElementById("game").addEventListener("click",()=>setMode("game"));
+const music=document.getElementById("background-music"),musicButton=document.getElementById("music");
+music.volume=0.24;
+musicButton.addEventListener("click",async()=>{
+ if(music.paused){try{await music.play();musicButton.textContent="♫ Musiikki päällä";musicButton.setAttribute("aria-pressed","true")}catch(_){document.getElementById("message").textContent="Musiikkitiedostoa ei löytynyt. Tarkista audio-kansio."}}
+ else{music.pause();musicButton.textContent="♫ Musiikki";musicButton.setAttribute("aria-pressed","false")}
+});
 document.getElementById("sound").addEventListener("click",()=>{
  soundOn=!soundOn;const b=document.getElementById("sound");b.textContent=soundOn?"🔊 Ääni":"🔇 Mykistetty";b.setAttribute("aria-pressed",String(soundOn));
 });
