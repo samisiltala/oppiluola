@@ -830,6 +830,7 @@ function nextTask() {
       state.levelTasks = shuffle(state.practicePool.map(task => ({
         ...task, id: `practice-${task.id}`
       })));
+      state.completed = new Set();
       state.taskIndex = 0;
     }
     resetTaskState();
