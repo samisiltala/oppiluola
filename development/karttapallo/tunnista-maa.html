@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Karttapallo – Tunnista maa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--white:#f5f7fa;--muted:#aab4c0;--yellow:#ffd43b}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:var(--white);font-family:system-ui,Arial,sans-serif}
+body{min-height:100dvh}
+#game{position:relative;width:100vw;height:100dvh;background:#000;overflow:hidden}
+#map{display:block;width:100%;height:100%;background:#000;touch-action:manipulation}
+#countries{pointer-events:auto}
+.country{stroke:#080808;stroke-width:1;stroke-linejoin:round;vector-effect:non-scaling-stroke;cursor:pointer;transition:filter .12s}
+.country:hover{filter:brightness(1.12);stroke:#080808;stroke-width:1}
+.country:focus,.country:focus-visible{outline:0!important;stroke:#080808;stroke-width:1}
+.country.correct-flash{stroke:#fff;stroke-width:3;filter:brightness(1.35)}
+.country.wrong-flash{stroke:#fff;stroke-width:3;filter:brightness(.7) sepia(1) saturate(5) hue-rotate(315deg)}
+.small-target{fill:var(--yellow);stroke:#111;stroke-width:2;vector-effect:non-scaling-stroke;cursor:pointer}
+.small-target:hover{fill:#fff176;stroke:#fff;stroke-width:3}
+#hud{position:absolute;z-index:3;top:0;left:0;right:0;height:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:12px;padding:clamp(10px,2vw,22px);pointer-events:none;text-shadow:0 2px 8px #000}
+#question-wrap{grid-column:2;grid-row:1;text-align:center;justify-self:center;align-self:start;min-width:0}
+#prompt-label{font-size:clamp(9px,1vw,12px);letter-spacing:.18em;color:#c5cbd2;text-transform:uppercase}
+#question{font-size:clamp(24px,4vw,48px);font-weight:850;letter-spacing:.06em;line-height:1.05;margin-top:5px;min-height:1.1em}
+#question.wrong-answer,#question.wrong-answer *{color:#ff2020 !important;-webkit-text-fill-color:#ff2020 !important;animation:wrongBlink .22s steps(2,end) infinite;text-shadow:0 0 18px #f00}
+@keyframes wrongBlink{0%,100%{opacity:1}50%{opacity:.28}}
+#stats{grid-column:3;grid-row:1;justify-self:end;display:flex;gap:clamp(10px,2vw,26px);align-items:center;font-size:clamp(14px,1.8vw,22px);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+#score{font-size:clamp(25px,3.2vw,42px);font-weight:950;color:#ffd43b;letter-spacing:.02em;transition:transform .18s,text-shadow .18s}
+#score.score-pop{transform:scale(1.28);text-shadow:0 0 18px #ffd43b,0 0 32px #ff9f1c}
+#controls{position:absolute;z-index:4;left:clamp(10px,2vw,22px);bottom:clamp(10px,2vw,22px);display:flex;gap:8px;pointer-events:auto}
+#controls button{padding:10px 14px;font-size:clamp(10px,1vw,13px);border:1px solid #6b6b6b;background:#151515;color:#f5f7fa}
+#controls button:hover{background:#292929;border-color:#ffd43b}
+#reward{position:absolute;z-index:4;left:50%;top:clamp(82px,12vh,130px);transform:translateX(-50%);font-size:clamp(18px,2.4vw,30px);font-weight:950;color:#ffd43b;text-shadow:0 0 12px #ff8c00,0 2px 6px #000;opacity:0;pointer-events:none;white-space:nowrap}
+#reward.show{animation:rewardRise .95s ease-out}
+@keyframes rewardRise{0%{opacity:0;transform:translate(-50%,18px) scale(.65)}18%{opacity:1;transform:translate(-50%,0) scale(1.2)}38%{transform:translate(-50%,0) scale(1)}78%{opacity:1}100%{opacity:0;transform:translate(-50%,-34px) scale(1.04)}}
+#progress{position:absolute;z-index:3;left:clamp(14px,2vw,28px);top:66%;transform:translateY(-50%);display:flex;align-items:center;gap:12px;color:#f5f7fa;font-size:clamp(14px,1.5vw,19px);font-weight:900;line-height:1.2;text-shadow:0 2px 8px #000;pointer-events:none}
+#progress-count{writing-mode:vertical-rl;transform:rotate(180deg);font-size:clamp(13px,1.35vw,18px);font-weight:950;letter-spacing:.08em;white-space:nowrap}
+#progress-track{width:clamp(15px,1.6vw,22px);height:clamp(150px,30vh,270px);border:2px solid #d5dbe2;border-radius:20px;background:#202020;overflow:hidden;display:flex;align-items:flex-end;box-shadow:0 0 12px #000, inset 0 0 5px #000}
+#progress-fill{height:0%;width:100%;border-radius:16px;background:linear-gradient(0deg,#20c997,#a8ff60);box-shadow:0 0 14px #42ff9b;transition:height .45s ease}
+@media(max-width:600px){#progress{left:8px;top:66%;gap:6px}#progress-track{height:clamp(130px,26vh,210px);width:13px}#progress-count{font-size:11px}}
+#progress-count{font-size:clamp(16px,1.8vw,22px);font-weight:950;color:#fff;letter-spacing:.04em}
+#fireworks{position:absolute;inset:0;z-index:8;pointer-events:none;overflow:hidden;display:none}
+.firework{position:absolute;width:8px;height:8px;border-radius:50%;animation:burst 1.2s ease-out forwards;box-shadow:0 0 12px currentColor}
+@keyframes burst{0%{transform:translate(0,0) scale(.3);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}
+#victory-banner{position:absolute;z-index:9;left:50%;top:24%;transform:translate(-50%,-50%);font-size:clamp(30px,6vw,68px);font-weight:1000;color:#ffe66d;text-shadow:0 0 20px #ff8c00,0 0 42px #ffcc00;white-space:nowrap;display:none;pointer-events:none;animation:victoryPulse 1s ease-in-out infinite alternate}
+@keyframes victoryPulse{from{transform:translate(-50%,-50%) scale(.96)}to{transform:translate(-50%,-50%) scale(1.06)}}
+#start-screen,#result{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:#000d}
+.overlay-card{width:min(440px,100%);padding:clamp(22px,4vw,36px);border:1px solid #444;border-radius:18px;background:#101010;box-shadow:0 16px 70px #000}
+.overlay-card h1,.overlay-card h2{margin:0 0 12px;font-size:clamp(24px,4vw,38px);letter-spacing:.04em}
+.overlay-card p{color:#c0c6ce;line-height:1.5;margin:0 0 22px}
+button{border:0;border-radius:10px;padding:14px 24px;background:var(--yellow);color:#111;font-weight:900;font-size:14px;letter-spacing:.06em;cursor:pointer}
+button:hover{background:#fff176}
+#result{display:none}
+#result-score{font-size:clamp(48px,8vw,72px);font-weight:900;margin:8px 0}
+#result-detail{color:#c0c6ce;line-height:1.5;margin-bottom:20px}
+@media(max-width:600px){#hud{grid-template-columns:1fr 1fr;row-gap:8px}#question-wrap{grid-column:1/-1;grid-row:1}#progress{grid-column:1;grid-row:2}#stats{grid-column:2;grid-row:2}}
+</style>
+</head>
+<body>
+<div id="game">
+ <svg id="map" viewBox="0 0 760 620" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Euroopan kartta. Valitse pyydetty maa napsauttamalla sitä.">
+  <rect width="760" height="620" fill="#000"/>
+  <g id="countries"></g>
+  <g id="small-targets"></g>
+ </svg>
+ <div id="hud">
+  <div id="progress"><div id="progress-count">0 / 49 MAATA</div><div id="progress-track"><div id="progress-fill"></div></div></div>
+  <div id="question-wrap"><div id="prompt-label">ETSI KARTALTA</div><div id="question">EUROOPPA</div></div>
+  <div id="stats"><span id="timer">60 s</span><span id="score">0 p</span><span id="lives">❤️❤️❤️</span></div>
+ </div>
+ <div id="controls">
+  <button id="music-toggle" type="button">MUSIIKKI: PÄÄLLÄ</button>
+  <button id="restart" type="button">ALOITA ALUSTA</button>
+ </div>
+ <div id="reward" aria-live="polite"></div>
+ <div id="fireworks"></div><div id="victory-banner">EUROOPPA HALLUSSA!</div>
+ <div id="start-screen">
+  <div class="overlay-card">
+   <h1>TUNNISTA MAA</h1>
+   <p>Etsi kartalta pyydetty maa. Sinulla on 60 sekuntia ja kolme elämää.</p>
+   <button id="start" type="button">ALOITA PELI</button>
+  </div>
+ </div>
+ <div id="result" role="dialog" aria-modal="true" aria-labelledby="result-title">
+  <div class="overlay-card">
+   <h2 id="result-title">KIERROS PÄÄTTYI</h2>
+   <div id="result-score">0</div>
+   <div id="result-detail">Sait 0 pistettä.</div>
+   <button id="again" type="button">PELAA UUDELLEEN</button>
+  </div>
+ </div>
+</div>
+<script>
+const NS="http://www.w3.org/2000/svg";
+const names={CY:"Kypros",FR:"Ranska",UA:"Ukraina",BY:"Valko-Venäjä",LT:"Liettua",RU:"Venäjä",CZ:"Tšekki",DE:"Saksa",EE:"Viro",LV:"Latvia",NO:"Norja",SE:"Ruotsi",FI:"Suomi",LU:"Luxemburg",BE:"Belgia",GE:"Georgia",MK:"Pohjois-Makedonia",AL:"Albania",AZ:"Azerbaidžan",TR:"Turkki",ES:"Espanja",AM:"Armenia",DK:"Tanska",RO:"Romania",HU:"Unkari",SK:"Slovakia",PL:"Puola",IE:"Irlanti",GB:"Iso-Britannia",GR:"Kreikka",AT:"Itävalta",IT:"Italia",CH:"Sveitsi",NL:"Alankomaat",LI:"Liechtenstein",RS:"Serbia",HR:"Kroatia",SI:"Slovenia",BG:"Bulgaria",SM:"San Marino",MC:"Monaco",AD:"Andorra",ME:"Montenegro",BA:"Bosnia ja Hertsegovina",PT:"Portugali",MD:"Moldova",VA:"Vatikaani",IS:"Islanti",MT:"Malta"};
+const palette=["#ff595e","#ff924c","#ffca3a","#8ac926","#52b788","#00b4d8","#1982c4","#4267ac","#6a4c93","#c77dff","#f15bb5","#e76f51"];
+const countryColors={
+ IS:"#c77dff",NO:"#ffca3a",SE:"#8ac926",FI:"#1982c4",DK:"#ff595e",
+ IE:"#52b788",GB:"#ff924c",PT:"#00b4d8",ES:"#ffca3a",FR:"#6a4c93",
+ BE:"#ffca3a",NL:"#00b4d8",LU:"#f15bb5",DE:"#ff595e",CH:"#8ac926",
+ LI:"#00b4d8",AT:"#c77dff",IT:"#ff924c",SM:"#1982c4",VA:"#ffca3a",
+ MC:"#8ac926",AD:"#f15bb5",MT:"#00b4d8",PL:"#ffca3a",CZ:"#1982c4",
+ SK:"#f15bb5",HU:"#8ac926",SI:"#ff924c",HR:"#00b4d8",BA:"#c77dff",
+ RS:"#ffca3a",ME:"#52b788",AL:"#1982c4",MK:"#ff924c",GR:"#f15bb5",
+ BG:"#00b4d8",RO:"#6a4c93",MD:"#ff924c",UA:"#8ac926",BY:"#c77dff",
+ LT:"#ffca3a",LV:"#52b788",EE:"#ff924c",RU:"#6a4c93",TR:"#ff595e",
+ CY:"#c77dff",GE:"#ffca3a",AM:"#52b788",AZ:"#00b4d8"
+};
+const minLon=-25,maxLon=60,minLat=34,maxLat=72,midLat=53,cos=Math.cos(midLat*Math.PI/180);
+const rawW=(maxLon-minLon)*cos,rawH=maxLat-minLat;
+const scale=Math.min(730/rawW,590/rawH),mapW=rawW*scale,mapH=rawH*scale;
+const offsetX=(760-mapW)/2,offsetY=(620-mapH)/2;
+const project=pt=>[offsetX+(pt[0]-minLon)*cos*scale,offsetY+(maxLat-pt[1])*scale];
+const map=document.getElementById("map"),layer=document.getElementById("countries"),targets=document.getElementById("small-targets");
+const question=document.getElementById("question");
+const timerEl=document.getElementById("timer"),scoreEl=document.getElementById("score"),livesEl=document.getElementById("lives");
+const startButton=document.getElementById("start"),againButton=document.getElementById("again"),result=document.getElementById("result"),startScreen=document.getElementById("start-screen");
+const musicToggle=document.getElementById("music-toggle"),restartButton=document.getElementById("restart"),rewardEl=document.getElementById("reward");
+let countryList=[],round=[],roundIndex=0,current=null,score=0,lives=3,timeLeft=60,running=false,timerInterval=null,answerLocked=false,questionStartedAt=0,feedbackTimeout=null,answeredCountries=new Set();
+
+// Äänitiedostot sijaitsevat karttapallo/audio-kansiossa.
+const backgroundMusic = new Audio("audio/karttamusa.mp3");
+backgroundMusic.loop = true;
+backgroundMusic.volume = 0.24;
+backgroundMusic.preload = "auto";
+let musicEnabled = true;
+
+const correctAudio = new Audio("audio/correct.mp3");
+correctAudio.volume = 0.85;
+correctAudio.preload = "auto";
+
+const victoryAudio = new Audio("audio/victory.mp3");
+victoryAudio.volume = 0.9;
+victoryAudio.preload = "auto";
+
+const wrongAudio = new Audio("audio/wrong.mp3");
+wrongAudio.volume = 0.85;
+wrongAudio.preload = "auto";
+
+function playAudio(audio){
+ try{
+  audio.pause();
+  audio.currentTime = 0;
+  const playback = audio.play();
+  if(playback && typeof playback.catch === "function"){
+   playback.catch(error=>console.warn("Äänen toisto epäonnistui:",error));
+  }
+ }catch(error){
+  console.warn("Äänen toisto epäonnistui:",error);
+ }
+}
+function playCorrectSound(){playAudio(correctAudio)}
+function playWrongSound(){playAudio(wrongAudio)}
+function startBackgroundMusic(){
+ if(!musicEnabled)return;
+ try{
+  const playback=backgroundMusic.play();
+  if(playback && typeof playback.catch==="function"){
+   playback.catch(error=>console.warn("Taustamusiikin toisto ei onnistunut:",error));
+  }
+ }catch(error){console.warn("Taustamusiikin toisto ei onnistunut:",error)}
+}
+function updateMusicButton(){
+ musicToggle.textContent=musicEnabled?"MUSIIKKI: PÄÄLLÄ":"MUSIIKKI: POIS";
+}
+function toggleMusic(){
+ musicEnabled=!musicEnabled;
+ if(musicEnabled){
+  if(running)startBackgroundMusic();
+ }else{
+  backgroundMusic.pause();
+ }
+ updateMusicButton();
+}
+function stopBackgroundMusic(){
+ backgroundMusic.pause();
+ backgroundMusic.currentTime=0;
+}
+function svgEl(tag,attrs={}){const el=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);return el}
+function inEurope(poly){
+ const ring=poly[0];if(!ring||!ring.length)return false;
+ let west=Infinity,east=-Infinity,south=Infinity,north=-Infinity;
+ for(const p of ring){west=Math.min(west,p[0]);east=Math.max(east,p[0]);south=Math.min(south,p[1]);north=Math.max(north,p[1]);}
+ return east>=minLon&&west<=maxLon&&north>=minLat&&south<=maxLat;
+}
+function polygonPaths(geometry){
+ const polygons=geometry.type==="Polygon"?[geometry.coordinates]:geometry.coordinates;
+ return polygons.filter(inEurope).map(poly=>{
+  let d="";
+  for(const ring of poly){
+   if(!ring.length)continue;
+   const a=project(ring[0]);d+="M"+a[0].toFixed(2)+","+a[1].toFixed(2);
+   for(let i=1;i<ring.length;i++){const p=project(ring[i]);d+="L"+p[0].toFixed(2)+","+p[1].toFixed(2)}
+   d+="Z";
+  }
+  return d;
+ }).filter(Boolean);
+}
+function collectCoords(geometry){
+ const out=[];
+ const walk=value=>{
+  if(!Array.isArray(value))return;
+  if(value.length>=2&&typeof value[0]==="number"&&typeof value[1]==="number"){out.push(value);return}
+  for(const item of value)walk(item);
+ };
+ walk(geometry.coordinates);
+ return out;
+}
+const smallCodes=new Set(["AD","LI","LU","MC","SM","VA","MT"]);
+function smallCountryPoint(geometry){
+ const pts=collectCoords(geometry);
+ if(!pts.length)return null;
+ const x=pts.reduce((a,p)=>a+p[0],0)/pts.length;
+ const y=pts.reduce((a,p)=>a+p[1],0)/pts.length;
+ return project([x,y]);
+}
+function color(code){
+ if(countryColors[code])return countryColors[code];
+ let n=0;for(const c of code)n=(n*31+c.charCodeAt(0))>>>0;
+ return palette[n%palette.length];
+}
+function shuffle(items){
+ const a=[...items];
+ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+ return a;
+}
+function updateProgress(){
+ const total=countryList.length||49;
+ const done=answeredCountries.size;
+ document.getElementById("progress-count").textContent=`${done} / ${total} MAATA`;
+ document.getElementById("progress-fill").style.height=`${Math.min(100,done/total*100)}%`;
+}
+function updateStats(){
+ scoreEl.textContent=`${score} p`;
+ timerEl.textContent=`${timeLeft} s`;
+ livesEl.textContent="❤️".repeat(lives);
+
+}
+function showReward(points,bonus,extraLife=false){
+ rewardEl.textContent=`+${points} PISTETTÄ${bonus?"  ·  +3 SEKUNTIA":""}${extraLife?"  ·  +1 ELÄMÄ":""}`;
+ rewardEl.classList.remove("show");
+ void rewardEl.offsetWidth;
+ rewardEl.classList.add("show");
+ scoreEl.classList.remove("score-pop");
+ void scoreEl.offsetWidth;
+ scoreEl.classList.add("score-pop");
+ window.setTimeout(()=>scoreEl.classList.remove("score-pop"),420);
+}
+function askNext(){
+ if(!running)return;
+ if(roundIndex>=round.length){round=shuffle(countryList);roundIndex=0}
+ current=round[roundIndex++];
+ answerLocked=false;
+ question.classList.remove("wrong-answer");
+ questionStartedAt=performance.now();
+ question.textContent=current.name.toLocaleUpperCase("fi-FI");
+ updateProgress();
+ updateStats();
+}
+function flash(country,kind){
+ country.path.classList.remove("correct-flash","wrong-flash");
+ country.path.classList.add(kind);
+ window.setTimeout(()=>country.path.classList.remove(kind),360);
+}
+function choose(country){
+ if(!running||answerLocked||!current)return;
+ answerLocked=true;
+ if(country.code===current.code){
+  const elapsed=(performance.now()-questionStartedAt)/1000;
+  const bonus=elapsed<5;
+  const points=Math.max(10,110-Math.ceil(elapsed)*10);
+  score+=points;
+  if(bonus)timeLeft+=3;
+  answeredCountries.add(country.code);
+  let extraLife=false;
+  if(answeredCountries.size>0 && answeredCountries.size%20===0){lives++;extraLife=true;}
+  flash(country,"correct-flash");
+  playCorrectSound();
+  updateStats();
+  updateProgress();
+  showReward(points,bonus,extraLife);
+  if(answeredCountries.size>=countryList.length){feedbackTimeout=window.setTimeout(()=>endGame("Kaikki 49 maata tunnistettu!"),900);}
+  else{feedbackTimeout=window.setTimeout(()=>{if(running)askNext()},650);}
+ }else{
+  lives--;
+  playWrongSound();
+
+  // Näytä vain väärän maan nimi kysymyksen paikalla; oikea kysymys säilyy taustalla.
+  question.textContent=country.name.toLocaleUpperCase("fi-FI");
+  question.classList.add("wrong-answer");
+  updateStats();
+
+  if(lives<=0){
+   feedbackTimeout=window.setTimeout(()=>{
+    question.classList.remove("wrong-answer");
+    endGame("Elämät loppuivat.");
+   },750);
+  }else{
+   feedbackTimeout=window.setTimeout(()=>{
+    question.classList.remove("wrong-answer");
+    if(current)question.textContent=current.name.toLocaleUpperCase("fi-FI");
+    answerLocked=false;
+   },750);
+  }
+ }
+}
+function launchFireworks(){
+ const layer=document.getElementById("fireworks");
+ layer.style.display="block";
+ const colors=["#ff4d6d","#ffd43b","#4dabf7","#69db7c","#da77f2","#ffffff"];
+ for(let burst=0;burst<7;burst++){
+  const cx=12+Math.random()*76,cy=18+Math.random()*55;
+  for(let i=0;i<24;i++){
+   const angle=Math.PI*2*i/24;
+   const distance=55+Math.random()*95;
+   const spark=document.createElement("i");
+   spark.className="firework";
+   spark.style.left=cx+"%";spark.style.top=cy+"%";
+   spark.style.color=colors[(Math.random()*colors.length)|0];
+   spark.style.background="currentColor";
+   spark.style.setProperty("--dx",Math.cos(angle)*distance+"px");
+   spark.style.setProperty("--dy",Math.sin(angle)*distance+"px");
+   spark.style.animationDelay=(burst*.22)+"s";
+   layer.appendChild(spark);
+   setTimeout(()=>spark.remove(),1800+burst*220);
+  }
+ }
+ document.getElementById("victory-banner").style.display="block";
+ setTimeout(()=>{layer.style.display="none";layer.innerHTML="";document.getElementById("victory-banner").style.display="none"},4300);
+}
+function endGame(reason){
+ if(!running)return;
+ const victory=reason==="Kaikki 49 maata tunnistettu!";
+ running=false;clearInterval(timerInterval);timerInterval=null;clearTimeout(feedbackTimeout);feedbackTimeout=null;stopBackgroundMusic();
+ if(victory){
+  score+=100;
+  playAudio(victoryAudio);
+  launchFireworks();
+ }
+ question.classList.remove("wrong-answer");
+ question.textContent="KIERROS PÄÄTTYI";
+ document.getElementById("result-title").textContent=victory?"EUROOPPA HALLUSSA!":reason;
+ document.getElementById("result-score").textContent=score;
+ document.getElementById("result-detail").textContent=victory?`Kaikki 49 maata tunnistettu! Saat 100 bonuspistettä. Lopputulos: ${score} pistettä.`:`Kokonaispisteet: ${score}. Oikeita vastauksia: ${answeredCountries.size}.`;
+ result.style.display="flex";
+ document.getElementById("progress-count").textContent=`${answeredCountries.size} / ${countryList.length} VALMISTA`;
+}
+function startGame(){
+ if(countryList.length===0)return;
+ clearInterval(timerInterval);clearTimeout(feedbackTimeout);feedbackTimeout=null;result.style.display="none";startScreen.style.display="none";
+ startBackgroundMusic();
+ if(!document.fullscreenElement && document.documentElement.requestFullscreen){document.documentElement.requestFullscreen().catch(()=>{});}
+ score=0;lives=3;timeLeft=60;running=true;answerLocked=false;answeredCountries.clear();
+ document.getElementById("fireworks").style.display="none";document.getElementById("fireworks").innerHTML="";document.getElementById("victory-banner").style.display="none";updateProgress();
+ round=shuffle(countryList);roundIndex=0;
+ startButton.disabled=true;
+ askNext();
+ timerInterval=window.setInterval(()=>{
+  if(!running)return;
+  timeLeft=Math.max(0,timeLeft-1);updateStats();
+  if(timeLeft<=0)endGame("Aika loppui!");
+ },1000);
+}
+async function loadMap(){
+ try{
+  const response=await fetch("data/europe.geojson");
+  if(!response.ok)throw new Error(`Kartta-aineiston lataus epäonnistui (${response.status}).`);
+  const data=await response.json();
+  for(const feature of data.features){
+   const code=feature.properties.iso_a2;
+   if(!names[code])continue;
+   const paths=polygonPaths(feature.geometry);
+   if(!paths.length)continue;
+   const group=svgEl("g");
+   for(const d of paths){
+    const path=svgEl("path",{d,fill:color(code),class:"country","aria-label":names[code]});
+    group.appendChild(path);
+   }
+   layer.appendChild(group);
+   const country={code,name:names[code],paths,group,path:group.querySelector("path")};
+   // Kaikki saman maan saaret ja alueet reagoivat yhtenä vastauksena.
+   for(const path of group.querySelectorAll("path")){
+    path.addEventListener("click",()=>choose(country));
+   }
+   if(smallCodes.has(code)){
+    const pos=smallCountryPoint(feature.geometry);
+    if(pos){
+     const dot=svgEl("circle",{cx:pos[0],cy:pos[1]+6,r:9,class:"small-target",tabindex:"0",role:"button","aria-label":names[code]});
+     dot.addEventListener("click",()=>choose(country));
+     dot.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();choose(country)}});
+     targets.appendChild(dot);
+    }
+   }
+   countryList.push(country);
+  }
+  updateStats();
+  document.getElementById("progress-count").textContent=`${countryList.length} MAATA VALMIINA`;
+ }catch(error){
+  question.textContent="KARTTAA EI VOITU LADATA";
+  document.getElementById("progress-count").textContent="KARTTAVIRHE";
+  startButton.disabled=true;
+  console.error(error);
+ }
+}
+startButton.addEventListener("click",startGame);
+againButton.addEventListener("click",startGame);
+restartButton.addEventListener("click",startGame);
+musicToggle.addEventListener("click",toggleMusic);
+updateMusicButton();
+loadMap();
+</script>
+</body>
+</html>
