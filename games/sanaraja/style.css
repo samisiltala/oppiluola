@@ -2855,3 +2855,12 @@ body:not(.intro-active) > .game-home-button:hover {
   #game-screen[data-practice="true"] .character-side { left: 4%; top: 18%; width: 45%; }
   #game-screen[data-practice="true"] .speech-bubble p { font-size: .78rem; }
 }
+
+#game-screen .score-hud[hidden] { display: none !important; }
+#game-screen .practice-room {
+  background-color: #302014;
+  background-image:
+    radial-gradient(ellipse at 38% 52%, rgba(190,132,62,.24), transparent 48%),
+    linear-gradient(135deg, rgba(20,12,5,.34), rgba(71,44,19,.28)),
+    url("images/harjoitteluareena.webp?v=1");
+}
