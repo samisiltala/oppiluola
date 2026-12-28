@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Karttapallo – Euroopan palapeli</title>
+<style>
+:root{color-scheme:light;--ink:#243443;--muted:#657582;--paper:#f5f1e7;--sea:#dce9ed;--green:#4c8066}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:18px 22px 12px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+h1{font-size:clamp(23px,3vw,34px);margin:0 0 3px}p{margin:0;color:var(--muted)}
+#progress{font-weight:700;font-size:18px;white-space:nowrap}
+main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;padding:0 16px 16px;height:calc(100vh - 86px);min-height:500px}
+.board{position:relative;background:#e8e1d1;border:1px solid #d5cbb7;border-radius:16px;padding:8px;min-width:0;min-height:0}
+#map{display:block;width:100%;height:100%;background:var(--sea);border-radius:10px;touch-action:none}
+.target{fill:#c5d2d2;stroke:#f9fbf8;stroke-width:1.15;vector-effect:non-scaling-stroke}
+.placed{stroke:#fff;stroke-width:1.1;vector-effect:non-scaling-stroke;pointer-events:none}
+#tray{background:#fffdf8;border:1px solid #ddd5c5;border-radius:16px;padding:12px;overflow:auto;min-width:0}
+.tray-head{position:sticky;top:-12px;background:#fffdf8;padding:2px 0 10px;z-index:2}
+.tray-head strong{font-size:17px}.tray-head small{display:block;color:var(--muted);margin-top:3px}
+#pieces{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.piece{border:1px solid #d9d4c8;border-radius:10px;background:#f8f6ef;padding:5px;cursor:grab;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;touch-action:none;user-select:none}
+.piece:hover{border-color:#819c8b;background:#f0f5ef}.piece:active{cursor:grabbing}
+.piece svg{width:100%;height:48px;display:block;overflow:visible}
+.piece span{font-size:12px;font-weight:650;text-align:center;line-height:1.2}
+.piece[hidden]{display:none}
+#message{font-size:14px;color:var(--muted);padding:10px 2px 0;min-height:42px}
+.actions{display:flex;gap:8px;margin-top:8px}
+button{border:1px solid #b9c8bd;background:#edf3ed;color:#284b39;border-radius:9px;padding:9px 12px;font:inherit;font-weight:650;cursor:pointer}
+button:hover{background:#e1eee3}
+#map.dragover{outline:4px solid #7da68c;outline-offset:-5px}
+@media(max-width:850px){main{grid-template-columns:1fr;height:auto;min-height:0}.board{height:58vh;min-height:380px}#tray{max-height:38vh}#pieces{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){header{align-items:flex-start;flex-direction:column}main{padding:0 8px 8px}.board{height:52vh;min-height:330px}#pieces{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header>
+ <div><h1>Euroopan palapeli</h1><p>Raahaa maa kartalla oikealle paikalleen.</p></div>
+ <div id="progress">0 / 49 maata</div>
+</header>
+<main>
+ <section class="board">
+  <svg id="map" viewBox="0 0 760 620" role="application" aria-label="Euroopan karttapalapelin pelilauta">
+   <rect width="760" height="620" fill="#dce9ed"/>
+   <g id="targets"></g><g id="placed"></g>
+  </svg>
+ </section>
+ <aside id="tray">
+  <div class="tray-head"><strong>Maapalat</strong><small>Valitse pala ja raahaa se kartalle. Oikein sijoitettu pala lukittuu.</small></div>
+  <div id="pieces"></div>
+  <div id="message" aria-live="polite">Aloita raahaamalla jokin maa kartalle.</div>
+  <div class="actions"><button id="shuffle" type="button">Sekoita palat</button><button id="reset" type="button">Aloita alusta</button></div>
+ </aside>
+</main>
+<script>
+const NS="http://www.w3.org/2000/svg";
+const names={CY:"Kypros",FR:"Ranska",UA:"Ukraina",BY:"Valko-Venäjä",LT:"Liettua",RU:"Venäjä",CZ:"Tšekki",DE:"Saksa",EE:"Viro",LV:"Latvia",NO:"Norja",SE:"Ruotsi",FI:"Suomi",LU:"Luxemburg",BE:"Belgia",GE:"Georgia",MK:"Pohjois-Makedonia",AL:"Albania",AZ:"Azerbaidžan",TR:"Turkki",ES:"Espanja",AM:"Armenia",DK:"Tanska",RO:"Romania",HU:"Unkari",SK:"Slovakia",PL:"Puola",IE:"Irlanti",GB:"Iso-Britannia",GR:"Kreikka",AT:"Itävalta",IT:"Italia",CH:"Sveitsi",NL:"Alankomaat",LI:"Liechtenstein",RS:"Serbia",HR:"Kroatia",SI:"Slovenia",BG:"Bulgaria",SM:"San Marino",MC:"Monaco",AD:"Andorra",ME:"Montenegro",BA:"Bosnia ja Hertsegovina",PT:"Portugali",MD:"Moldova",VA:"Vatikaani",IS:"Islanti",MT:"Malta"};
+const palette=["#c9d9a8","#e7c68e","#b8d4d0","#d9b8a8","#c2c8e2","#e4d99e","#b8c9a5","#d8c4df","#e4b7a4","#b5d1df"];
+const minLon=-25,maxLon=60,minLat=34,maxLat=72,midLat=53,cos=Math.cos(midLat*Math.PI/180);
+const rawW=(maxLon-minLon)*cos,rawH=maxLat-minLat;
+const scale=Math.min(680/rawW,540/rawH),mapW=rawW*scale,mapH=rawH*scale;
+const offsetX=(760-mapW)/2,offsetY=(620-mapH)/2;
+const project=pt=>[offsetX+(pt[0]-minLon)*cos*scale,offsetY+(maxLat-pt[1])*scale];
+const map=document.getElementById("map"),targets=document.getElementById("targets"),placed=document.getElementById("placed"),pieces=document.getElementById("pieces");
+let countries=[],done=new Set(),drag=null;
+function svgEl(tag,attrs={}){const el=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);return el}
+function inEurope(poly){
+ const ring=poly[0];if(!ring||!ring.length)return false;
+ let sx=0,sy=0;for(const p of ring){sx+=p[0];sy+=p[1]}
+ const x=sx/ring.length,y=sy/ring.length;
+ return x>=minLon-2&&x<=maxLon+2&&y>=minLat-2&&y<=maxLat+2;
+}
+function polygonPaths(geometry){
+ const polygons=geometry.type==="Polygon"?[geometry.coordinates]:geometry.coordinates;
+ return polygons.filter(inEurope).map(poly=>{
+  let d="";
+  for(const ring of poly){if(!ring.length)continue;const a=project(ring[0]);d+="M"+a[0].toFixed(2)+","+a[1].toFixed(2);for(let i=1;i<ring.length;i++){const p=project(ring[i]);d+="L"+p[0].toFixed(2)+","+p[1].toFixed(2)}d+="Z"}
+  return d;
+ }).filter(Boolean);
+}
+function color(code){let n=0;for(const c of code)n+=c.charCodeAt(0);return palette[n%palette.length]}
+function shuffle(){for(let i=pieces.children.length;i>=0;i--)pieces.appendChild(pieces.children[Math.random()*i|0]||pieces.children[0])}
+function update(){document.getElementById("progress").textContent=done.size+" / "+countries.length+" maata";if(done.size===countries.length)document.getElementById("message").textContent="Hienoa! Koko Eurooppa on koottu. 🎉"}
+function boardPoint(e){const p=map.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(map.getScreenCTM().inverse())}
+function startDrag(e,country,card){
+ if(done.has(country.code))return;
+ e.preventDefault();
+ const pt=boardPoint(e),ghost=svgEl("g",{opacity:"0.86","pointer-events":"none"});
+ for(const d of country.paths)ghost.appendChild(svgEl("path",{d,fill:country.fill,stroke:"#fff","stroke-width":"1.3","vector-effect":"non-scaling-stroke"}));
+ placed.appendChild(ghost);drag={country,card,ghost,pointerId:e.pointerId};
+ ghost.setAttribute("transform","translate("+(pt.x-country.cx)+","+(pt.y-country.cy)+")");
+ document.addEventListener("pointermove",moveDrag);
+ document.addEventListener("pointerup",endDrag,{once:true});
+}
+function moveDrag(e){if(!drag)return;const p=boardPoint(e);drag.ghost.setAttribute("transform","translate("+(p.x-drag.country.cx)+","+(p.y-drag.country.cy)+")")}
+function endDrag(e){
+ document.removeEventListener("pointermove",moveDrag);
+ if(!drag)return;
+ const p=boardPoint(e),c=drag.country,ghost=drag.ghost;
+ let hit=null;
+ for(const t of countries){for(const path of t.targetPaths){try{if(path.isPointInFill(p)){hit=t;break}}catch(_){}}if(hit)break}
+ if(!hit){hit=countries.find(t=>Math.hypot(p.x-t.cx,p.y-t.cy)<16&&Math.hypot(t.bw,t.bh)<26)||null}
+ if(hit&&hit.code===c.code){
+  ghost.setAttribute("transform","");ghost.setAttribute("opacity","1");ghost.setAttribute("pointer-events","none");
+  for(const child of [...ghost.children])child.setAttribute("class","placed");
+  done.add(c.code);drag.card.hidden=true;document.getElementById("message").textContent="Oikein: "+c.name+"!";update();
+ }else{
+  ghost.remove();document.getElementById("message").textContent=hit?"Tuo on "+hit.name+". Etsi palalle oikea paikka!":"Kokeile pudottaa pala maan kohdalle kartalla.";
+ }
+ drag=null;
+}
+function makeCard(c){
+ const card=document.createElement("div");card.className="piece";card.draggable=false;
+ const mini=svgEl("svg",{viewBox:[c.x-5,c.y-5,Math.max(c.bw,8)+10,Math.max(c.bh,8)+10].join(" ")});
+ for(const d of c.paths)mini.appendChild(svgEl("path",{d,fill:c.fill,stroke:"#fff","stroke-width":"2","vector-effect":"non-scaling-stroke"}));
+ const label=document.createElement("span");label.textContent=c.name;card.append(mini,label);
+ card.addEventListener("pointerdown",e=>startDrag(e,c,card));
+ pieces.appendChild(card);
+}
+async function start(){
+ try{
+  const response=await fetch("data/europe.geojson");if(!response.ok)throw new Error("Kartta-aineiston lataus epäonnistui ("+response.status+").");
+  const data=await response.json();
+  for(const f of data.features){
+   const code=f.properties.iso_a2;if(!names[code])continue;
+   const paths=polygonPaths(f.geometry);if(!paths.length)continue;
+   const group=svgEl("g"),targetPaths=[];
+   for(const d of paths){const path=svgEl("path",{d,class:"target"});group.appendChild(path);targetPaths.push(path)}
+   targets.appendChild(group);
+   const b=group.getBBox(),c={code,name:names[code],paths,fill:color(code),targetPaths,x:b.x,y:b.y,bw:b.width,bh:b.height,cx:b.x+b.width/2,cy:b.y+b.height/2};
+   countries.push(c);
+  }
+  for(const c of countries)makeCard(c);
+  update();document.getElementById("message").textContent="Valmiina! Raahaa jokin maapala kartalle.";
+ }catch(err){document.getElementById("message").textContent=err.message;console.error(err)}
+}
+document.getElementById("shuffle").addEventListener("click",shuffle);
+document.getElementById("reset").addEventListener("click",()=>{done.clear();placed.replaceChildren();for(const card of pieces.children)card.hidden=false;shuffle();update();document.getElementById("message").textContent="Palat sekoitettu. Aloita alusta!"});
+start();
+</script>
+</body>
+</html>
