@@ -590,6 +590,62 @@ transform:translateX(-50%) scale(1.08);
   .compass-treasure.is-opening { animation: none; opacity: 0; }
 }
 
+
+/* KARTTAPALLO – uusi aarre helmitaulun ja kirjakäärön välissä. */
+.karttapallo-treasure {
+  left: 61%;
+  bottom: 7%;
+  width: 178px;
+  transform: rotate(2deg);
+  transform-origin: 50% 82%;
+  animation: globe-drift 5.8s ease-in-out infinite;
+  z-index: 4;
+}
+.karttapallo-treasure img {
+  filter: brightness(.94) contrast(1.06) drop-shadow(0 18px 14px rgba(0,0,0,.68));
+  transition: filter .25s ease, transform .25s ease;
+}
+.karttapallo-treasure::after {
+  content: "KARTTAPALLO";
+  position: absolute;
+  left: 50%;
+  bottom: -19px;
+  transform: translate(-50%, 4px);
+  color: #f0cf89;
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-shadow: 0 2px 6px rgba(0,0,0,.9), 0 0 12px rgba(255,195,90,.5);
+  opacity: 0;
+  transition: opacity .25s ease, transform .25s ease;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.karttapallo-treasure:hover {
+  transform: rotate(0deg) translateY(-7px) scale(1.06);
+  animation-play-state: paused;
+}
+.karttapallo-treasure:hover img {
+  filter: brightness(1.12) contrast(1.08) drop-shadow(0 0 22px rgba(255,220,120,.72)) drop-shadow(0 18px 14px rgba(0,0,0,.62));
+}
+.karttapallo-treasure:hover::after,
+.karttapallo-treasure:focus-visible::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+@keyframes globe-drift {
+  0%, 100% { transform: translateY(0) rotate(2deg); }
+  50% { transform: translateY(-7px) rotate(-1deg); }
+}
+@media(max-width:700px) {
+  .karttapallo-treasure { left: 57%; bottom: 24%; width: 112px; }
+  .karttapallo-treasure::after { bottom: -15px; font-size: 8px; letter-spacing: 1.2px; }
+}
+@media(prefers-reduced-motion: reduce) {
+  .karttapallo-treasure { animation: none; }
+}
+
 </style>
 
 </head>
@@ -641,6 +697,12 @@ transform:translateX(-50%) scale(1.08);
 <a href="games/vanha-kompassi/" class="treasure compass-treasure"
    aria-label="Avaa Vanha kompassi – ilmansuunnat ja karttataidot" title="Vanha kompassi">
   <img src="assets/portal/vanha-kompassi.svg" alt="Vanha messinkikompassi">
+</a>
+
+
+<a href="games/karttapallo/" class="treasure karttapallo-treasure"
+   aria-label="Avaa Karttapallo – Euroopan palapeli ja maiden tunnistaminen" title="Karttapallo">
+  <img src="assets/portal/karttapallo.png" alt="Vanha pronssinen karttapallo jalustalla">
 </a>
 
 <a href="games/sanaraja/" class="treasure sanaraja-stone"
