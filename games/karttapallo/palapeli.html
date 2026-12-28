@@ -74,9 +74,24 @@ body.theme-light .music-credit{color:#7a8490}
 body.theme-light #map.dragover{outline-color:#7da68c}
 body.theme-light #theme-toggle{background:#172033;color:#fff;border-color:#475569}
 
+
+/* Paluu Karttapallon etusivulle */
+.karttapallo-home{position:fixed;left:16px;bottom:16px;z-index:30;width:44px;height:44px;display:grid;place-items:center;border:1px solid #d6ad55;border-radius:50%;background:rgba(0,0,0,.88);color:#f5d58b;text-decoration:none;box-shadow:0 2px 12px #0009;transition:transform .2s ease,background .2s ease,box-shadow .2s ease}
+.karttapallo-home:hover{background:#21180f;transform:scale(1.09);box-shadow:0 0 15px #d6ad5577}
+.karttapallo-home svg{width:22px;height:22px;display:block}
+.karttapallo-home:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
 </style>
 </head>
 <body>
+
+<a class="karttapallo-home" href="index.html" aria-label="Takaisin Karttapalloon" title="Takaisin Karttapalloon">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M3 10.8 12 3l9 7.8"/>
+  <path d="M5.5 9.5V21h13V9.5M9.5 21v-7h5v7"/>
+ </svg>
+</a>
+
 <header>
  <div><h1>Euroopan palapeli</h1><p>Raahaa oikea valtio oikealle paikalleen.</p></div>
  <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><button id="theme-toggle" type="button" aria-pressed="false">☀ VAALEA TILA</button><div id="progress">0 / 49 maata</div></div>
