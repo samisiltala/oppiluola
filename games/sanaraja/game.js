@@ -75,7 +75,11 @@ const state = {
   completed: new Set(),
   activeTransitionQuestion: null,
   selectedTransitionOption: null,
-  transitionQuestionAnswered: false
+  transitionQuestionAnswered: false,
+  practiceMode: false,
+  practicePool: [],
+  practiceWordCount: 6,
+  adventureSnapshot: null
 };
 
 const $ = (id) => document.getElementById(id);
@@ -218,15 +222,17 @@ function currentLevel() {
 }
 
 function applyWorldBackground() {
-  const levelNumber = currentLevel().taso;
+  const levelNumber = currentLevel()?.taso || 1;
   const scene = WORLD_SCENES[levelNumber];
-  const imagePath = scene ? scene.image : 'images/kipina-metsa.webp';
+  const imagePath = state.practiceMode ? 'images/harjoitteluareena.webp' :
+    (scene ? scene.image : 'images/kipina-metsa.webp');
   const gameScreen = $('game-screen');
 
   // Inline styles are deliberate here: the active world must override any
   // older stylesheet background rule or cached CSS selector.
-  const backgroundLayers =
-    `linear-gradient(180deg, rgba(3, 14, 17, .22), rgba(3, 14, 17, .34)), url("${imagePath}?v=2.1")`;
+  const backgroundLayers = state.practiceMode
+    ? `linear-gradient(180deg, rgba(20, 12, 5, .08), rgba(20, 12, 5, .18)), url("${imagePath}?v=1")`
+    : `linear-gradient(180deg, rgba(3, 14, 17, .22), rgba(3, 14, 17, .34)), url("${imagePath}?v=2.1")`;
 
   // Set both the page and the game canvas explicitly. This avoids dependence
   // on CSS selector order and keeps the background visible around the scene.
@@ -367,6 +373,21 @@ function checkAnswer() {
 
     state.completed.add(currentTask().id);
     state.solvedInLevel++;
+
+    if (state.practiceMode) {
+      showFeedback(true, pickOne([
+        'Hienosti tehty! Jatka samaan malliin!',
+        'Mahtavaa! Löysit kaikki sanarajat!',
+        'Juuri oikein! Olet taitava sanatutkija!',
+        'Upea suoritus! Seuraava lause odottaa.'
+      ]));
+      $('check-button').hidden = true;
+      $('next-button').hidden = false;
+      $('next-button').textContent = 'Seuraava lause →';
+      updateHeader();
+      renderSentence();
+      return;
+    }
 
     const levelComplete = state.solvedInLevel === TASKS_PER_LEVEL;
     const finalLevel = state.levelIndex === state.levels.length - 1;
@@ -803,6 +824,25 @@ function enterWorld() {
 }
 
 function nextTask() {
+  if (state.practiceMode) {
+    state.taskIndex++;
+    if (state.taskIndex >= state.levelTasks.length) {
+      state.levelTasks = shuffle(state.practicePool.map(task => ({
+        ...task, id: `practice-${task.id}`
+      })));
+      state.taskIndex = 0;
+    }
+    resetTaskState();
+    $('feedback').hidden = true;
+    $('check-button').hidden = false;
+    $('check-button').disabled = false;
+    $('check-button').textContent = 'Tarkista';
+    $('next-button').hidden = true;
+    updateHeader();
+    renderSentence();
+    return;
+  }
+
   // The transition question must be answered before the next level opens.
   const levelComplete = state.solvedInLevel === TASKS_PER_LEVEL;
   const previousLevel = currentLevel().taso;
@@ -842,6 +882,12 @@ function nextTask() {
 
 function updateHeader() {
   applyWorldBackground();
+  if (state.practiceMode) {
+    $('progress-gems').hidden = true;
+    $('task-title').textContent = 'Etsi sanojen väliset rajat';
+    return;
+  }
+  $('progress-gems').hidden = false;
   const gems = [...$('progress-gems').children];
   gems.forEach((gem, index) => {
     const lit = index < state.solvedInLevel;
@@ -852,6 +898,109 @@ function updateHeader() {
     'aria-label',
     `Tason eteneminen: ${state.solvedInLevel} / ${TASKS_PER_LEVEL}`
   );
+}
+
+function startSanarajaPracticeMenu() {
+  state.practiceMode = true;
+  state.practiceWordCount = Number($('practice-difficulty').value) + 3;
+  state.practicePool = state.allTasks.filter(task =>
+    state.practiceWordCount === 9 ? task.sanat.length >= 9 : task.sanat.length === state.practiceWordCount
+  );
+  if (!state.practicePool.length) {
+    $('practice-level-description').textContent = 'Tälle vaikeustasolle ei löytynyt vielä tehtäviä.';
+    return;
+  }
+  $('practice-room').hidden = false;
+  $('game-stage').hidden = true;
+  $('score-hud').hidden = true;
+  $('practice-menu-button').hidden = true;
+  $('feedback').hidden = true;
+  $('transition-overlay').hidden = true;
+  $('journey-map-overlay').hidden = true;
+  $('world-arrival-overlay').hidden = true;
+  $('finale-overlay').hidden = true;
+  $('game-screen').hidden = false;
+  $('intro-screen').hidden = true;
+  document.body.classList.remove('intro-active');
+  applyWorldBackground();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+function updatePracticeDifficulty() {
+  const value = Number($('practice-difficulty').value);
+  const levels = [
+    ['Lempeä', '4 sanaa', 'Lyhyt ja rauhallinen aloitus.'],
+    ['Helppo', '5 sanaa', 'Harjoittele sanarajojen löytämistä.'],
+    ['Reipas', '6 sanaa', 'Sopiva haaste harjoitteluun.'],
+    ['Vaativa', '7 sanaa', 'Nyt tarvitaan jo tarkkaa silmää.'],
+    ['Haastava', '8 sanaa', 'Tutki lausetta huolellisesti.'],
+    ['Mestari', '9+ sanaa', 'Todellinen sanarajojen mestari!']
+  ];
+  const selected = levels[value - 1];
+  $('practice-level-name').textContent = selected[0];
+  $('practice-word-count').textContent = selected[1];
+  $('practice-level-description').textContent = selected[2];
+  state.practiceWordCount = value + 3;
+}
+
+function beginPractice() {
+  const wordCount = state.practiceWordCount;
+  const pool = state.allTasks.filter(task =>
+    wordCount === 9 ? task.sanat.length >= 9 : task.sanat.length === wordCount
+  );
+  if (!pool.length) {
+    $('practice-level-description').textContent = 'Tälle vaikeustasolle ei löytynyt vielä tehtäviä.';
+    return;
+  }
+
+  state.adventureSnapshot = {
+    score: state.score,
+    levelIndex: state.levelIndex,
+    levelTasks: state.levelTasks,
+    taskIndex: state.taskIndex,
+    solvedInLevel: state.solvedInLevel,
+    completed: state.completed
+  };
+  state.practiceMode = true;
+  state.practicePool = pool;
+  state.levelTasks = shuffle(pool.map(task => ({ ...task, id: `practice-${task.id}` })));
+  state.taskIndex = 0;
+  state.solvedInLevel = 0;
+  state.score = 0;
+  state.completed = new Set();
+  resetTaskState();
+
+  $('practice-room').hidden = true;
+  $('game-stage').hidden = false;
+  $('score-hud').hidden = false;
+  $('practice-menu-button').hidden = false;
+  $('feedback').hidden = true;
+  $('check-button').hidden = false;
+  $('check-button').disabled = false;
+  $('check-button').textContent = 'Tarkista';
+  $('next-button').hidden = true;
+  updateScoreDisplay();
+  updateHeader();
+  renderSentence();
+  $('check-button').focus();
+}
+
+function returnToPracticeRoom() {
+  if (!state.practiceMode) return;
+  $('game-stage').hidden = true;
+  $('practice-room').hidden = false;
+  $('score-hud').hidden = true;
+  $('feedback').hidden = true;
+  applyWorldBackground();
+}
+
+function leavePracticeForIntro() {
+  state.practiceMode = false;
+  $('practice-room').hidden = true;
+  $('game-screen').hidden = true;
+  $('intro-screen').hidden = false;
+  document.body.classList.add('intro-active');
+  document.body.removeAttribute('data-world-level');
 }
 
 async function init() {
@@ -913,6 +1062,11 @@ async function init() {
     $('enter-world-button').addEventListener('click', enterWorld);
     $('finale-listen-button').addEventListener('click', listenToFinale);
     $('restart-adventure-button').addEventListener('click', restartAdventure);
+    $('practice-difficulty').addEventListener('input', updatePracticeDifficulty);
+    $('practice-start-button').addEventListener('click', beginPractice);
+    $('practice-menu-button').addEventListener('click', returnToPracticeRoom);
+    $('practice-back-intro').addEventListener('click', leavePracticeForIntro);
+    updatePracticeDifficulty();
     window.addEventListener('keydown', handleDeveloperShortcut);
     window.addEventListener('resize', fitSentenceToWidth);
   } catch (error) {
