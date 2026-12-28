@@ -11,10 +11,14 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-ap
 header{padding:18px 22px 12px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 h1{font-size:clamp(23px,3vw,34px);margin:0 0 3px}p{margin:0;color:var(--muted)}
 #progress{font-weight:700;font-size:18px;white-space:nowrap}
-main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;padding:0 16px 16px;height:calc(100vh - 86px);min-height:500px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:12px;padding:0 12px 12px;height:calc(100dvh - 78px);min-height:480px}
 .board{position:relative;background:#e8e1d1;border:1px solid #d5cbb7;border-radius:16px;padding:8px;min-width:0;min-height:0}
 #map{display:block;width:100%;height:100%;background:var(--sea);border-radius:10px;touch-action:none}
-.target{fill:#c5d2d2;stroke:#f9fbf8;stroke-width:1.15;vector-effect:non-scaling-stroke}
+.target{fill:#f4f6f2;stroke:#8da0a2;stroke-width:1.25;vector-effect:non-scaling-stroke}
+.piece{border:2px solid #fff;background:#fff;box-shadow:0 2px 6px #24344320}
+.piece svg{height:58px}
+.piece span{font-size:12px;color:#243443}
+.piece:focus-visible{outline:3px solid #243443;outline-offset:2px}
 .placed{stroke:#fff;stroke-width:1.1;vector-effect:non-scaling-stroke;pointer-events:none}
 #tray{background:#fffdf8;border:1px solid #ddd5c5;border-radius:16px;padding:12px;overflow:auto;min-width:0}
 .tray-head{position:sticky;top:-12px;background:#fffdf8;padding:2px 0 10px;z-index:2}
@@ -36,7 +40,7 @@ button:hover{background:#e1eee3}
 </head>
 <body>
 <header>
- <div><h1>Euroopan palapeli</h1><p>Raahaa maa kartalla oikealle paikalleen.</p></div>
+ <div><h1>Euroopan palapeli</h1><p>Raahaa kirkkaanvärinen maapala oikealle paikalleen.</p></div>
  <div id="progress">0 / 49 maata</div>
 </header>
 <main>
@@ -56,10 +60,10 @@ button:hover{background:#e1eee3}
 <script>
 const NS="http://www.w3.org/2000/svg";
 const names={CY:"Kypros",FR:"Ranska",UA:"Ukraina",BY:"Valko-Venäjä",LT:"Liettua",RU:"Venäjä",CZ:"Tšekki",DE:"Saksa",EE:"Viro",LV:"Latvia",NO:"Norja",SE:"Ruotsi",FI:"Suomi",LU:"Luxemburg",BE:"Belgia",GE:"Georgia",MK:"Pohjois-Makedonia",AL:"Albania",AZ:"Azerbaidžan",TR:"Turkki",ES:"Espanja",AM:"Armenia",DK:"Tanska",RO:"Romania",HU:"Unkari",SK:"Slovakia",PL:"Puola",IE:"Irlanti",GB:"Iso-Britannia",GR:"Kreikka",AT:"Itävalta",IT:"Italia",CH:"Sveitsi",NL:"Alankomaat",LI:"Liechtenstein",RS:"Serbia",HR:"Kroatia",SI:"Slovenia",BG:"Bulgaria",SM:"San Marino",MC:"Monaco",AD:"Andorra",ME:"Montenegro",BA:"Bosnia ja Hertsegovina",PT:"Portugali",MD:"Moldova",VA:"Vatikaani",IS:"Islanti",MT:"Malta"};
-const palette=["#c9d9a8","#e7c68e","#b8d4d0","#d9b8a8","#c2c8e2","#e4d99e","#b8c9a5","#d8c4df","#e4b7a4","#b5d1df"];
+const palette=["#ff595e","#ff924c","#ffca3a","#8ac926","#52b788","#00b4d8","#1982c4","#4267ac","#6a4c93","#c77dff","#f15bb5","#e76f51"];
 const minLon=-25,maxLon=60,minLat=34,maxLat=72,midLat=53,cos=Math.cos(midLat*Math.PI/180);
 const rawW=(maxLon-minLon)*cos,rawH=maxLat-minLat;
-const scale=Math.min(680/rawW,540/rawH),mapW=rawW*scale,mapH=rawH*scale;
+const scale=Math.min(730/rawW,590/rawH),mapW=rawW*scale,mapH=rawH*scale;
 const offsetX=(760-mapW)/2,offsetY=(620-mapH)/2;
 const project=pt=>[offsetX+(pt[0]-minLon)*cos*scale,offsetY+(maxLat-pt[1])*scale];
 const map=document.getElementById("map"),targets=document.getElementById("targets"),placed=document.getElementById("placed"),pieces=document.getElementById("pieces");
@@ -67,9 +71,11 @@ let countries=[],done=new Set(),drag=null;
 function svgEl(tag,attrs={}){const el=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);return el}
 function inEurope(poly){
  const ring=poly[0];if(!ring||!ring.length)return false;
- let sx=0,sy=0;for(const p of ring){sx+=p[0];sy+=p[1]}
- const x=sx/ring.length,y=sy/ring.length;
- return x>=minLon-2&&x<=maxLon+2&&y>=minLat-2&&y<=maxLat+2;
+ let west=Infinity,east=-Infinity,south=Infinity,north=-Infinity;
+ for(const p of ring){west=Math.min(west,p[0]);east=Math.max(east,p[0]);south=Math.min(south,p[1]);north=Math.max(north,p[1]);}
+ // Käytetään alueiden rajoja keskipisteen sijasta: muuten esimerkiksi
+ // Venäjän suuri monikulmio ja saarivaltiot voivat pudota kokonaan pois.
+ return east>=minLon&&west<=maxLon&&north>=minLat&&south<=maxLat;
 }
 function polygonPaths(geometry){
  const polygons=geometry.type==="Polygon"?[geometry.coordinates]:geometry.coordinates;
@@ -79,7 +85,7 @@ function polygonPaths(geometry){
   return d;
  }).filter(Boolean);
 }
-function color(code){let n=0;for(const c of code)n+=c.charCodeAt(0);return palette[n%palette.length]}
+function color(code){let n=0;for(const c of code)n=(n*31+c.charCodeAt(0))>>>0;return palette[n%palette.length]}
 function shuffle(){for(let i=pieces.children.length;i>=0;i--)pieces.appendChild(pieces.children[Math.random()*i|0]||pieces.children[0])}
 function update(){document.getElementById("progress").textContent=done.size+" / "+countries.length+" maata";if(done.size===countries.length)document.getElementById("message").textContent="Hienoa! Koko Eurooppa on koottu. 🎉"}
 function boardPoint(e){const p=map.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(map.getScreenCTM().inverse())}
@@ -100,7 +106,10 @@ function endDrag(e){
  const p=boardPoint(e),c=drag.country,ghost=drag.ghost;
  let hit=null;
  for(const t of countries){for(const path of t.targetPaths){try{if(path.isPointInFill(p)){hit=t;break}}catch(_){}}if(hit)break}
- if(!hit){hit=countries.find(t=>Math.hypot(p.x-t.cx,p.y-t.cy)<16&&Math.hypot(t.bw,t.bh)<26)||null}
+ if(!hit){
+  // Pienten maiden kohdalla sallitaan hieman tavallista suurempi osumatoleranssi.
+  hit=countries.find(t=>Math.hypot(t.bw,t.bh)<34&&Math.hypot(p.x-t.cx,p.y-t.cy)<25)||null;
+ }
  if(hit&&hit.code===c.code){
   ghost.setAttribute("transform","");ghost.setAttribute("opacity","1");ghost.setAttribute("pointer-events","none");
   for(const child of [...ghost.children])child.setAttribute("class","placed");
