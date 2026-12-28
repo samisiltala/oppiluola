@@ -2837,3 +2837,21 @@ body:not(.intro-active) > .game-home-button:hover {
   #game-screen .practice-room { align-items: end; padding: 18px 14px 28px; }
   #game-screen .practice-kipina-note { display: none; }
 }
+
+#game-screen[data-practice="true"] .character-side {
+  position: fixed; z-index: 20; display: block; left: 21%; top: 39%;
+  width: 35%; margin: 0; padding: 0; pointer-events: none;
+}
+#game-screen[data-practice="true"] .character-portrait { display: none; }
+#game-screen[data-practice="true"] .speech-bubble {
+  display: block; width: 100%; max-width: 100%; padding: 10px 14px;
+  border: 0; border-radius: 0; background: transparent; color: #4a2d18;
+  box-shadow: none; text-align: center;
+}
+#game-screen[data-practice="true"] .speech-bubble[hidden] { display: none; }
+#game-screen[data-practice="true"] .speech-bubble .speaker-name { color: #895b2b; }
+#game-screen[data-practice="true"] .speech-bubble p { color: #4a2d18; font-size: clamp(.85rem, 1.15vw, 1.12rem); font-weight: 750; line-height: 1.35; }
+@media (max-width: 760px) {
+  #game-screen[data-practice="true"] .character-side { left: 4%; top: 18%; width: 45%; }
+  #game-screen[data-practice="true"] .speech-bubble p { font-size: .78rem; }
+}
