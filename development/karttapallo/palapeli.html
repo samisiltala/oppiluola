@@ -81,6 +81,7 @@ const offsetX=(760-mapW)/2,offsetY=(620-mapH)/2;
 const project=pt=>[offsetX+(pt[0]-minLon)*cos*scale,offsetY+(maxLat-pt[1])*scale];
 const map=document.getElementById("map"),targets=document.getElementById("targets"),placed=document.getElementById("placed"),pieces=document.getElementById("pieces");
 let countries=[],done=new Set(),drag=null;
+const assistedCountries=new Set(["AD","LI","LU","MC","SM","VA","MT"]);
 function svgEl(tag,attrs={}){const el=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);return el}
 function inEurope(poly){
  const ring=poly[0];if(!ring||!ring.length)return false;
@@ -105,52 +106,52 @@ function boardPoint(e){const p=map.createSVGPoint();p.x=e.clientX;p.y=e.clientY;
 function startDrag(e,country,card){
  if(done.has(country.code))return;
  e.preventDefault();
- const pt=boardPoint(e),ghost=svgEl("g",{opacity:"0.86","pointer-events":"none"});
+ const ghost=svgEl("g",{opacity:"0.9","pointer-events":"none"});
  for(const d of country.paths)ghost.appendChild(svgEl("path",{d,fill:country.fill,stroke:"#fff","stroke-width":"1.3","vector-effect":"non-scaling-stroke"}));
- placed.appendChild(ghost);drag={country,card,ghost,pointerId:e.pointerId};
- ghost.setAttribute("transform","translate("+(pt.x-country.cx)+","+(pt.y-country.cy)+")");
+ placed.appendChild(ghost);
+ const scale=assistedCountries.has(country.code)?3.4:1;
+ drag={country,card,ghost,pointerId:e.pointerId,scale};
+ moveGhost(boardPoint(e));
  document.addEventListener("pointermove",moveDrag);
  document.addEventListener("pointerup",endDrag,{once:true});
 }
-function moveDrag(e){if(!drag)return;const p=boardPoint(e);drag.ghost.setAttribute("transform","translate("+(p.x-drag.country.cx)+","+(p.y-drag.country.cy)+")")}
+function moveGhost(p){
+ const c=drag.country,k=drag.scale;
+ drag.ghost.setAttribute("transform","translate("+p.x+","+p.y+") scale("+k+") translate("+(-c.cx)+","+(-c.cy)+")");
+}
+function moveDrag(e){if(!drag)return;moveGhost(boardPoint(e))}
 function endDrag(e){
  document.removeEventListener("pointermove",moveDrag);
  if(!drag)return;
  const p=boardPoint(e),c=drag.country,ghost=drag.ghost;
- let hit=null;
- // Tarkistetaan myös pisteitä pudotuskohdan ympäriltä. Näin saarten ja
- // pienten maiden pala loksahtaa paikalleen, vaikka kursori ei osu aivan maahan.
- const radii=[0,7,14,22,30];
- for(const radius of radii){
-  const samples=radius===0?[[0,0]]:[[0,-radius],[radius,0],[0,radius],[-radius,0],[radius*.7,-radius*.7],[radius*.7,radius*.7],[-radius*.7,radius*.7],[-radius*.7,-radius*.7]];
-  for(const [dx,dy] of samples){
-   const q=map.createSVGPoint();q.x=p.x+dx;q.y=p.y+dy;
-   for(const t of countries){
-    for(const path of t.targetPaths){
-     try{if(path.isPointInFill(q)){hit=t;break}}catch(_){}
-    }
-    if(hit)break;
-   }
-   if(hit)break;
+ let correct=false;
+ const q=map.createSVGPoint();
+ const tolerance=assistedCountries.has(c.code)?42:32;
+ const samples=[[0,0],[0,-8],[8,0],[0,8],[-8,0],[0,-16],[16,0],[0,16],[-16,0],[0,-tolerance],[tolerance,0],[0,tolerance],[-tolerance,0]];
+ for(const [dx,dy] of samples){
+  q.x=p.x+dx;q.y=p.y+dy;
+  for(const path of c.targetPaths){
+   try{if(path.isPointInFill(q)){correct=true;break}}catch(_){}
   }
-  if(hit)break;
+  if(correct)break;
  }
- // Pienillä valtioilla käytetään vielä niiden varsinaisen alueen keskikohtaa.
- if(!hit){
-  hit=countries.find(t=>Math.hypot(t.bw,t.bh)<36&&Math.hypot(p.x-t.cx,p.y-t.cy)<30)||null;
- }
- if(hit&&hit.code===c.code){
-  ghost.setAttribute("transform","");ghost.setAttribute("opacity","1");ghost.setAttribute("pointer-events","none");
-  for(const child of [...ghost.children])child.setAttribute("class","placed");
-  done.add(c.code);drag.card.hidden=true;document.getElementById("message").textContent="Oikein: "+c.name+"!";update();
+ if(!correct&&assistedCountries.has(c.code)&&Math.hypot(p.x-c.cx,p.y-c.cy)<48)correct=true;
+ if(correct){
+  ghost.remove();
+  const finalGroup=svgEl("g");
+  for(const d of c.paths)finalGroup.appendChild(svgEl("path",{d,fill:c.fill,class:"placed"}));
+  placed.appendChild(finalGroup);
+  done.add(c.code);drag.card.hidden=true;
+  document.getElementById("message").textContent="Oikein: "+c.name+"!";update();
  }else{
-  ghost.remove();document.getElementById("message").textContent=hit?"Tuo on "+hit.name+". Etsi palalle oikea paikka!":"Kokeile pudottaa pala maan kohdalle kartalla.";
+  ghost.remove();
+  document.getElementById("message").textContent="Vielä vähän! Siirrä pala maan alueen päälle.";
  }
  drag=null;
 }
 function makeCard(c){
  const card=document.createElement("div");card.className="piece";card.draggable=false;
- const isTiny=c.bw<9&&c.bh<9;
+ const isTiny=assistedCountries.has(c.code)||(c.bw<9&&c.bh<9);
  if(isTiny)card.classList.add("tiny-piece");
  const pad=isTiny?2:5;
  const mini=svgEl("svg",{viewBox:[c.x-pad,c.y-pad,Math.max(c.bw,pad*2)+pad*2,Math.max(c.bh,pad*2)+pad*2].join(" ")});
@@ -170,15 +171,20 @@ async function start(){
    for(const d of paths){const path=svgEl("path",{d,class:"target"});group.appendChild(path);targetPaths.push(path)}
    targets.appendChild(group);
    const b=group.getBBox();
-   // Valitaan suurimman polygonin keskipiste tartunta- ja kohdistuspisteeksi.
-   // Tämä toimii paremmin saarivaltioissa kuin koko maan bbox-keskipiste.
-   const polygonBoxes=targetPaths.map(path=>path.getBBox());
-   const anchorBox=polygonBoxes.reduce((best,next)=>{
-    const area=next.width*next.height;
-    return !best||area>best.area?{box:next,area}:best;
-   },null).box;
-   const c={code,name:names[code],paths,fill:color(code),targetPaths,x:b.x,y:b.y,bw:b.width,bh:b.height,cx:anchorBox.x+anchorBox.width/2,cy:anchorBox.y+anchorBox.height/2};
+   // Etsi ankkuripiste varmasti suurimman maa-alueen sisältä.
+   const polygonBoxes=targetPaths.map(path=>({path,box:path.getBBox()})).sort((a,b)=>b.box.width*b.box.height-a.box.width*a.box.height);
+   const anchorItem=polygonBoxes[0],anchorBox=anchorItem.box;
+   let anchor=null;
+   const step=Math.max(0.7,Math.min(anchorBox.width,anchorBox.height)/18);
+   for(let yy=anchorBox.y+step/2;yy<anchorBox.y+anchorBox.height&&!anchor;yy+=step){
+    for(let xx=anchorBox.x+step/2;xx<anchorBox.x+anchorBox.width;xx+=step){
+     const test=map.createSVGPoint();test.x=xx;test.y=yy;
+     try{if(anchorItem.path.isPointInFill(test)){anchor={x:xx,y:yy};break}}catch(_){}
+    }
+   }
+   const c={code,name:names[code],paths,fill:color(code),targetPaths,x:b.x,y:b.y,bw:b.width,bh:b.height,cx:anchor?.x??(anchorBox.x+anchorBox.width/2),cy:anchor?.y??(anchorBox.y+anchorBox.height/2)};
    countries.push(c);
+   if(assistedCountries.has(code))targets.appendChild(svgEl("circle",{cx:c.cx,cy:c.cy,r:"7",class:"target-marker"}));
   }
   for(const c of countries)makeCard(c);
   update();document.getElementById("message").textContent="Valmiina! Raahaa jokin maapala kartalle.";
