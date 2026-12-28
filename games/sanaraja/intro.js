@@ -7,6 +7,7 @@
   const glossaryCard = document.getElementById('glossary-card');
   const glossaryWord = document.querySelector('[data-open-glossary="suomu"]');
   const startButton = document.getElementById('start-adventure');
+  const practiceButton = document.getElementById('start-practice');
   const fullscreenButtons = [
     document.getElementById('fullscreen-toggle'),
     document.getElementById('game-fullscreen-toggle')
@@ -192,6 +193,13 @@
     gameScreen.hidden = false;
     document.body.classList.remove('intro-active');
     window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+
+  practiceButton.addEventListener('click', () => {
+    if (hasSpeech()) window.speechSynthesis.cancel();
+    if (typeof window.startSanarajaPracticeMenu === 'function') {
+      window.startSanarajaPracticeMenu();
+    }
   });
 
   document.body.classList.add('intro-active');
