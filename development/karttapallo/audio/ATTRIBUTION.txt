@@ -1,13 +1,7 @@
 BACKGROUND MUSIC ATTRIBUTION
 
-Track: Peaceful relaxing piano music
-Creator: Clavier Music
-Source: https://pixabay.com/music/modern-classical-peaceful-relaxing-piano-music-271857/
-Platform: Pixabay (a Canva Germany GmbH brand)
-Audio file ID: 271857
-Downloaded: 2026-12-28
+Track filename: quietphase-meditation-instrumental-486835.mp3
+Displayed track title: Meditation Instrumental
+Creator, source URL, platform and license: Awaiting the license certificate or source details for this replacement track.
 
-License: Pixabay Content License. The license certificate supplied with this project confirms the download pursuant to the Pixabay Terms of Service:
-https://pixabay.com/service/terms/
-
-The audio is used as optional background music in the Europe jigsaw game. The supplied Pixabay license certificate is retained with the project owner's records.
+The audio is used as optional background music in the Europe jigsaw game. Do not treat the previous track's Pixabay license certificate as covering this replacement audio.
