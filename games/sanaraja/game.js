@@ -916,7 +916,17 @@ function startSanarajaPracticeMenu() {
       attempts: state.attempts,
       activeTransitionQuestion: state.activeTransitionQuestion,
       selectedTransitionOption: state.selectedTransitionOption,
-      transitionQuestionAnswered: state.transitionQuestionAnswered
+      transitionQuestionAnswered: state.transitionQuestionAnswered,
+      ui: {
+        checkHidden: $('check-button').hidden,
+        checkDisabled: $('check-button').disabled,
+        checkText: $('check-button').textContent,
+        nextHidden: $('next-button').hidden,
+        nextText: $('next-button').textContent,
+        feedbackHidden: $('feedback').hidden,
+        feedbackText: $('feedback-message').textContent,
+        feedbackMood: $('feedback').dataset.mood
+      }
     };
   }
   state.practiceMode = true;
@@ -1008,7 +1018,16 @@ function returnToPracticeRoom() {
 
 function leavePracticeForIntro() {
   if (state.adventureSnapshot) {
-    Object.assign(state, state.adventureSnapshot);
+    const snapshot = state.adventureSnapshot;
+    Object.assign(state, snapshot);
+    $('check-button').hidden = snapshot.ui.checkHidden;
+    $('check-button').disabled = snapshot.ui.checkDisabled;
+    $('check-button').textContent = snapshot.ui.checkText;
+    $('next-button').hidden = snapshot.ui.nextHidden;
+    $('next-button').textContent = snapshot.ui.nextText;
+    $('feedback').hidden = snapshot.ui.feedbackHidden;
+    $('feedback-message').textContent = snapshot.ui.feedbackText;
+    if (snapshot.ui.feedbackMood) $('feedback').dataset.mood = snapshot.ui.feedbackMood;
     state.adventureSnapshot = null;
   }
   state.practiceMode = false;
