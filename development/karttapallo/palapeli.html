@@ -61,6 +61,19 @@ button:hover{background:#e1eee3}
 const NS="http://www.w3.org/2000/svg";
 const names={CY:"Kypros",FR:"Ranska",UA:"Ukraina",BY:"Valko-Venäjä",LT:"Liettua",RU:"Venäjä",CZ:"Tšekki",DE:"Saksa",EE:"Viro",LV:"Latvia",NO:"Norja",SE:"Ruotsi",FI:"Suomi",LU:"Luxemburg",BE:"Belgia",GE:"Georgia",MK:"Pohjois-Makedonia",AL:"Albania",AZ:"Azerbaidžan",TR:"Turkki",ES:"Espanja",AM:"Armenia",DK:"Tanska",RO:"Romania",HU:"Unkari",SK:"Slovakia",PL:"Puola",IE:"Irlanti",GB:"Iso-Britannia",GR:"Kreikka",AT:"Itävalta",IT:"Italia",CH:"Sveitsi",NL:"Alankomaat",LI:"Liechtenstein",RS:"Serbia",HR:"Kroatia",SI:"Slovenia",BG:"Bulgaria",SM:"San Marino",MC:"Monaco",AD:"Andorra",ME:"Montenegro",BA:"Bosnia ja Hertsegovina",PT:"Portugali",MD:"Moldova",VA:"Vatikaani",IS:"Islanti",MT:"Malta"};
 const palette=["#ff595e","#ff924c","#ffca3a","#8ac926","#52b788","#00b4d8","#1982c4","#4267ac","#6a4c93","#c77dff","#f15bb5","#e76f51"];
+// Naapurimaiden väritystä ohjataan käsin, jotta rajanaapurit erottuvat.
+const countryColors={
+ IS:"#c77dff",NO:"#ffca3a",SE:"#8ac926",FI:"#1982c4",DK:"#ff595e",
+ IE:"#52b788",GB:"#ff924c",PT:"#00b4d8",ES:"#ffca3a",FR:"#6a4c93",
+ BE:"#ffca3a",NL:"#00b4d8",LU:"#f15bb5",DE:"#ff595e",CH:"#8ac926",
+ LI:"#00b4d8",AT:"#c77dff",IT:"#ff924c",SM:"#1982c4",VA:"#ffca3a",
+ MC:"#8ac926",AD:"#f15bb5",MT:"#00b4d8",PL:"#ffca3a",CZ:"#1982c4",
+ SK:"#f15bb5",HU:"#8ac926",SI:"#ff924c",HR:"#00b4d8",BA:"#c77dff",
+ RS:"#ffca3a",ME:"#52b788",AL:"#1982c4",MK:"#ff924c",GR:"#f15bb5",
+ BG:"#00b4d8",RO:"#6a4c93",MD:"#ff924c",UA:"#8ac926",BY:"#c77dff",
+ LT:"#ffca3a",LV:"#52b788",EE:"#ff924c",RU:"#6a4c93",TR:"#ff595e",
+ CY:"#c77dff",GE:"#ffca3a",AM:"#52b788",AZ:"#00b4d8"
+};
 const minLon=-25,maxLon=60,minLat=34,maxLat=72,midLat=53,cos=Math.cos(midLat*Math.PI/180);
 const rawW=(maxLon-minLon)*cos,rawH=maxLat-minLat;
 const scale=Math.min(730/rawW,590/rawH),mapW=rawW*scale,mapH=rawH*scale;
@@ -85,7 +98,7 @@ function polygonPaths(geometry){
   return d;
  }).filter(Boolean);
 }
-function color(code){let n=0;for(const c of code)n=(n*31+c.charCodeAt(0))>>>0;return palette[n%palette.length]}
+function color(code){if(countryColors[code])return countryColors[code];let n=0;for(const c of code)n=(n*31+c.charCodeAt(0))>>>0;return palette[n%palette.length]}
 function shuffle(){for(let i=pieces.children.length;i>=0;i--)pieces.appendChild(pieces.children[Math.random()*i|0]||pieces.children[0])}
 function update(){document.getElementById("progress").textContent=done.size+" / "+countries.length+" maata";if(done.size===countries.length)document.getElementById("message").textContent="Hienoa! Koko Eurooppa on koottu. 🎉"}
 function boardPoint(e){const p=map.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(map.getScreenCTM().inverse())}
@@ -105,10 +118,26 @@ function endDrag(e){
  if(!drag)return;
  const p=boardPoint(e),c=drag.country,ghost=drag.ghost;
  let hit=null;
- for(const t of countries){for(const path of t.targetPaths){try{if(path.isPointInFill(p)){hit=t;break}}catch(_){}}if(hit)break}
+ // Tarkistetaan myös pisteitä pudotuskohdan ympäriltä. Näin saarten ja
+ // pienten maiden pala loksahtaa paikalleen, vaikka kursori ei osu aivan maahan.
+ const radii=[0,7,14,22,30];
+ for(const radius of radii){
+  const samples=radius===0?[[0,0]]:[[0,-radius],[radius,0],[0,radius],[-radius,0],[radius*.7,-radius*.7],[radius*.7,radius*.7],[-radius*.7,radius*.7],[-radius*.7,-radius*.7]];
+  for(const [dx,dy] of samples){
+   const q=map.createSVGPoint();q.x=p.x+dx;q.y=p.y+dy;
+   for(const t of countries){
+    for(const path of t.targetPaths){
+     try{if(path.isPointInFill(q)){hit=t;break}}catch(_){}
+    }
+    if(hit)break;
+   }
+   if(hit)break;
+  }
+  if(hit)break;
+ }
+ // Pienillä valtioilla käytetään vielä niiden varsinaisen alueen keskikohtaa.
  if(!hit){
-  // Pienten maiden kohdalla sallitaan hieman tavallista suurempi osumatoleranssi.
-  hit=countries.find(t=>Math.hypot(t.bw,t.bh)<34&&Math.hypot(p.x-t.cx,p.y-t.cy)<25)||null;
+  hit=countries.find(t=>Math.hypot(t.bw,t.bh)<36&&Math.hypot(p.x-t.cx,p.y-t.cy)<30)||null;
  }
  if(hit&&hit.code===c.code){
   ghost.setAttribute("transform","");ghost.setAttribute("opacity","1");ghost.setAttribute("pointer-events","none");
@@ -121,7 +150,10 @@ function endDrag(e){
 }
 function makeCard(c){
  const card=document.createElement("div");card.className="piece";card.draggable=false;
- const mini=svgEl("svg",{viewBox:[c.x-5,c.y-5,Math.max(c.bw,8)+10,Math.max(c.bh,8)+10].join(" ")});
+ const isTiny=c.bw<9&&c.bh<9;
+ if(isTiny)card.classList.add("tiny-piece");
+ const pad=isTiny?2:5;
+ const mini=svgEl("svg",{viewBox:[c.x-pad,c.y-pad,Math.max(c.bw,pad*2)+pad*2,Math.max(c.bh,pad*2)+pad*2].join(" ")});
  for(const d of c.paths)mini.appendChild(svgEl("path",{d,fill:c.fill,stroke:"#fff","stroke-width":"2","vector-effect":"non-scaling-stroke"}));
  const label=document.createElement("span");label.textContent=c.name;card.append(mini,label);
  card.addEventListener("pointerdown",e=>startDrag(e,c,card));
@@ -137,7 +169,15 @@ async function start(){
    const group=svgEl("g"),targetPaths=[];
    for(const d of paths){const path=svgEl("path",{d,class:"target"});group.appendChild(path);targetPaths.push(path)}
    targets.appendChild(group);
-   const b=group.getBBox(),c={code,name:names[code],paths,fill:color(code),targetPaths,x:b.x,y:b.y,bw:b.width,bh:b.height,cx:b.x+b.width/2,cy:b.y+b.height/2};
+   const b=group.getBBox();
+   // Valitaan suurimman polygonin keskipiste tartunta- ja kohdistuspisteeksi.
+   // Tämä toimii paremmin saarivaltioissa kuin koko maan bbox-keskipiste.
+   const polygonBoxes=targetPaths.map(path=>path.getBBox());
+   const anchorBox=polygonBoxes.reduce((best,next)=>{
+    const area=next.width*next.height;
+    return !best||area>best.area?{box:next,area}:best;
+   },null).box;
+   const c={code,name:names[code],paths,fill:color(code),targetPaths,x:b.x,y:b.y,bw:b.width,bh:b.height,cx:anchorBox.x+anchorBox.width/2,cy:anchorBox.y+anchorBox.height/2};
    countries.push(c);
   }
   for(const c of countries)makeCard(c);
