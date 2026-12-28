@@ -196,10 +196,45 @@
     @media(max-width:600px){#directionToggle{font-size:10px;padding:5px 7px;}}
     [hidden] {display:none !important;}
 
+    /* Seikkailun valmistumisruutu ennen diplomin avaamista */
+    #adventureVictory {position:fixed;inset:0;z-index:900;display:grid;place-items:center;padding:clamp(14px,3vw,32px);background:radial-gradient(ellipse at center,#405d43ed 0%,#17251bf5 76%);}
+    #adventureVictory[hidden] {display:none !important;}
+    .victory-card {width:min(720px,94vw);padding:clamp(24px,5vw,54px);border:3px double #f1d58d;border-radius:16px;background:linear-gradient(145deg,#304d35,#1c3022);color:#fff4d6;text-align:center;box-shadow:0 20px 70px #000b,inset 0 0 35px #f4d98e18;animation:diplomaArrive .7s ease-out both;}
+    .victory-kicker {color:#f4d58c;font-size:clamp(12px,1.8vw,16px);font-weight:800;letter-spacing:.2em;}
+    .victory-title {margin:14px 0;color:#ffe08a;font-size:clamp(28px,6vw,52px);line-height:1.08;text-shadow:0 3px 12px #0008;}
+    .victory-copy {max-width:540px;margin:0 auto 24px;font-size:clamp(15px,2.2vw,20px);line-height:1.6;}
+    #openDiploma {min-width:min(360px,100%);min-height:64px;padding:15px 24px;border:2px solid #ffe6a3;border-radius:9px;color:#263a27;background:linear-gradient(#ffe49a,#d9a944);box-shadow:0 6px 0 #805b24,0 10px 24px #0006;font-size:clamp(17px,2.4vw,22px);font-weight:900;letter-spacing:.08em;}
+    #openDiploma:hover {filter:brightness(1.1);transform:translateY(-2px);}
+    
+    /* Seikkailun päätösdiplomi */
+    #diplomaScreen { position:fixed; inset:0; z-index:1000; display:grid; place-items:center; padding:clamp(12px,3vw,30px); background:radial-gradient(ellipse at center,#405d43ef 0%,#17251bf5 72%); }
+    #diplomaScreen[hidden] { display:none !important; }
+    .diploma-card { position:relative; width:min(760px,96vw); max-height:94dvh; overflow:auto; padding:clamp(18px,4vw,42px); color:#46351f; text-align:center; background:linear-gradient(135deg,#fff5d8,#ead6a7 48%,#f8ebc9); border:clamp(5px,.8vw,9px) double #98723b; outline:2px solid #f4d98e; outline-offset:-13px; box-shadow:0 24px 80px #000b,inset 0 0 35px #a77a3533; animation:diplomaArrive .9s cubic-bezier(.18,.8,.25,1) both; }
+    .diploma-card:before,.diploma-card:after { content:'✦'; position:absolute; color:#a77b36; font-size:clamp(20px,3vw,32px); top:13px; }
+    .diploma-card:before { left:17px; }.diploma-card:after { right:17px; }
+    .diploma-kicker { color:#80602d; font:700 clamp(10px,1.3vw,13px) Georgia,serif; letter-spacing:.28em; }
+    .diploma-compass { width:clamp(58px,9vw,88px); height:clamp(58px,9vw,88px); margin:8px auto 4px; display:grid; place-items:center; border:2px solid #a77b36; border-radius:50%; color:#87602b; font-size:clamp(42px,6vw,62px); line-height:1; box-shadow:0 0 0 5px #a77b3622,inset 0 0 12px #a77b3622; }
+    .diploma-title { margin:8px 0 5px; color:#4b3922; font:800 clamp(27px,5.5vw,49px) Georgia,serif; letter-spacing:.055em; text-shadow:0 1px #fff8; }
+    .diploma-rule { width:min(390px,75%); height:2px; margin:14px auto 18px; background:linear-gradient(90deg,transparent,#a77b36,transparent); }
+    .diploma-copy { max-width:570px; margin:0 auto; color:#5b482f; font:clamp(14px,2vw,19px)/1.65 Georgia,serif; }
+    .diploma-achievement { margin:16px auto 12px; color:#765522; font:italic clamp(14px,1.8vw,17px) Georgia,serif; }
+    .diploma-score { display:inline-block; margin:3px auto 15px; padding:7px 18px; border:1px solid #b18b4d; border-radius:999px; color:#6b4d20; font:700 13px Georgia,serif; background:#fff8e4a8; }
+    .diploma-footer { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:10px; color:#80633a; font:12px Georgia,serif; }
+    .diploma-seal { width:58px; height:58px; flex:0 0 58px; display:grid; place-items:center; border:3px double #f5d58b; border-radius:50%; color:#f8e7b6; background:radial-gradient(circle,#9b3429,#641f1b); box-shadow:0 2px 6px #57371c66; font-size:27px; }
+    #diplomaReturn { display:block; min-width:min(310px,90%); min-height:50px; margin:clamp(16px,3vh,26px) auto 0; padding:12px 22px; border:2px solid #f6d88c; border-radius:7px; color:#fff4d4; background:linear-gradient(#496d4a,#243f2c); box-shadow:0 5px 0 #17291c,0 8px 18px #3c2b1666; font:800 clamp(13px,1.8vw,16px) Georgia,serif; letter-spacing:.09em; }
+    #diplomaReturn:hover { filter:brightness(1.13); transform:translateY(-2px); }
+    @keyframes diplomaArrive { 0% { opacity:0; transform:translateY(35px) scale(.88) rotate(-1.5deg); } 65% { opacity:1; transform:translateY(-5px) scale(1.015) rotate(.3deg); } 100% { opacity:1; transform:translateY(0) scale(1) rotate(0); } }
+    @media(max-height:560px) { .diploma-card { padding:12px 20px; } .diploma-compass { width:44px;height:44px;font-size:32px;margin:3px auto; } .diploma-rule { margin:7px auto 9px; } .diploma-achievement { margin:8px auto; } .diploma-seal { width:42px;height:42px;flex-basis:42px;font-size:20px; } #diplomaReturn { margin-top:10px;min-height:42px; } }
+
+
     #dashboard {position:absolute; z-index:20; inset:0; display:flex; align-items:center; justify-content:center; padding:clamp(14px,3vw,34px); background:linear-gradient(180deg,#17251b35 0%,#17251b12 48%,#17251b55 100%),url('assets/metsapolku.webp') center/cover no-repeat;}
     .dash-card {width:min(820px,100%); border:0; border-radius:0; background:transparent; padding:clamp(12px,3vw,28px); box-shadow:none; text-align:center; backdrop-filter:none;}
     .dash-title {font-size:clamp(30px,5vw,54px); line-height:1.05; color:#ffe08a; margin:0 0 7px; letter-spacing:.035em; text-shadow:0 3px 12px #07150b,2px 2px #14251b;}
     .dash-sub {font-size:12px; color:#fff8df; margin-bottom:clamp(22px,5vh,48px); letter-spacing:.14em; text-shadow:0 2px 7px #07150b;}
+    .adventure-rules {max-width:650px;margin:0 auto clamp(16px,3vh,26px);padding:13px 18px;border:1px solid #f1d995;border-radius:12px;background:#17291bd9;color:#fff4d6;text-align:left;box-shadow:0 5px 18px #07150b80;}
+    .adventure-rules h3 {margin:0 0 7px;color:#ffe08a;font-size:clamp(14px,1.8vw,18px);letter-spacing:.09em;text-align:center;}
+    .adventure-rules p {margin:5px 0;font-size:clamp(12px,1.5vw,15px);line-height:1.45;}
+    .adventure-rules strong {color:#ffe08a;}
     .mode-grid {display:grid;grid-template-columns:repeat(2,minmax(190px,260px));justify-content:center;gap:clamp(12px,2.4vw,28px);}
     .mode-card {min-height:132px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:18px 16px;border:1px solid #fff0c9b8;border-radius:20px;background:#e8c86be8;color:#263c2a;text-align:center;box-shadow:0 9px 24px #07150b70,inset 0 1px 0 #fff8;backdrop-filter:blur(3px);transition:transform .18s,filter .18s,box-shadow .18s;}
     .mode-card:nth-child(2){background:#d8e9d2e8;border-color:#f1ffe2c9;color:#203b29;}
@@ -246,6 +281,7 @@
         <button id="editorToggle" type="button">Opettajalle</button>
         <button id="directionToggle" type="button" hidden>Vaihda tehtävää</button>
         <button id="homeToggle" type="button">Valikko</button>
+        <button id="compassHome" type="button" title="Takaisin Vanhaan kompassiin" aria-label="Takaisin Vanhaan kompassiin">⌂ Kompassi</button>
         <button id="zoomOut" type="button" title="Loitonna" aria-label="Loitonna">−</button>
         <span id="zoomReadout">100 %</span><button id="zoomIn" type="button" title="Lähennä" aria-label="Lähennä">+</button>
         <button id="resetView" type="button" title="Palauta näkymä" aria-label="Palauta näkymä">↺</button>
@@ -258,12 +294,18 @@
       <section id="dashboard">
         <div class="dash-card">
           <h2 class="dash-title">KARTTASALAPOLIISI</h2>
-          <div class="dash-sub">KAKSI TAPAA TUTKIA METSÄÄ</div>
+          <section id="adventureRules" class="adventure-rules" hidden aria-label="Seikkailun säännöt">
+            <h3>SEIKKAILUN SÄÄNNÖT</h3>
+            <p>Seikkailussa on kaksi erilaista karttamerkkitehtävää.</p>
+            <p>Kummassakin tehtävässä pitää tehdä <strong>20 onnistunutta löytöä</strong>.</p>
+            <p>Käytössäsi on kolme elämää. Väärä vastaus vie yhden elämän.</p>
+            <p>Jos elämät loppuvat, voit yrittää tehtäväosuutta uudelleen tai jatkaa seuraavaan.</p>
+            <p>Kun olet suorittanut molemmat tehtävät, saat suunnistajan diplomin!</p>
+          </section>
           <div class="mode-grid">
             <button class="mode-card" id="startNormal" type="button"><strong>01 · KARTASTA MERKKIIN</strong><small>Etsi kartalta oikea kohde.</small><span class="start">▶ ALOITA PELI</span></button>
             <button class="mode-card" id="startReverse" type="button"><strong>02 · MERKISTÄ KARTTAAN</strong><small>Tunnista merkki ja löydä se kartalta.</small><span class="start">▶ ALOITA PELI</span></button>
           </div>
-          <div style="margin-top:20px;color:#d8e5ce;font-size:11px">♥ 3 ELÄMÄÄ　✦ KERÄÄ PISTEITÄ　◆ LÖYDÄ NOPEASTI</div>
         </div>
       </section>
       <section id="taskPanel" aria-live="polite">
@@ -306,7 +348,7 @@
           <div id="question"></div>
           <div id="answers"></div>
           <div id="feedback" role="status" aria-live="polite"></div>
-          <button id="nextQuestion" type="button">Seuraava tehtävä</button>
+          <button id="nextQuestion" type="button">Seuraava tehtävä</button><div id="adventureEndControls" hidden style="display:grid;gap:7px;"><button id="adventureExit" type="button">Jatka seuraavaan</button></div>
         </div>
         <div id="targetCount">Tallennettuja kohteita: 0 / 10</div>
       </section>
@@ -314,8 +356,41 @@
     </main>
   </div>
 
+  <section id="adventureVictory" hidden aria-labelledby="victoryTitle" role="dialog" aria-modal="true">
+    <div class="victory-card">
+      <div class="victory-kicker">VANHAN KOMPASSIN SEIKKAILU</div>
+      <h2 class="victory-title" id="victoryTitle">SEIKKAILU SUORITETTU!</h2>
+      <p class="victory-copy">Hienoa! Olet tehnyt 20 onnistunutta löytöä molemmissa karttamerkkitehtävissä. Olet ansainnut suunnistajan diplomin!</p>
+      <button id="openDiploma" type="button">AVAA DIPLOMI</button>
+    </div>
+  </section>
+
+  <section id="diplomaScreen" hidden aria-labelledby="diplomaTitle" role="dialog" aria-modal="true">
+    <div class="diploma-card">
+      <div class="diploma-kicker">VANHAN KOMPASSIN SEIKKAILU</div>
+      <div class="diploma-compass" aria-hidden="true">⌖</div>
+      <h2 class="diploma-title" id="diplomaTitle">SUUNNISTAJAN DIPLOMI</h2>
+      <div class="diploma-rule"></div>
+      <p class="diploma-copy">Tällä todistetaan, että diplomin haltija on suorittanut Vanhan kompassin suunnistusseikkailun ja osoittanut taitonsa kartanlukijana, karttamerkkien tunnistajana sekä suunnistajana.</p>
+      <p class="diploma-achievement">Rohkeasti matkaan – kartta näyttää tien!</p>
+      <div class="diploma-score" id="diplomaScore">SEIKKAILUN TULOS · 0 PISTETTÄ</div>
+      <div class="diploma-footer"><span id="diplomaDate"></span><span class="diploma-seal" aria-hidden="true">★</span><span>VANHA KOMPASSI</span></div>
+      <button id="diplomaReturn" type="button">TAKAISIN OPPILUOLAAN</button>
+    </div>
+  </section>
+
+  <script src="../../games/vanha-kompassi/adventure.js?v=2"></script>
   <script>
     (() => {
+      const adventureState = window.VanhaKompassiAdventure?.getState?.();
+      const isAdventure = new URLSearchParams(window.location.search).get('seikkailu') === '1' || adventureState?.active === true;
+      document.getElementById('adventureRules').hidden = !isAdventure;
+      let adventureCompleted = false;
+      let adventureDirections = { normal: false, reverse: false };
+      let adventureTotalScore = 0;
+      let adventureInitialized = false;
+      let adventureSecondDirection = null;
+      let adventureFinishedDirection = null;
       const viewport = document.getElementById('viewport');
       const image = document.getElementById('mapImage');
       const readout = document.getElementById('zoomReadout');
@@ -384,7 +459,7 @@
         document.getElementById('editorToggle').textContent = editorMode ? 'Sulje opettajan työkalut' : 'Opettajalle';
         document.getElementById('dashboard').hidden = mode !== 'home';
         document.getElementById('homeToggle').hidden = mode === 'home';
-        document.getElementById('directionToggle').hidden = mode !== 'play';
+        document.getElementById('directionToggle').hidden = mode !== 'play' || isAdventure;
         document.getElementById('directionToggle').textContent = reverseMode ? 'Vaihda: etsi selitys' : 'Vaihda: etsi karttamerkki';
         document.getElementById('gameHud').hidden = mode !== 'play';
         editorControls.hidden = !editorMode;
@@ -395,7 +470,15 @@
             ? 'Tutki karttaa rauhassa. Voit zoomata hiiren rullalla tai +/−-painikkeilla ja liikuttaa karttaa vetämällä. Valitse sitten oikea vastaus.'
             : 'Valitse Pelaa ja lähde tutkimaan suunnistuskarttaa! Voit zoomata hiiren rullalla tai +/−-painikkeilla ja liikuttaa karttaa vetämällä.';
         document.getElementById('scoreLine').hidden = mode !== 'play';
-        if (mode === 'play') { score = 0; streak = 0; lives = 3; questionsDone = 0; gameOver = false; updateHud(); document.getElementById('bonusBig').textContent = '—'; }
+        if (mode === 'play') {
+          score = 0; streak = 0; lives = 3; questionsDone = 0; gameOver = false;
+          if (isAdventure && !adventureInitialized) {
+            adventureDirections = { normal: false, reverse: false };
+            adventureTotalScore = 0;
+            adventureInitialized = true;
+          }
+          updateHud(); document.getElementById('bonusBig').textContent = '—';
+        }
         pendingPoint = null;
         saveTarget.disabled = true;
         if (mode === 'play') askQuestion();
@@ -495,13 +578,99 @@
       }
       function finishGame() {
         gameOver = true;
+        const roundPassed = lives > 0 && questionsDone >= 20;
+        const answers = document.getElementById('answers');
+        const feedback = document.getElementById('feedback');
+        const next = document.getElementById('nextQuestion');
+        answers.innerHTML = '';
+
+        if (isAdventure) {
+          const finishedDirection = reverseMode ? 'reverse' : 'normal';
+          adventureFinishedDirection = finishedDirection;
+          if (roundPassed) {
+            if (!adventureDirections[finishedDirection]) adventureTotalScore += score;
+            adventureDirections[finishedDirection] = true;
+            adventureCompleted = adventureDirections.normal && adventureDirections.reverse;
+
+            if (adventureCompleted) {
+              if (window.VanhaKompassiAdventure) {
+                window.VanhaKompassiAdventure.complete('karttasalapoliisi');
+                window.VanhaKompassiAdventure.setStage('complete');
+              }
+              document.getElementById('question').textContent = 'MOLEMMAT TEHTÄVÄSUUNNAT SUORITETTU!';
+              feedback.textContent = '';
+              next.hidden = true;
+              document.getElementById('adventureEndControls').hidden = true;
+              document.getElementById('adventureExit').hidden = true;
+              document.getElementById('adventureVictory').hidden = false;
+              document.getElementById('openDiploma').focus();
+              celebrate();
+              return;
+            }
+          }
+
+          const isSecondRound = adventureSecondDirection !== null;
+          document.getElementById('question').textContent = roundPassed
+            ? (isSecondRound ? 'TOINEN OSUUS SUORITETTU!' : 'ENSIMMÄINEN OSUUS SUORITETTU!')
+            : 'YRITYS PÄÄTTYI';
+          feedback.textContent = roundPassed
+            ? (isSecondRound
+                ? 'Hienoa! Toinen tehtäväosuus on valmis. Voit vielä yrittää uudelleen tai päättää seikkailun.'
+                : 'Hienoa! Ensimmäinen osuus on valmis. Voit yrittää sitä uudelleen tai jatkaa seuraavaan tehtävään.')
+            : (isSecondRound
+                ? 'Elämät loppuivat. Voit yrittää tätä osuutta uudelleen tai päättää seikkailun.'
+                : 'Elämät loppuivat. Voit yrittää tätä osuutta uudelleen tai jatkaa seuraavaan tehtävään.');
+          next.textContent = 'YRITÄ UUDELLEEN';
+          next.disabled = false;
+          next.hidden = false;
+          const exit = document.getElementById('adventureExit');
+          exit.hidden = false;
+          exit.textContent = isSecondRound ? 'PÄÄTÄ SEIKKAILU' : 'JATKA SEURAAVAAN';
+          document.getElementById('adventureEndControls').hidden = false;
+          celebrate();
+          return;
+        }
+
         document.getElementById('question').textContent = lives <= 0 ? 'Elämät loppuivat!' : 'Kaikki 20 tehtävää suoritettu!';
-        document.getElementById('answers').innerHTML = '';
-        document.getElementById('feedback').textContent = `Kierroksen tulos: ${score} pistettä · Oikeita vastauksia ${questionsDone - (3-lives)} / ${questionsDone}`;
-        document.getElementById('nextQuestion').textContent = 'Pelaa uudelleen';
-        document.getElementById('nextQuestion').disabled = false;
-        document.getElementById('nextQuestion').hidden = false;
+        feedback.textContent = `Kierroksen tulos: ${score} pistettä · Oikeita vastauksia ${questionsDone - (3-lives)} / ${questionsDone}`;
+        next.textContent = 'Pelaa uudelleen';
+        next.disabled = false;
+        next.hidden = false;
         celebrate();
+      }
+
+      function playDiplomaFanfare() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          audioContext ||= new AudioCtx();
+          if (audioContext.state === 'suspended') audioContext.resume();
+          const now = audioContext.currentTime;
+          const notes = [
+            [523.25, 0, .28], [659.25, .22, .28], [783.99, .44, .32],
+            [1046.5, .72, .52], [783.99, 1.12, .22], [1046.5, 1.34, .68],
+            [1318.5, 1.92, .85]
+          ];
+          notes.forEach(([frequency, offset, duration], index) => {
+            const osc = audioContext.createOscillator();
+            const gain = audioContext.createGain();
+            osc.type = index > 3 ? 'triangle' : 'sine';
+            osc.frequency.setValueAtTime(frequency, now + offset);
+            gain.gain.setValueAtTime(.0001, now + offset);
+            gain.gain.exponentialRampToValueAtTime(index > 3 ? .12 : .085, now + offset + .025);
+            gain.gain.setValueAtTime(index > 3 ? .12 : .085, now + offset + duration * .55);
+            gain.gain.exponentialRampToValueAtTime(.0001, now + offset + duration);
+            osc.connect(gain); gain.connect(audioContext.destination);
+            osc.start(now + offset); osc.stop(now + offset + duration + .03);
+          });
+        } catch (_) {}
+      }
+      function showDiploma() {
+        document.getElementById('diplomaScore').textContent = 'SEIKKAILUN TULOS · ' + adventureTotalScore + ' PISTETTÄ';
+        document.getElementById('diplomaDate').textContent = new Intl.DateTimeFormat('fi-FI', { dateStyle: 'long' }).format(new Date());
+        document.getElementById('diplomaScreen').hidden = false;
+        document.getElementById('diplomaReturn').focus();
+        playDiplomaFanfare();
       }
       function playBonusDing() {
         try {
@@ -712,6 +881,14 @@
       viewport.addEventListener('pointercancel', endPointer);
       document.getElementById('editorToggle').addEventListener('click', () => setMode(editorMode ? 'home' : 'edit'));
       document.getElementById('homeToggle').addEventListener('click', () => setMode('home'));
+      document.getElementById('compassHome').addEventListener('click', () => {
+        if (isAdventure && adventureCompleted) {
+          window.VanhaKompassiAdventure?.end();
+          window.location.href = '../../games/vanha-kompassi/?seikkailu=valmis';
+          return;
+        }
+        window.location.href = '../../games/vanha-kompassi/';
+      });
       // Fullscreen is requested directly from the player's click, as browsers require a user gesture.
       async function enterGameFullscreen() {
         const root = document.querySelector('.app');
@@ -745,6 +922,55 @@
         }
       });
       document.getElementById('undoTarget').addEventListener('click', () => { targets.pop(); persistTargets(); });
+      document.getElementById('exportTargets').addEventListener('click', () => {
+        const backup = {
+          format: 'karttasalapoliisi-targets',
+          version: 1,
+          targets
+        };
+        const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'karttasalapoliisi-pisteet.json';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+        panelText.textContent = `Varmuuskopio ladattu. Mukana on ${targets.length} karttakohdetta.`;
+      });
+      const importTargetsFile = document.getElementById('importTargetsFile');
+      document.getElementById('importTargets').addEventListener('click', () => importTargetsFile.click());
+      importTargetsFile.addEventListener('change', async () => {
+        const file = importTargetsFile.files && importTargetsFile.files[0];
+        if (!file) return;
+        try {
+          const data = JSON.parse(await file.text());
+          const imported = Array.isArray(data) ? data : data.targets;
+          if (!Array.isArray(imported) || imported.length > 10 ||
+              imported.some(point => !point || !Number.isFinite(point.x) ||
+                !Number.isFinite(point.y) || !categories.includes(point.category))) {
+            throw new Error('Tiedoston pisteet eivät ole kelvollisia tähän peliin.');
+          }
+          if (!confirm(`Tuodaanko ${imported.length} kohdetta? Nykyiset ${targets.length} kohdetta korvataan tällä laitteella.`)) return;
+          const previous = targets;
+          targets = imported.map(point => ({ x: point.x, y: point.y, category: point.category }));
+          try {
+            localStorage.setItem('karttasalapoliisiTargets', JSON.stringify(targets));
+          } catch (error) {
+            targets = previous;
+            throw error;
+          }
+          pendingPoint = null;
+          saveTarget.disabled = true;
+          renderTargets();
+          panelText.textContent = `Tuonti onnistui: ${targets.length} karttakohdetta on nyt tallennettu tähän selaimeen.`;
+        } catch (error) {
+          panelText.textContent = `Tuonti epäonnistui: ${error.message}`;
+        } finally {
+          importTargetsFile.value = '';
+        }
+      });
       document.getElementById('nextQuestion').addEventListener('click', () => { if (gameOver) { document.getElementById('nextQuestion').textContent='Seuraava tehtävä'; document.getElementById('nextQuestion').disabled=false; setMode('play'); } else askQuestion(); });
       document.getElementById('directionToggle').addEventListener('click', () => { reverseMode = !reverseMode; document.getElementById('directionToggle').textContent = reverseMode ? 'Vaihda: etsi selitys' : 'Vaihda: etsi karttamerkki'; askQuestion(); });
       renderTargets();
