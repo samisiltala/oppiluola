@@ -20,6 +20,9 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:12px;padding:0 1
 .piece span{font-size:12px;color:#243443}
 .piece:focus-visible{outline:3px solid #243443;outline-offset:2px}
 .placed{stroke:#fff;stroke-width:1.1;vector-effect:non-scaling-stroke;pointer-events:none}
+.target-marker{display:none;fill:#ffd43b;stroke:#fff;stroke-width:2.5;vector-effect:non-scaling-stroke;pointer-events:none}
+.target-marker.active{display:block;animation:targetPulse .75s ease-in-out infinite alternate}
+@keyframes targetPulse{from{opacity:.35;r:5}to{opacity:1;r:11}}
 #tray{background:#fffdf8;border:1px solid #ddd5c5;border-radius:16px;padding:12px;overflow:auto;min-width:0}
 .tray-head{position:sticky;top:-12px;background:#fffdf8;padding:2px 0 10px;z-index:2}
 .tray-head strong{font-size:17px}.tray-head small{display:block;color:var(--muted);margin-top:3px}
@@ -109,8 +112,11 @@ function startDrag(e,country,card){
  const ghost=svgEl("g",{opacity:"0.9","pointer-events":"none"});
  for(const d of country.paths)ghost.appendChild(svgEl("path",{d,fill:country.fill,stroke:"#fff","stroke-width":"1.3","vector-effect":"non-scaling-stroke"}));
  placed.appendChild(ghost);
- const scale=assistedCountries.has(country.code)?3.4:1;
- drag={country,card,ghost,pointerId:e.pointerId,scale};
+ const isTiny=assistedCountries.has(country.code)||(country.bw<9&&country.bh<9);
+ const scale=isTiny?4.8:1;
+ const marker=map.querySelector(`.target-marker[data-code="${country.code}"]`);
+ if(marker)marker.classList.add("active");
+ drag={country,card,ghost,pointerId:e.pointerId,scale,marker};
  moveGhost(boardPoint(e));
  document.addEventListener("pointermove",moveDrag);
  document.addEventListener("pointerup",endDrag,{once:true});
@@ -123,7 +129,8 @@ function moveDrag(e){if(!drag)return;moveGhost(boardPoint(e))}
 function endDrag(e){
  document.removeEventListener("pointermove",moveDrag);
  if(!drag)return;
- const p=boardPoint(e),c=drag.country,ghost=drag.ghost;
+ const p=boardPoint(e),c=drag.country,ghost=drag.ghost,marker=drag.marker;
+ if(marker)marker.classList.remove("active");
  let correct=false;
  const q=map.createSVGPoint();
  const tolerance=assistedCountries.has(c.code)?42:32;
@@ -185,7 +192,7 @@ async function start(){
    }
    const c={code,name:names[code],paths,fill:color(code),targetPaths,x:b.x,y:b.y,bw:b.width,bh:b.height,cx:anchor?.x??(anchorBox.x+anchorBox.width/2),cy:anchor?.y??(anchorBox.y+anchorBox.height/2)};
    countries.push(c);
-   if(assistedCountries.has(code))targets.appendChild(svgEl("circle",{cx:c.cx,cy:c.cy,r:"7",class:"target-marker"}));
+   if(assistedCountries.has(code))targets.appendChild(svgEl("circle",{cx:c.cx,cy:c.cy,r:"7",class:"target-marker","data-code":code}));
   }
   for(const c of countries)makeCard(c);
   update();document.getElementById("message").textContent="Valmiina! Raahaa jokin maapala kartalle.";
