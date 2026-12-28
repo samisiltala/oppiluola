@@ -58,9 +58,24 @@ button:hover{background:#fff176}
 #result-score{font-size:clamp(48px,8vw,72px);font-weight:900;margin:8px 0}
 #result-detail{color:#c0c6ce;line-height:1.5;margin-bottom:20px}
 @media(max-width:600px){#hud{grid-template-columns:1fr 1fr;row-gap:8px}#question-wrap{grid-column:1/-1;grid-row:1}#progress{grid-column:1;grid-row:2}#stats{grid-column:2;grid-row:2}}
+
+/* Paluu Karttapallon etusivulle */
+.karttapallo-home{position:fixed;left:16px;bottom:16px;z-index:30;width:44px;height:44px;display:grid;place-items:center;border:1px solid #d6ad55;border-radius:50%;background:rgba(0,0,0,.88);color:#f5d58b;text-decoration:none;box-shadow:0 2px 12px #0009;transition:transform .2s ease,background .2s ease,box-shadow .2s ease}
+.karttapallo-home:hover{background:#21180f;transform:scale(1.09);box-shadow:0 0 15px #d6ad5577}
+.karttapallo-home svg{width:22px;height:22px;display:block}
+.karttapallo-home:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
 </style>
 </head>
 <body>
+
+<a class="karttapallo-home" href="index.html" aria-label="Takaisin Karttapalloon" title="Takaisin Karttapalloon">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M3 10.8 12 3l9 7.8"/>
+  <path d="M5.5 9.5V21h13V9.5M9.5 21v-7h5v7"/>
+ </svg>
+</a>
+
 <div id="game">
  <svg id="map" viewBox="0 0 760 620" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Euroopan kartta. Valitse pyydetty maa napsauttamalla sitä.">
   <rect width="760" height="620" fill="#000"/>
