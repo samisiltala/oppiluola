@@ -1719,8 +1719,8 @@ body:not(.intro-active) {
 #game-screen .character-portrait {
   flex: 0 0 auto;
   display: block;
-  width: clamp(108px, 12.5vw, 166px);
-  height: clamp(108px, 12.5vw, 166px);
+  width: clamp(150px, 16vw, 220px);
+  height: clamp(150px, 16vw, 220px);
   margin: 0;
   object-fit: cover;
   object-position: 52% 32%;
@@ -1733,9 +1733,9 @@ body:not(.intro-active) {
 }
 #game-screen .speech-bubble {
   position: relative;
-  flex: 0 1 380px;
-  width: min(380px, calc(100vw - 210px));
-  max-width: 380px;
+  flex: 0 1 440px;
+  width: min(440px, calc(100vw - 250px));
+  max-width: 440px;
   margin: 0 0 18px;
   padding: 14px 19px 15px;
   border: 1px solid rgba(226, 205, 157, .92);
@@ -1763,7 +1763,7 @@ body:not(.intro-active) {
   margin: 0;
   color: #263b32;
   font-family: ui-rounded, "Trebuchet MS", system-ui, sans-serif;
-  font-size: clamp(1rem, 1.35vw, 1.18rem);
+  font-size: clamp(1.15rem, 1.55vw, 1.35rem);
   font-weight: 750;
   letter-spacing: -.018em;
   line-height: 1.34;
@@ -1807,8 +1807,8 @@ body:not(.intro-active) {
     margin-bottom: 12px;
   }
   #game-screen .character-portrait {
-    width: 100px;
-    height: 100px;
+    width: 128px;
+    height: 128px;
   }
 }
 
@@ -1845,12 +1845,12 @@ body:not(.intro-active) {
     max-width: calc(100vw - 20px);
   }
   #game-screen .character-portrait {
-    width: 82px;
-    height: 82px;
+    width: 98px;
+    height: 98px;
   }
   #game-screen .speech-bubble {
     flex-basis: auto;
-    width: min(260px, calc(100vw - 112px));
+    width: min(290px, calc(100vw - 132px));
     margin-bottom: 8px;
     padding: 10px 13px;
   }
@@ -1860,7 +1860,7 @@ body:not(.intro-active) {
     width: 12px;
     height: 12px;
   }
-  #game-screen .speech-bubble p { font-size: .9rem; }
+  #game-screen .speech-bubble p { font-size: 1.02rem; line-height: 1.38; }
   #game-screen .game-actions .button-primary {
     width: 100%;
     min-width: 0;
