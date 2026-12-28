@@ -901,7 +901,26 @@ function updateHeader() {
 }
 
 function startSanarajaPracticeMenu() {
+  if (!state.practiceMode) {
+    state.adventureSnapshot = {
+      score: state.score,
+      levelIndex: state.levelIndex,
+      levelTasks: state.levelTasks,
+      taskIndex: state.taskIndex,
+      solvedInLevel: state.solvedInLevel,
+      completed: state.completed,
+      boundaries: state.boundaries,
+      lockedBoundaries: state.lockedBoundaries,
+      feedbackGroups: state.feedbackGroups,
+      checked: state.checked,
+      attempts: state.attempts,
+      activeTransitionQuestion: state.activeTransitionQuestion,
+      selectedTransitionOption: state.selectedTransitionOption,
+      transitionQuestionAnswered: state.transitionQuestionAnswered
+    };
+  }
   state.practiceMode = true;
+  $('game-screen').dataset.practice = 'true';
   state.practiceWordCount = Number($('practice-difficulty').value) + 3;
   state.practicePool = state.allTasks.filter(task =>
     state.practiceWordCount === 9 ? task.sanat.length >= 9 : task.sanat.length === state.practiceWordCount
@@ -953,15 +972,8 @@ function beginPractice() {
     return;
   }
 
-  state.adventureSnapshot = {
-    score: state.score,
-    levelIndex: state.levelIndex,
-    levelTasks: state.levelTasks,
-    taskIndex: state.taskIndex,
-    solvedInLevel: state.solvedInLevel,
-    completed: state.completed
-  };
   state.practiceMode = true;
+  $('game-screen').dataset.practice = 'true';
   state.practicePool = pool;
   state.levelTasks = shuffle(pool.map(task => ({ ...task, id: `practice-${task.id}` })));
   state.taskIndex = 0;
@@ -995,7 +1007,16 @@ function returnToPracticeRoom() {
 }
 
 function leavePracticeForIntro() {
+  if (state.adventureSnapshot) {
+    Object.assign(state, state.adventureSnapshot);
+    state.adventureSnapshot = null;
+  }
   state.practiceMode = false;
+  $('game-screen').removeAttribute('data-practice');
+  $('progress-gems').hidden = false;
+  updateScoreDisplay();
+  updateHeader();
+  renderSentence();
   $('practice-room').hidden = true;
   $('game-screen').hidden = true;
   $('intro-screen').hidden = false;
