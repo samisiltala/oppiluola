@@ -56,7 +56,7 @@ button:hover{background:#e1eee3}
  <section class="board">
   <svg id="map" viewBox="0 0 760 620" role="application" aria-label="Euroopan karttapalapelin pelilauta">
    <rect width="760" height="620" fill="#dce9ed"/>
-   <g id="targets"></g><g id="placed"></g>
+   <g id="targets"></g><g id="placed"></g><g id="markers"></g>
   </svg>
  </section>
  <aside id="tray">
@@ -90,7 +90,7 @@ const rawW=(maxLon-minLon)*cos,rawH=maxLat-minLat;
 const scale=Math.min(730/rawW,590/rawH),mapW=rawW*scale,mapH=rawH*scale;
 const offsetX=(760-mapW)/2,offsetY=(620-mapH)/2;
 const project=pt=>[offsetX+(pt[0]-minLon)*cos*scale,offsetY+(maxLat-pt[1])*scale];
-const map=document.getElementById("map"),targets=document.getElementById("targets"),placed=document.getElementById("placed"),pieces=document.getElementById("pieces");
+const map=document.getElementById("map"),targets=document.getElementById("targets"),placed=document.getElementById("placed"),markers=document.getElementById("markers"),pieces=document.getElementById("pieces");
 let countries=[],done=new Set(),drag=null;
 let mode="training",startedAt=null,timerInterval=null,soundOn=true,audioContext=null;
 const assistedCountries=new Set(["AD","LI","LU","MC","SM","VA","MT"]);
@@ -231,7 +231,7 @@ async function start(){
    }
    const c={code,name:names[code],paths,fill:color(code),targetPaths,x:b.x,y:b.y,bw:b.width,bh:b.height,cx:anchor?.x??(anchorBox.x+anchorBox.width/2),cy:anchor?.y??(anchorBox.y+anchorBox.height/2)};
    countries.push(c);
-   if(assistedCountries.has(code))targets.appendChild(svgEl("circle",{cx:c.cx,cy:c.cy,r:"7",class:"target-marker","data-code":code}));
+   if(assistedCountries.has(code))markers.appendChild(svgEl("circle",{cx:c.cx,cy:c.cy,r:"7",class:"target-marker","data-code":code}));
   }
   for(const c of countries)makeCard(c);
   update();document.getElementById("message").textContent="Valmiina! Raahaa jokin maapala kartalle.";
