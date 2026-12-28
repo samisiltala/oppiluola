@@ -33,6 +33,12 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:12px;padding:0 1
 .piece span{font-size:12px;font-weight:650;text-align:center;line-height:1.2}
 .piece[hidden]{display:none}
 #message{font-size:14px;color:var(--muted);padding:10px 2px 0;min-height:42px}
+.modebar{display:flex;gap:7px;margin:0 0 10px;flex-wrap:wrap}
+.modebar button{flex:1;padding:8px 7px;font-size:13px}
+.modebar button.active{background:#315f49;color:#fff;border-color:#315f49}
+.game-info{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px;font-size:14px;color:var(--muted)}
+#timer{font-size:19px;font-weight:750;color:var(--ink);font-variant-numeric:tabular-nums}
+#sound{padding:6px 9px;font-size:12px}
 .actions{display:flex;gap:8px;margin-top:8px}
 button{border:1px solid #b9c8bd;background:#edf3ed;color:#284b39;border-radius:9px;padding:9px 12px;font:inherit;font-weight:650;cursor:pointer}
 button:hover{background:#e1eee3}
@@ -55,6 +61,8 @@ button:hover{background:#e1eee3}
  </section>
  <aside id="tray">
   <div class="tray-head"><strong>Maapalat</strong><small>Valitse pala ja raahaa se kartalle. Oikein sijoitettu pala lukittuu.</small></div>
+  <div class="modebar"><button id="training" class="active" type="button">Harjoittele</button><button id="game" type="button">Pelaa aikaa vastaan</button></div>
+  <div class="game-info"><span id="mode-label">Harjoittelumoodi</span><span id="timer" hidden>00:00</span><button id="sound" type="button" aria-pressed="true">🔊 Ääni</button></div>
   <div id="pieces"></div>
   <div id="message" aria-live="polite">Aloita raahaamalla jokin maa kartalle.</div>
   <div class="actions"><button id="shuffle" type="button">Sekoita palat</button><button id="reset" type="button">Aloita alusta</button></div>
@@ -84,6 +92,7 @@ const offsetX=(760-mapW)/2,offsetY=(620-mapH)/2;
 const project=pt=>[offsetX+(pt[0]-minLon)*cos*scale,offsetY+(maxLat-pt[1])*scale];
 const map=document.getElementById("map"),targets=document.getElementById("targets"),placed=document.getElementById("placed"),pieces=document.getElementById("pieces");
 let countries=[],done=new Set(),drag=null;
+let mode="training",startedAt=null,timerInterval=null,soundOn=true,audioContext=null;
 const assistedCountries=new Set(["AD","LI","LU","MC","SM","VA","MT"]);
 function svgEl(tag,attrs={}){const el=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);return el}
 function inEurope(poly){
@@ -104,11 +113,35 @@ function polygonPaths(geometry){
 }
 function color(code){if(countryColors[code])return countryColors[code];let n=0;for(const c of code)n=(n*31+c.charCodeAt(0))>>>0;return palette[n%palette.length]}
 function shuffle(){for(let i=pieces.children.length;i>=0;i--)pieces.appendChild(pieces.children[Math.random()*i|0]||pieces.children[0])}
-function update(){document.getElementById("progress").textContent=done.size+" / "+countries.length+" maata";if(done.size===countries.length)document.getElementById("message").textContent="Hienoa! Koko Eurooppa on koottu. 🎉"}
+function formatTime(ms){const sec=Math.floor(ms/1000),m=String(Math.floor(sec/60)).padStart(2,"0"),s=String(sec%60).padStart(2,"0");return m+":"+s}
+function updateTimer(){if(startedAt!==null)document.getElementById("timer").textContent=formatTime(Date.now()-startedAt)}
+function beginTimer(){if(mode!=="game"||startedAt!==null)return;startedAt=Date.now();updateTimer();timerInterval=setInterval(updateTimer,250)}
+function stopTimer(){if(timerInterval!==null)clearInterval(timerInterval);timerInterval=null;updateTimer()}
+function playChime(){
+ if(!soundOn)return;
+ try{
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx)return;
+  if(!audioContext)audioContext=new AudioCtx();
+  if(audioContext.state==="suspended")audioContext.resume();
+  const now=audioContext.currentTime,osc=audioContext.createOscillator(),gain=audioContext.createGain();
+  osc.type="sine";osc.frequency.setValueAtTime(740,now);osc.frequency.exponentialRampToValueAtTime(1100,now+0.12);
+  gain.gain.setValueAtTime(0.0001,now);gain.gain.exponentialRampToValueAtTime(0.12,now+0.015);gain.gain.exponentialRampToValueAtTime(0.0001,now+0.32);
+  osc.connect(gain);gain.connect(audioContext.destination);osc.start(now);osc.stop(now+0.34);
+ }catch(_){}
+}
+function update(){document.getElementById("progress").textContent=done.size+" / "+countries.length+" maata";if(done.size===countries.length){document.getElementById("message").textContent=mode==="game"?"Eurooppa koottu ajassa "+formatTime(Date.now()-startedAt)+"! 🎉":"Hienoa! Koko Eurooppa on koottu. 🎉";if(mode==="game")stopTimer()}}
+function setMode(next){
+ mode=next;done.clear();placed.replaceChildren();for(const card of pieces.children)card.hidden=false;
+ startedAt=null;stopTimer();document.getElementById("timer").hidden=mode!=="game";document.getElementById("timer").textContent="00:00";
+ document.getElementById("mode-label").textContent=mode==="training"?"Harjoittelumoodi":"Aikakisa";
+ document.getElementById("training").classList.toggle("active",mode==="training");document.getElementById("game").classList.toggle("active",mode==="game");
+ shuffle();update();document.getElementById("message").textContent=mode==="training"?"Rauhallisesti omaan tahtiin – harjoittele maiden sijainteja.":"Aika alkaa, kun siirrät ensimmäistä maata. Onnea kisaan!";
+}
 function boardPoint(e){const p=map.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(map.getScreenCTM().inverse())}
 function startDrag(e,country,card){
  if(done.has(country.code))return;
  e.preventDefault();
+ beginTimer();
  const ghost=svgEl("g",{opacity:"0.9","pointer-events":"none"});
  for(const d of country.paths)ghost.appendChild(svgEl("path",{d,fill:country.fill,stroke:"#fff","stroke-width":"1.3","vector-effect":"non-scaling-stroke"}));
  placed.appendChild(ghost);
@@ -148,7 +181,7 @@ function endDrag(e){
   const finalGroup=svgEl("g");
   for(const d of c.paths)finalGroup.appendChild(svgEl("path",{d,fill:c.fill,class:"placed"}));
   placed.appendChild(finalGroup);
-  done.add(c.code);drag.card.hidden=true;
+  done.add(c.code);drag.card.hidden=true;playChime();
   document.getElementById("message").textContent="Oikein: "+c.name+"!";update();
  }else{
   ghost.remove();
@@ -198,8 +231,13 @@ async function start(){
   update();document.getElementById("message").textContent="Valmiina! Raahaa jokin maapala kartalle.";
  }catch(err){document.getElementById("message").textContent=err.message;console.error(err)}
 }
-document.getElementById("shuffle").addEventListener("click",shuffle);
-document.getElementById("reset").addEventListener("click",()=>{done.clear();placed.replaceChildren();for(const card of pieces.children)card.hidden=false;shuffle();update();document.getElementById("message").textContent="Palat sekoitettu. Aloita alusta!"});
+document.getElementById("training").addEventListener("click",()=>setMode("training"));
+document.getElementById("game").addEventListener("click",()=>setMode("game"));
+document.getElementById("sound").addEventListener("click",()=>{
+ soundOn=!soundOn;const b=document.getElementById("sound");b.textContent=soundOn?"🔊 Ääni":"🔇 Mykistetty";b.setAttribute("aria-pressed",String(soundOn));
+});
+document.getElementById("shuffle").addEventListener("click",()=>{if(done.size) setMode(mode);else{shuffle();document.getElementById("message").textContent="Palat sekoitettu. Jatka kokoamista!"}});
+document.getElementById("reset").addEventListener("click",()=>setMode(mode));
 start();
 </script>
 </body>
