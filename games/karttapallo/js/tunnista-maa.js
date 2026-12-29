@@ -466,7 +466,13 @@ async function loadMap(){
    if(smallCodes.has(code)){
     const pos=smallCountryPoint(feature.geometry);
     if(pos){
-     const dot=svgEl("circle",{cx:pos[0],cy:pos[1]+6,r:9,class:"small-target",tabindex:"0",role:"button","aria-label":names[code]});
+     // Hongkong ja Macao ovat kartalla lähes vierekkäin: erotetaan apupallukat.
+     const markerOffsets={HK:[15,-11],MO:[-15,11]};
+     const offset=markerOffsets[code]||[0,0];
+     if(offset[0]||offset[1]){
+      targets.appendChild(svgEl("line",{x1:pos[0],y1:pos[1]+6,x2:pos[0]+offset[0],y2:pos[1]+6+offset[1],class:"small-target-link"}));
+     }
+     const dot=svgEl("circle",{cx:pos[0]+offset[0],cy:pos[1]+6+offset[1],r:9,class:"small-target",tabindex:"0",role:"button","aria-label":names[code]});
      dot.addEventListener("click",()=>choose(country));
      dot.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();choose(country)}});
      targets.appendChild(dot);
