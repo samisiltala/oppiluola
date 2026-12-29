@@ -1444,47 +1444,16 @@ function newGame() {
 
 /* ── OTSIKKOANIMAATIO ────────────────────────────────── */
 
-// Pehmeä, matala syntetisaattoripulssi otsikon kirjainten lukittuessa.
-let titleAudioContext = null
-
-function playTitleTone() {
-  const AudioContextClass = window.AudioContext || window.webkitAudioContext
-  if (!AudioContextClass) return
-
-  if (!titleAudioContext) titleAudioContext = new AudioContextClass()
-  if (titleAudioContext.state === "suspended") {
-    titleAudioContext.resume().catch(() => {})
-  }
-
-  const now = titleAudioContext.currentTime
-  const oscillator = titleAudioContext.createOscillator()
-  const filter = titleAudioContext.createBiquadFilter()
-  const gain = titleAudioContext.createGain()
-
-  oscillator.type = "triangle"
-  oscillator.frequency.setValueAtTime(330, now)
-  oscillator.frequency.exponentialRampToValueAtTime(175, now + 0.22)
-
-  filter.type = "lowpass"
-  filter.frequency.setValueAtTime(900, now)
-
-  gain.gain.setValueAtTime(0.0001, now)
-  gain.gain.exponentialRampToValueAtTime(0.22, now + 0.035)
-  gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.25)
-
-  oscillator.connect(filter)
-  filter.connect(gain)
-  gain.connect(titleAudioContext.destination)
-
-  oscillator.start(now)
-  oscillator.stop(now + 0.26)
-}
-
 let titleAnimationInterval = null
 
 function animateTitle() {
   const el = document.getElementById("gameTitle")
+  const bip = document.getElementById("bip")
   if (titleAnimationInterval) clearInterval(titleAnimationInterval)
+
+  // Alkuperäinen kilahdus, mutta selvästi hiljempaa.
+  if (bip) bip.volume = 0.18
+
   const original = "SALAISET SANAT"
   const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ#@!?$%&"
   let iteration = 0
@@ -1498,9 +1467,12 @@ function animateTitle() {
     }
     el.textContent = text
 
-    // Ääni vain joka toisen kirjaimen lukittuessa.
+    // Alkuperäinen ääni soi vain joka toisen kirjaimen lukittuessa.
     if (Math.floor(iteration) > soundStep && Math.floor(iteration) % 2 === 0) {
-      playTitleTone()
+      if (bip) {
+        bip.currentTime = 0
+        bip.play().catch(() => {})
+      }
     }
     soundStep = Math.floor(iteration)
 
@@ -1559,22 +1531,6 @@ window.addEventListener("load", () => {
   startMatrix()
   animateTitle()
 
-  // Selain estää äänen automaattisen käynnistämisen ennen käyttäjän elettä.
-  // Ensimmäinen klikkaus nimikenttään avaa äänikanavan ja käynnistää otsikon animaation uudelleen.
-  const titleOverlay = document.getElementById("overlay")
-  titleOverlay.addEventListener("pointerdown", e => {
-    if (e.target.closest("button") || titleAudioContext) return
-
-    const AudioContextClass = window.AudioContext || window.webkitAudioContext
-    if (!AudioContextClass) return
-
-    titleAudioContext = new AudioContextClass()
-    titleAudioContext.resume().then(() => {
-      // Kuuluva aloituspulssi varmistaa, että selain hyväksyi äänen käyttäjän klikkauksesta.
-      playTitleTone()
-      animateTitle()
-    }).catch(() => {})
-  }, { once: true })
 })
 
 /* ── PIKAKUVAKE LOPETUKSEEN (debug) ──────────────────── */
