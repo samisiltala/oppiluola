@@ -323,6 +323,7 @@ window.KARTTAPALLO_CONTINENTS = {
       "midLat": 35
     },
     "assistedCountries": [
+      "CY",
       "BH",
       "BN",
       "HK",
