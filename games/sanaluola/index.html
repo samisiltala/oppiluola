@@ -501,16 +501,33 @@ body.game-active .container {
   position: fixed;
   top: 15px;
   left: 15px;
-  background: white;
-  color: black;
-  padding: 8px 14px;
-  border-radius: 8px;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  background: rgba(20,20,20,0.88);
+  color: #f5e7c5;
+  border: 1px solid rgba(245,231,197,0.55);
+  border-radius: 10px;
   text-decoration: none;
   font-family: 'Cinzel', serif;
   z-index: 2000;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.45);
 }
 
-.homeButton:hover { background: #eee; }
+.homeButton::before {
+  content: "⌂";
+  font-size: 32px;
+  line-height: 1;
+  transform: translateY(-2px);
+}
+
+.homeButton:hover {
+  background: rgba(65,48,30,0.96);
+  color: #fff3d4;
+}
 
 #gameTitle {
   display: inline-block;
