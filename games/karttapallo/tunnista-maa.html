@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--white:#f5f7fa;--muted:#aab4c0;--yellow:#ffd43b}
 *{box-sizing:border-box}
@@ -72,6 +73,17 @@ button:hover{background:#fff176}
 .karttapallo-home svg{width:22px;height:22px;display:block}
 .karttapallo-home:focus-visible{outline:2px solid #fff;outline-offset:3px}
 
+
+#leaderboard{position:absolute;z-index:3;right:clamp(10px,2vw,22px);bottom:clamp(72px,10vh,100px);width:clamp(132px,16vw,190px);padding:8px 10px 10px;border:2px solid #d45a24;background:rgba(0,0,0,.88);color:#f06a32;font-family:'VT323',monospace;text-shadow:0 0 5px #a83212;pointer-events:none}
+#leaderboard-title{text-align:center;font-size:clamp(20px,2.4vw,29px);letter-spacing:.06em;border-bottom:1px solid #8e3b20;padding-bottom:3px;margin-bottom:4px}
+.leaderboard-row{display:flex;justify-content:space-between;gap:8px;font-size:clamp(19px,2.2vw,26px);line-height:1.02;white-space:nowrap}
+#leaderboard-rows:empty{min-height:12px}
+#nickname-form{margin-top:14px}
+#nickname-form[hidden]{display:none}
+#nickname-message{font-size:13px;color:#ffd43b;line-height:1.35;margin:0 0 9px}
+#nickname{width:100%;padding:10px;text-align:center;text-transform:uppercase;font-family:'VT323',monospace;font-size:25px;letter-spacing:.12em;background:#050505;color:#f06a32;border:1px solid #d45a24;border-radius:6px}
+#save-nickname{margin-top:9px;padding:11px 16px}
+
 </style>
 </head>
 <body>
@@ -100,6 +112,10 @@ button:hover{background:#fff176}
   <button id="play-mode" class="mode-action" type="button" hidden>PELAA</button>
   <button id="restart" type="button">ALOITA ALUSTA</button>
  </div>
+ <div id="leaderboard" aria-label="Maanosan viisi parasta tulosta">
+  <div id="leaderboard-title"><span id="leaderboard-continent">TOP 5</span></div>
+  <div id="leaderboard-rows"></div>
+ </div>
  <div id="reward" aria-live="polite"></div>
  <div id="fireworks"></div><div id="victory-banner">EUROOPPA HALLUSSA!</div>
  <div id="start-screen">
@@ -117,6 +133,11 @@ button:hover{background:#fff176}
    <h2 id="result-title">KIERROS PÄÄTTYI</h2>
    <div id="result-score">0</div>
    <div id="result-detail">Sait 0 pistettä.</div>
+   <form id="nickname-form" hidden>
+    <p id="nickname-message"></p>
+    <input id="nickname" type="text" minlength="5" maxlength="5" pattern="[A-Za-z0-9]{5}" autocomplete="nickname" aria-label="Viiden merkin nimimerkki" required>
+    <button id="save-nickname" type="submit">TALLENNA ENNÄTYS</button>
+   </form>
    <button id="again" type="button">PELAA UUDELLEEN</button>
   </div>
  </div>
