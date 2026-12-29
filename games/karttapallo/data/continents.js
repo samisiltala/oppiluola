@@ -242,7 +242,7 @@ window.KARTTAPALLO_CONTINENTS = {
       ],
       "identifyTitle": "Tunnista Afrikan maat"
   },
-  {
+  "americas": {
     "id": "americas",
     "name": "Amerikka",
     "title": "Amerikan palapeli",
