@@ -139,7 +139,7 @@ function buildTable(){
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function beginTurn(){
  throws=0;turnMax=3+(mode==="stock"?players[current].bank:0);held=[false,false,false,false,false];dice=[0,0,0,0,0];turnStarted=false;
- render();$("status").textContent="Heitä noppia aloittaaksesi.";
+ render();$("status").textContent="";
 }
 function pipMarkup(value){
  const patterns={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
@@ -147,7 +147,7 @@ function pipMarkup(value){
 }
 function render(){
  $("turnLabel").textContent=players[current].name.toLocaleUpperCase("fi-FI");
- $("throwsLabel").textContent="HEITTO "+(throws+1);
+ $("throwsLabel").textContent="HEITTO "+Math.min(throws+1,turnMax);
  $("stockLabel").textContent=mode==="stock"?"Varastoheitot: "+players[current].bank:"";
  $("diceArea").innerHTML=dice.map((v,i)=>'<button class="die '+(held[i]?"held":"")+'" data-die="'+i+'" '+(!turnStarted?'disabled':'')+' aria-label="Noppa '+(i+1)+(held[i]?", lukittu":", vapaa")+'">'+pipMarkup(v)+'</button>').join("");
  $("diceArea").querySelectorAll(".die").forEach(el=>el.addEventListener("click",()=>{
@@ -194,7 +194,7 @@ function rollDice(){
   dice=dice.map((v,i)=>held[i]?v:1+Math.floor(Math.random()*6));
   throws++;render();
   $("status").textContent="";
-  $("throwsLabel").textContent="Heitot: "+throws+" / "+turnMax;
+
  },450);
 }
 $("roll").addEventListener("click",rollDice);
