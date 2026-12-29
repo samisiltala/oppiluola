@@ -1,4 +1,4 @@
-/* Karttapallon maanosakohtaiset asetukset. Pelimoottorit lukevat nämä tiedot. */
+/* Karttapallon maanosakohtaiset asetukset. */
 window.KARTTAPALLO_CONTINENTS = {
   "europe": {
     "id": "europe",
@@ -136,6 +136,7 @@ window.KARTTAPALLO_CONTINENTS = {
       "SM",
       "VA",
       "MT"
-    ]
+    ],
+    "identifyTitle": "Tunnista Euroopan maat"
   }
 };
