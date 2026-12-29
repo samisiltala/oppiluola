@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--white:#f5f7fa;--muted:#aab4c0;--yellow:#ffd43b}
 *{box-sizing:border-box}
@@ -20,8 +21,11 @@ body{min-height:100dvh}
 .country:focus,.country:focus-visible{outline:0!important;stroke:#080808;stroke-width:1}
 .country.correct-flash{stroke:#fff;stroke-width:3;filter:brightness(1.35)}
 .country.wrong-flash{stroke:#fff;stroke-width:3;filter:brightness(.7) sepia(1) saturate(5) hue-rotate(315deg)}
+.country.answer-reveal{stroke:#fff;stroke-width:3;animation:answerReveal .42s steps(2,end) infinite;filter:brightness(1.9) saturate(1.5)}
 .small-target{fill:var(--yellow);stroke:#111;stroke-width:2;vector-effect:non-scaling-stroke;cursor:pointer}
 .small-target:hover{fill:#fff176;stroke:#fff;stroke-width:3}
+.small-target.answer-reveal{fill:#fff;stroke:#ffd43b;stroke-width:4;animation:answerReveal .42s steps(2,end) infinite;filter:drop-shadow(0 0 12px #ffd43b)}
+@keyframes answerReveal{0%,100%{opacity:1}50%{opacity:.18}}
 #hud{position:absolute;z-index:3;top:0;left:0;right:0;height:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:12px;padding:clamp(10px,2vw,22px);pointer-events:none;text-shadow:0 2px 8px #000}
 #question-wrap{grid-column:2;grid-row:1;text-align:center;justify-self:center;align-self:start;min-width:0}
 #prompt-label{font-size:clamp(9px,1vw,12px);letter-spacing:.18em;color:#c5cbd2;text-transform:uppercase}
@@ -34,6 +38,10 @@ body{min-height:100dvh}
 #controls{position:absolute;z-index:4;left:clamp(10px,2vw,22px);bottom:clamp(10px,2vw,22px);display:flex;gap:8px;pointer-events:auto}
 #controls button{padding:10px 14px;font-size:clamp(10px,1vw,13px);border:1px solid #6b6b6b;background:#151515;color:#f5f7fa}
 #controls button:hover{background:#292929;border-color:#ffd43b}
+#controls button.mode-action{border-color:#ffd43b;color:#ffd43b}
+.practice-mode #stats{display:none}
+#start-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+#start-actions button{min-width:145px}
 #reward{position:absolute;z-index:4;left:50%;top:clamp(82px,12vh,130px);transform:translateX(-50%);font-size:clamp(18px,2.4vw,30px);font-weight:950;color:#ffd43b;text-shadow:0 0 12px #ff8c00,0 2px 6px #000;opacity:0;pointer-events:none;white-space:nowrap}
 #reward.show{animation:rewardRise .95s ease-out}
 @keyframes rewardRise{0%{opacity:0;transform:translate(-50%,18px) scale(.65)}18%{opacity:1;transform:translate(-50%,0) scale(1.2)}38%{transform:translate(-50%,0) scale(1)}78%{opacity:1}100%{opacity:0;transform:translate(-50%,-34px) scale(1.04)}}
@@ -55,34 +63,72 @@ body{min-height:100dvh}
 button{border:0;border-radius:10px;padding:14px 24px;background:var(--yellow);color:#111;font-weight:900;font-size:14px;letter-spacing:.06em;cursor:pointer}
 button:hover{background:#fff176}
 #result{display:none}
+#result .overlay-card{max-height:90dvh;overflow-y:auto}
+#nickname-form{display:block;width:100%}
+#nickname-form[hidden]{display:none}
 #result-score{font-size:clamp(48px,8vw,72px);font-weight:900;margin:8px 0}
 #result-detail{color:#c0c6ce;line-height:1.5;margin-bottom:20px}
 @media(max-width:600px){#hud{grid-template-columns:1fr 1fr;row-gap:8px}#question-wrap{grid-column:1/-1;grid-row:1}#progress{grid-column:1;grid-row:2}#stats{grid-column:2;grid-row:2}}
+
+/* Paluu Karttapallon etusivulle */
+.karttapallo-home{position:fixed;right:16px;bottom:16px;left:auto;z-index:30;width:44px;height:44px;display:grid;place-items:center;border:1px solid #d6ad55;border-radius:50%;background:rgba(0,0,0,.88);color:#f5d58b;text-decoration:none;box-shadow:0 2px 12px #0009;transition:transform .2s ease,background .2s ease,box-shadow .2s ease}
+.karttapallo-home:hover{background:#21180f;transform:scale(1.09);box-shadow:0 0 15px #d6ad5577}
+.karttapallo-home svg{width:22px;height:22px;display:block}
+.karttapallo-home:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+
+#leaderboard{position:absolute;z-index:3;right:clamp(10px,2vw,22px);bottom:clamp(72px,10vh,100px);width:clamp(132px,16vw,190px);padding:8px 10px 10px;border:2px solid #d45a24;background:rgba(0,0,0,.88);color:#f06a32;font-family:'VT323',monospace;text-shadow:0 0 5px #a83212;pointer-events:none}
+#leaderboard-title{text-align:center;font-size:clamp(20px,2.4vw,29px);letter-spacing:.06em;border-bottom:1px solid #8e3b20;padding-bottom:3px;margin-bottom:4px}
+.leaderboard-row{display:flex;justify-content:space-between;gap:8px;font-size:clamp(19px,2.2vw,26px);line-height:1.02;white-space:nowrap}
+#leaderboard-rows:empty{min-height:12px}
+#nickname-form{margin-top:14px}
+#nickname-form[hidden]{display:none}
+#nickname-message{font-size:13px;color:#ffd43b;line-height:1.35;margin:0 0 9px}
+#nickname{width:100%;padding:10px;text-align:center;text-transform:uppercase;font-family:'VT323',monospace;font-size:25px;letter-spacing:.12em;background:#050505;color:#f06a32;border:1px solid #d45a24;border-radius:6px}
+#save-nickname{margin-top:9px;padding:11px 16px}
+
 </style>
 </head>
 <body>
+
+<a class="karttapallo-home" href="index.html" aria-label="Takaisin Karttapalloon" title="Takaisin Karttapalloon">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M3 10.8 12 3l9 7.8"/>
+  <path d="M5.5 9.5V21h13V9.5M9.5 21v-7h5v7"/>
+ </svg>
+</a>
+
 <div id="game">
- <svg id="map" viewBox="0 0 760 620" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Euroopan kartta. Valitse pyydetty maa napsauttamalla sitä.">
+ <svg id="map" viewBox="0 0 760 620" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Kartta. Valitse pyydetty maa napsauttamalla sitä.">
   <rect width="760" height="620" fill="#000"/>
   <g id="countries"></g>
   <g id="small-targets"></g>
  </svg>
  <div id="hud">
-  <div id="progress"><div id="progress-count">0 / 49 MAATA</div><div id="progress-track"><div id="progress-fill"></div></div></div>
+  <div id="progress"><div id="progress-count">0 MAATA</div><div id="progress-track"><div id="progress-fill"></div></div></div>
   <div id="question-wrap"><div id="prompt-label">ETSI KARTALTA</div><div id="question">AMERIKKA</div></div>
   <div id="stats"><span id="timer">60 s</span><span id="score">0 p</span><span id="lives">❤️❤️❤️</span></div>
  </div>
  <div id="controls">
   <button id="music-toggle" type="button">MUSIIKKI: PÄÄLLÄ</button>
+  <button id="practice-toggle" class="mode-action" type="button" hidden>LOPETA HARJOITTELU</button>
+  <button id="play-mode" class="mode-action" type="button" hidden>PELAA</button>
   <button id="restart" type="button">ALOITA ALUSTA</button>
+ </div>
+ <div id="leaderboard" aria-label="Maanosan viisi parasta tulosta">
+  <div id="leaderboard-title"><span id="leaderboard-continent">TOP 5</span></div>
+  <div id="leaderboard-rows"></div>
  </div>
  <div id="reward" aria-live="polite"></div>
  <div id="fireworks"></div><div id="victory-banner">AMERIKKA HALLUSSA!</div>
  <div id="start-screen">
   <div class="overlay-card">
-   <h1>TUNNISTA MAA</h1>
-   <p>Etsi kartalta pyydetty maa. Sinulla on 60 sekuntia ja kolme elämää.</p>
-   <button id="start" type="button">ALOITA PELI</button>
+   <h1 id="game-heading">TUNNISTA AMERIKAN MAAT</h1>
+   <p id="start-description">Tunnista kartalta Amerikan maat. Valitse harjoittelu tai pelaa 60 sekunnin haastetila kolmella elämällä.</p>
+   <div id="start-actions">
+    <button id="practice-start" type="button">HARJOITTELE</button>
+    <button id="start" type="button">PELAA</button>
+   </div>
   </div>
  </div>
  <div id="result" role="dialog" aria-modal="true" aria-labelledby="result-title">
@@ -90,16 +136,23 @@ button:hover{background:#fff176}
    <h2 id="result-title">KIERROS PÄÄTTYI</h2>
    <div id="result-score">0</div>
    <div id="result-detail">Sait 0 pistettä.</div>
+   <form id="nickname-form" hidden>
+    <p id="nickname-message"></p>
+    <input id="nickname" type="text" minlength="1" maxlength="5" pattern="[A-Za-z0-9]{1,5}" autocomplete="nickname" aria-label="Enintään viiden merkin nimimerkki" required>
+    <button id="save-nickname" type="submit">TALLENNA ENNÄTYS</button>
+   </form>
    <button id="again" type="button">PELAA UUDELLEEN</button>
   </div>
  </div>
 </div>
 <script>
+
 const NS="http://www.w3.org/2000/svg";
-const names={"CA":"Kanada","US":"Yhdysvallat","MX":"Meksiko","GL":"Grönlanti","BZ":"Belize","GT":"Guatemala","SV":"El Salvador","HN":"Honduras","NI":"Nicaragua","CR":"Costa Rica","PA":"Panama","BS":"Bahama","CU":"Kuuba","JM":"Jamaika","HT":"Haiti","DO":"Dominikaaninen tasavalta","AG":"Antigua ja Barbuda","KN":"Saint Kitts ja Nevis","DM":"Dominica","LC":"Saint Lucia","VC":"Saint Vincent ja Grenadiinit","BB":"Barbados","GD":"Grenada","TT":"Trinidad ja Tobago","GY":"Guyana","SR":"Suriname","VE":"Venezuela","CO":"Kolumbia","EC":"Ecuador","PE":"Peru","BR":"Brasilia","BO":"Bolivia","PY":"Paraguay","CL":"Chile","AR":"Argentiina","UY":"Uruguay"};
-const palette=["#ff595e","#ff924c","#ffca3a","#8ac926","#52b788","#00b4d8","#1982c4","#4267ac","#6a4c93","#c77dff","#f15bb5","#e76f51"];
-const countryColors={};
-const minLon=-180,maxLon=-30,minLat=-57,maxLat=84,midLat=13.5,cos=Math.cos(midLat*Math.PI/180);
+const continentId=new URLSearchParams(location.search).get("continent")||"europe";
+const config=window.KARTTAPALLO_CONTINENTS?.[continentId]||window.KARTTAPALLO_CONTINENTS.europe;
+const names=config.names,palette=config.palette,countryColors=config.colors;
+const {minLon,maxLon,minLat,maxLat,midLat}=config.bounds;
+const cos=Math.cos(midLat*Math.PI/180);
 const rawW=(maxLon-minLon)*cos,rawH=maxLat-minLat;
 const scale=Math.min(730/rawW,590/rawH),mapW=rawW*scale,mapH=rawH*scale;
 const offsetX=(760-mapW)/2,offsetY=(620-mapH)/2;
@@ -107,9 +160,92 @@ const project=pt=>[offsetX+(pt[0]-minLon)*cos*scale,offsetY+(maxLat-pt[1])*scale
 const map=document.getElementById("map"),layer=document.getElementById("countries"),targets=document.getElementById("small-targets");
 const question=document.getElementById("question");
 const timerEl=document.getElementById("timer"),scoreEl=document.getElementById("score"),livesEl=document.getElementById("lives");
-const startButton=document.getElementById("start"),againButton=document.getElementById("again"),result=document.getElementById("result"),startScreen=document.getElementById("start-screen");
-const musicToggle=document.getElementById("music-toggle"),restartButton=document.getElementById("restart"),rewardEl=document.getElementById("reward");
-let countryList=[],round=[],roundIndex=0,current=null,score=0,lives=3,timeLeft=60,running=false,timerInterval=null,answerLocked=false,questionStartedAt=0,feedbackTimeout=null,answeredCountries=new Set();
+const startButton=document.getElementById("start"),practiceStartButton=document.getElementById("practice-start"),againButton=document.getElementById("again"),result=document.getElementById("result"),startScreen=document.getElementById("start-screen");
+const musicToggle=document.getElementById("music-toggle"),restartButton=document.getElementById("restart"),practiceToggle=document.getElementById("practice-toggle"),playModeButton=document.getElementById("play-mode"),rewardEl=document.getElementById("reward");
+let countryList=[],round=[],roundIndex=0,current=null,score=0,lives=3,timeLeft=60,running=false,practiceMode=false,wrongAttempts=0,timerInterval=null,answerLocked=false,questionStartedAt=0,feedbackTimeout=null,answeredCountries=new Set();
+
+const SCORE_API_URL = "https://script.google.com/macros/s/AKfycbx0iS5gOubgLfnn6PW8L876u8H6GuZUabl-Gccgj2TivLPcTvqXSSqNivg_wTxhBx6P/exec";
+const scoreGameId = "americas";
+const leaderboardEl = document.getElementById("leaderboard");
+const leaderboardRowsEl = document.getElementById("leaderboard-rows");
+const nicknameForm = document.getElementById("nickname-form");
+const nicknameInput = document.getElementById("nickname");
+const nicknameMessage = document.getElementById("nickname-message");
+const saveNicknameButton = document.getElementById("save-nickname");
+let pendingRecordScore = null;
+
+async function loadLeaderboard(){
+ try{
+  const response = await fetch(SCORE_API_URL + "?game=" + scoreGameId);
+  if(!response.ok)throw new Error("Ennätyslistan haku epäonnistui.");
+  const rows = await response.json();
+  renderLeaderboard(Array.isArray(rows) ? rows : []);
+  return Array.isArray(rows) ? rows : [];
+ }catch(error){
+  console.warn("Ennätyslistaa ei voitu ladata:",error);
+  leaderboardRowsEl.textContent = "EI YHTEYTTÄ";
+  return [];
+ }
+}
+function renderLeaderboard(rows){
+ leaderboardRowsEl.innerHTML = "";
+ if(!rows.length){
+  leaderboardRowsEl.textContent = "EI VIELÄ TULOKSIA";
+  return;
+ }
+ rows.slice(0,5).forEach((row,index)=>{
+  const line=document.createElement("div");
+  line.className="leaderboard-row";
+  const player=document.createElement("span");
+  player.textContent=String(row[0]||"-----").slice(0,5).toUpperCase();
+  const points=document.createElement("span");
+  points.textContent=String(Number(row[1])||0);
+  line.append(player,points);
+  leaderboardRowsEl.appendChild(line);
+ });
+}
+async function checkRecordQualification(finalScore){
+ const rows=await loadLeaderboard();
+ const qualifies=rows.length<5 || finalScore>Number(rows[4][1]||0);
+ if(!qualifies)return;
+ pendingRecordScore=finalScore;
+ nicknameForm.hidden=false;
+ nicknameForm.style.display="block";
+ nicknameMessage.textContent="UUSI ENNÄTYS! KIRJOITA 5 MERKIN NIMIMERKKI.";
+ nicknameInput.value=localStorage.getItem("karttapallo-nickname")||"";
+ window.requestAnimationFrame(()=>nicknameInput.focus());
+}
+async function submitRecord(event){
+ event.preventDefault();
+ const nickname=nicknameInput.value.trim().toUpperCase();
+ if(nickname.length<1 || nickname.length>5){
+  nicknameMessage.textContent="NIMIMERKISSÄ SAA OLLA 1–5 MERKKIÄ.";
+  return;
+ }
+ if(pendingRecordScore===null)return;
+ saveNicknameButton.disabled=true;
+ try{
+  await fetch(SCORE_API_URL,{
+   method:"POST",
+   mode:"no-cors",
+   body:JSON.stringify({game:scoreGameId,name:nickname,score:pendingRecordScore})
+  });
+  localStorage.setItem("karttapallo-nickname",nickname);
+  pendingRecordScore=null;
+  nicknameMessage.textContent="TULOS LÄHETETTY – PÄIVITETÄÄN LISTAA…";
+  await new Promise(resolve=>setTimeout(resolve,900));
+  await loadLeaderboard();
+  nicknameForm.hidden=true;
+  nicknameMessage.textContent="";
+ }catch(error){
+  nicknameMessage.textContent="TALLENNUS EI ONNISTUNUT. YRITÄ UUDELLEEN.";
+  console.error(error);
+ }finally{
+  saveNicknameButton.disabled=false;
+ }
+}
+nicknameForm.addEventListener("submit",submitRecord);
+
 
 // Äänitiedostot sijaitsevat karttapallo/audio-kansiossa.
 const backgroundMusic = new Audio("audio/karttamusa.mp3");
@@ -170,7 +306,7 @@ function stopBackgroundMusic(){
  backgroundMusic.currentTime=0;
 }
 function svgEl(tag,attrs={}){const el=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);return el}
-function inEurope(poly){
+function inBounds(poly){
  const ring=poly[0];if(!ring||!ring.length)return false;
  let west=Infinity,east=-Infinity,south=Infinity,north=-Infinity;
  for(const p of ring){west=Math.min(west,p[0]);east=Math.max(east,p[0]);south=Math.min(south,p[1]);north=Math.max(north,p[1]);}
@@ -178,7 +314,7 @@ function inEurope(poly){
 }
 function polygonPaths(geometry){
  const polygons=geometry.type==="Polygon"?[geometry.coordinates]:geometry.coordinates;
- return polygons.filter(inEurope).map(poly=>{
+ return polygons.filter(inBounds).map(poly=>{
   let d="";
   for(const ring of poly){
    if(!ring.length)continue;
@@ -199,7 +335,7 @@ function collectCoords(geometry){
  walk(geometry.coordinates);
  return out;
 }
-const smallCodes=new Set(["BS","AG","KN","DM","LC","VC","BB","GD","TT","JM","HT","DO"]);
+const smallCodes=new Set(config.assistedCountries||[]);
 function smallCountryPoint(geometry){
  const pts=collectCoords(geometry);
  if(!pts.length)return null;
@@ -218,7 +354,7 @@ function shuffle(items){
  return a;
 }
 function updateProgress(){
- const total=countryList.length||49;
+ const total=countryList.length;
  const done=answeredCountries.size;
  document.getElementById("progress-count").textContent=`${done} / ${total} MAATA`;
  document.getElementById("progress-fill").style.height=`${Math.min(100,done/total*100)}%`;
@@ -241,12 +377,17 @@ function showReward(points,bonus,extraLife=false){
 }
 function askNext(){
  if(!running)return;
- if(roundIndex>=round.length){round=shuffle(countryList);roundIndex=0}
+ if(roundIndex>=round.length){
+  if(practiceMode){endPractice();return}
+  round=shuffle(countryList);roundIndex=0;
+ }
  current=round[roundIndex++];
+ wrongAttempts=0;
  answerLocked=false;
  question.classList.remove("wrong-answer");
  questionStartedAt=performance.now();
  question.textContent=current.name.toLocaleUpperCase("fi-FI");
+ document.getElementById("prompt-label").textContent=practiceMode?"HARJOITTELE – ETSI MAA":"ETSI KARTALTA";
  updateProgress();
  updateStats();
 }
@@ -258,6 +399,38 @@ function flash(country,kind){
 function choose(country){
  if(!running||answerLocked||!current)return;
  answerLocked=true;
+ if(practiceMode){
+  if(country.code===current.code){
+   flash(country,"correct-flash");
+   playCorrectSound();
+   answeredCountries.add(country.code);
+   updateProgress();
+   feedbackTimeout=window.setTimeout(()=>{if(running)askNext()},650);
+  }else{
+   wrongAttempts++;
+   playWrongSound();
+   question.textContent=country.name.toLocaleUpperCase("fi-FI");
+   question.classList.add("wrong-answer");
+   feedbackTimeout=window.setTimeout(()=>{
+    if(!running)return;
+    question.classList.remove("wrong-answer");
+    question.textContent=current.name.toLocaleUpperCase("fi-FI");
+    if(wrongAttempts>=3){
+     const dot=[...targets.children].find(item=>item.getAttribute("aria-label")===current.name);
+     if(dot)dot.classList.add("answer-reveal");
+     current.group.querySelectorAll("path").forEach(path=>path.classList.add("answer-reveal"));
+     feedbackTimeout=window.setTimeout(()=>{
+      current.group.querySelectorAll("path").forEach(path=>path.classList.remove("answer-reveal"));
+      if(dot)dot.classList.remove("answer-reveal");
+      if(running)askNext();
+     },2200);
+    }else{
+     answerLocked=false;
+    }
+   },650);
+  }
+  return;
+ }
  if(country.code===current.code){
   const elapsed=(performance.now()-questionStartedAt)/1000;
   const bonus=elapsed<5;
@@ -284,10 +457,17 @@ function choose(country){
   updateStats();
 
   if(lives<=0){
+   // Näytä oikea vastaus kartalla ennen pelin päättymistä.
+   question.classList.remove("wrong-answer");
+   question.textContent=current.name.toLocaleUpperCase("fi-FI");
+   const countryDot=[...targets.children].find(dot=>dot.getAttribute("aria-label")===current.name);
+   if(countryDot)countryDot.classList.add("answer-reveal");
+   current.group.querySelectorAll("path").forEach(path=>path.classList.add("answer-reveal"));
    feedbackTimeout=window.setTimeout(()=>{
-    question.classList.remove("wrong-answer");
+    current.group.querySelectorAll("path").forEach(path=>path.classList.remove("answer-reveal"));
+    if(countryDot)countryDot.classList.remove("answer-reveal");
     endGame("Elämät loppuivat.");
-   },750);
+   },2500);
   }else{
    feedbackTimeout=window.setTimeout(()=>{
     question.classList.remove("wrong-answer");
@@ -321,6 +501,37 @@ function launchFireworks(){
  document.getElementById("victory-banner").style.display="block";
  setTimeout(()=>{layer.style.display="none";layer.innerHTML="";document.getElementById("victory-banner").style.display="none"},4300);
 }
+function endPractice(){
+ if(!running||!practiceMode)return;
+ running=false;
+ clearInterval(timerInterval);timerInterval=null;
+ clearTimeout(feedbackTimeout);feedbackTimeout=null;
+ stopBackgroundMusic();
+ question.classList.remove("wrong-answer");
+ question.textContent="HARJOITTELU VALMIS!";
+ document.getElementById("result-title").textContent="HIENOSTI HARJOITELTU!";
+ document.getElementById("result-score").textContent=answeredCountries.size+" / "+countryList.length;
+ document.getElementById("result-detail").textContent="Kävit läpi kaikki "+countryList.length+" maata. Voit harjoitella uudelleen tai siirtyä pelaamaan.";
+ document.getElementById("again").textContent="HARJOITTELE UUDELLEEN";
+ result.style.display="flex";
+ document.getElementById("progress-count").textContent=answeredCountries.size+" / "+countryList.length+" HARJOITELTU";
+}
+function stopPractice(){
+ if(!practiceMode)return;
+ running=false;
+ clearInterval(timerInterval);timerInterval=null;
+ clearTimeout(feedbackTimeout);feedbackTimeout=null;
+ stopBackgroundMusic();
+ practiceMode=false;
+ document.getElementById("game").classList.remove("practice-mode");
+ practiceToggle.hidden=true;playModeButton.hidden=true;restartButton.hidden=false;
+ result.style.display="none";startScreen.style.display="flex";
+ question.classList.remove("wrong-answer");
+ question.textContent=config.name.toLocaleUpperCase("fi-FI");
+ document.getElementById("prompt-label").textContent="VALITSE PELITAPA";
+ document.getElementById("start-description").textContent="Valitse harjoittelu tai pelaa 60 sekunnin haastetila kolmella elämällä.";
+ document.getElementById("again").textContent="PELAA UUDELLEEN";
+}
 function endGame(reason){
  if(!running)return;
  const victory=reason===`Kaikki ${countryList.length} maata tunnistettu!`;
@@ -332,22 +543,41 @@ function endGame(reason){
  }
  question.classList.remove("wrong-answer");
  question.textContent="KIERROS PÄÄTTYI";
- document.getElementById("result-title").textContent=victory?"AMERIKKA HALLUSSA!":reason;
+ document.getElementById("result-title").textContent=victory?config.name.toLocaleUpperCase("fi-FI")+" HALLUSSA!":reason;
  document.getElementById("result-score").textContent=score;
  document.getElementById("result-detail").textContent=victory?`Kaikki ${countryList.length} maata tunnistettu! Saat 100 bonuspistettä. Lopputulos: ${score} pistettä.`:`Kokonaispisteet: ${score}. Oikeita vastauksia: ${answeredCountries.size}.`;
  result.style.display="flex";
+ nicknameForm.hidden=true;
  document.getElementById("progress-count").textContent=`${answeredCountries.size} / ${countryList.length} VALMISTA`;
+ checkRecordQualification(score);
 }
-function startGame(){
- if(countryList.length===0)return;
- clearInterval(timerInterval);clearTimeout(feedbackTimeout);feedbackTimeout=null;result.style.display="none";startScreen.style.display="none";
+function prepareSession(isPractice){
+ if(countryList.length===0)return false;
+ clearInterval(timerInterval);timerInterval=null;
+ clearTimeout(feedbackTimeout);feedbackTimeout=null;
+ result.style.display="none";startScreen.style.display="none";
+ practiceMode=isPractice;
+ document.getElementById("game").classList.toggle("practice-mode",practiceMode);
+ practiceToggle.hidden=!practiceMode;playModeButton.hidden=!practiceMode;restartButton.hidden=practiceMode;
+ practiceToggle.textContent="LOPETA HARJOITTELU";
  startBackgroundMusic();
  if(!document.fullscreenElement && document.documentElement.requestFullscreen){document.documentElement.requestFullscreen().catch(()=>{});}
- score=0;lives=3;timeLeft=60;running=true;answerLocked=false;answeredCountries.clear();
+ score=0;lives=3;timeLeft=60;running=true;answerLocked=false;wrongAttempts=0;answeredCountries.clear();
  document.getElementById("fireworks").style.display="none";document.getElementById("fireworks").innerHTML="";document.getElementById("victory-banner").style.display="none";updateProgress();
  round=shuffle(countryList);roundIndex=0;
- startButton.disabled=true;
+ startButton.disabled=false;
+ if(practiceMode){
+  document.getElementById("prompt-label").textContent="HARJOITTELE – ETSI MAA";
+  timerEl.textContent="HARJOITTELU";scoreEl.textContent="";livesEl.textContent="";
+ }else{
+  document.getElementById("prompt-label").textContent="ETSI KARTALTA";
+ }
  askNext();
+ return true;
+}
+function startGame(){
+ if(!prepareSession(false))return;
+ if(!document.fullscreenElement && document.documentElement.requestFullscreen){document.documentElement.requestFullscreen().catch(()=>{});}
  timerInterval=window.setInterval(()=>{
   if(!running)return;
   timeLeft=Math.max(0,timeLeft-1);updateStats();
@@ -396,11 +626,25 @@ async function loadMap(){
  }
 }
 startButton.addEventListener("click",startGame);
-againButton.addEventListener("click",startGame);
+practiceStartButton.addEventListener("click",()=>prepareSession(true));
+practiceToggle.addEventListener("click",stopPractice);
+playModeButton.addEventListener("click",startGame);
+againButton.addEventListener("click",()=>practiceMode?prepareSession(true):startGame());
 restartButton.addEventListener("click",startGame);
 musicToggle.addEventListener("click",toggleMusic);
 updateMusicButton();
+document.getElementById("leaderboard-continent").textContent=(config.name.toLocaleUpperCase("fi-FI")+" TOP 5");
+document.getElementById("leaderboard-continent").textContent=config.name.toLocaleUpperCase("fi-FI")+" TOP 5";
+document.title=config.identifyTitle||("Tunnista "+config.name);
+document.getElementById("game-heading").textContent=config.identifyTitle||("Tunnista "+config.name);
+document.getElementById("game-heading").textContent=config.identifyTitle||("Tunnista "+config.name);
+loadLeaderboard();
 loadMap();
+
 </script>
+
+<!-- GoatCounter: yksityisyyttä kunnioittava kävijäseuranta -->
+<script data-goatcounter="https://oppiluola.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
