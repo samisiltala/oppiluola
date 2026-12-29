@@ -177,6 +177,63 @@ function polygonPaths(geometry){
   return d;
  }).filter(Boolean);
 }
+function polygonPathsWithProject(geometry,projectFn,bounds){
+ const polygons=geometry.type==="Polygon"?[geometry.coordinates]:geometry.coordinates;
+ return polygons.filter(poly=>{
+  const ring=poly[0];if(!ring?.length)return false;
+  const xs=ring.map(p=>p[0]),ys=ring.map(p=>p[1]);
+  return Math.max(...xs)>=bounds.minLon&&Math.min(...xs)<=bounds.maxLon&&Math.max(...ys)>=bounds.minLat&&Math.min(...ys)<=bounds.maxLat;
+ }).map(poly=>{
+  let d="";
+  for(const ring of poly){
+   if(!ring.length)continue;
+   const a=projectFn(ring[0]);d+="M"+a[0].toFixed(2)+","+a[1].toFixed(2);
+   for(let i=1;i<ring.length;i++){const p=projectFn(ring[i]);d+="L"+p[0].toFixed(2)+","+p[1].toFixed(2)}
+   d+="Z";
+  }
+  return d;
+ }).filter(Boolean);
+}
+function addCaribbeanInset(){
+ if(continentId!=="americas")return;
+ const codes=["BS","CU","JM","HT","DO","AG","KN","DM","LC","VC","BB","GD","TT"];
+ const bounds={minLon:-90,maxLon:-58,minLat:8,maxLat:28};
+ const x=24,y=190,w=270,h=190,cosInset=Math.cos(18*Math.PI/180);
+ const rawW=(bounds.maxLon-bounds.minLon)*cosInset,rawH=bounds.maxLat-bounds.minLat;
+ const k=Math.min((w-24)/rawW,(h-42)/rawH);
+ const ox=x+(w-rawW*k)/2,oy=y+28+(h-42-rawH*k)/2;
+ const insetProject=pt=>[ox+(pt[0]-bounds.minLon)*cosInset*k,oy+(bounds.maxLat-pt[1])*k];
+ const frame=svgEl("rect",{x,y,width:w,height:h,rx:5,class:"caribbean-inset-frame"});
+ const title=svgEl("text",{x:x+12,y:y+19,class:"caribbean-inset-title"});title.textContent="KARIBIAN SUURENNOS";
+ const group=svgEl("g");
+ for(const code of codes){
+  const country=countryList.find(item=>item.code===code);if(!country)continue;
+  const feature=window.__karttapalloFeatures?.find(item=>item.properties.iso_a2===code);
+  if(!feature)continue;
+  const paths=polygonPathsWithProject(feature.geometry,insetProject,bounds);
+  for(const d of paths){
+   const path=svgEl("path",{d,fill:color(code),class:"caribbean-country","aria-label":country.name});
+   path.addEventListener("click",()=>choose(country));group.appendChild(path);
+  }
+  const pos=smallCountryPoint(feature.geometry);
+  if(pos){
+   const all=collectCoords(feature.geometry);
+   const cx=all.reduce((sum,p)=>sum+insetProject(p)[0],0)/all.length;
+   const cy=all.reduce((sum,p)=>sum+insetProject(p)[1],0)/all.length;
+   const dot=svgEl("circle",{cx,cy,r:5.5,class:"small-target caribbean-dot",tabindex:"0",role:"button","aria-label":country.name});
+   dot.addEventListener("click",()=>choose(country));
+   dot.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();choose(country)}});
+   group.appendChild(dot);
+  }
+ }
+ const regionTopLeft=project([bounds.minLon,bounds.maxLat]),regionBottomRight=project([bounds.maxLon,bounds.minLat]);
+ const region=svgEl("rect",{x:regionTopLeft[0],y:regionTopLeft[1],width:regionBottomRight[0]-regionTopLeft[0],height:regionBottomRight[1]-regionTopLeft[1],class:"caribbean-region"});
+ const connector1=svgEl("line",{x1:x+w,y1:y+30,x2:regionTopLeft[0],y2:regionTopLeft[1],class:"caribbean-connector"});
+ const connector2=svgEl("line",{x1:x+w,y1:y+h-18,x2:regionBottomRight[0],y2:regionBottomRight[1],class:"caribbean-connector"});
+ const inset=svgEl("g",{class:"caribbean-inset"});
+ inset.append(frame,title,group);
+ map.append(region,connector1,connector2,inset);
+}
 function collectCoords(geometry){
  const out=[];
  const walk=value=>{
@@ -447,6 +504,7 @@ async function loadMap(){
    const usaData=await usaResponse.json();
    data.features=data.features.filter(feature=>feature.properties.iso_a2!=="US").concat(usaData.features);
   }
+  window.__karttapalloFeatures=data.features;
   for(const feature of data.features){
    const code=feature.properties.iso_a2;
    if(!names[code])continue;
@@ -463,7 +521,7 @@ async function loadMap(){
    for(const path of group.querySelectorAll("path")){
     path.addEventListener("click",()=>choose(country));
    }
-   if(smallCodes.has(code)){
+   if(smallCodes.has(code)&&!(continentId==="americas"&&["BS","CU","JM","HT","DO","AG","KN","DM","LC","VC","BB","GD","TT"].includes(code))){
     const pos=smallCountryPoint(feature.geometry);
     if(pos){
      // Hongkong ja Macao ovat kartalla lähes vierekkäin: erotetaan apupallukat.
@@ -480,6 +538,7 @@ async function loadMap(){
    }
    countryList.push(country);
   }
+  addCaribbeanInset();
   updateStats();
   document.getElementById("progress-count").textContent=`${countryList.length} MAATA VALMIINA`;
  }catch(error){
