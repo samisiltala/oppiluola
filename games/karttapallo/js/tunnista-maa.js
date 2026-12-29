@@ -16,6 +16,86 @@ const startButton=document.getElementById("start"),practiceStartButton=document.
 const musicToggle=document.getElementById("music-toggle"),restartButton=document.getElementById("restart"),practiceToggle=document.getElementById("practice-toggle"),playModeButton=document.getElementById("play-mode"),rewardEl=document.getElementById("reward");
 let countryList=[],round=[],roundIndex=0,current=null,score=0,lives=3,timeLeft=60,running=false,practiceMode=false,wrongAttempts=0,timerInterval=null,answerLocked=false,questionStartedAt=0,feedbackTimeout=null,answeredCountries=new Set();
 
+const SCORE_API_URL = "https://script.google.com/macros/s/AKfycbx0iS5gOubgLfnn6PW8L876u8H6GuZUabl-Gccgj2TivLPcTvqXSSqNivg_wTxhBx6P/exec";
+const scoreGameId = continentId === "africa" ? "africa" : "europe";
+const leaderboardEl = document.getElementById("leaderboard");
+const leaderboardRowsEl = document.getElementById("leaderboard-rows");
+const nicknameForm = document.getElementById("nickname-form");
+const nicknameInput = document.getElementById("nickname");
+const nicknameMessage = document.getElementById("nickname-message");
+const saveNicknameButton = document.getElementById("save-nickname");
+let pendingRecordScore = null;
+
+async function loadLeaderboard(){
+ try{
+  const response = await fetch(SCORE_API_URL + "?game=" + scoreGameId);
+  if(!response.ok)throw new Error("Ennätyslistan haku epäonnistui.");
+  const rows = await response.json();
+  renderLeaderboard(Array.isArray(rows) ? rows : []);
+  return Array.isArray(rows) ? rows : [];
+ }catch(error){
+  console.warn("Ennätyslistaa ei voitu ladata:",error);
+  leaderboardRowsEl.textContent = "EI YHTEYTTÄ";
+  return [];
+ }
+}
+function renderLeaderboard(rows){
+ leaderboardRowsEl.innerHTML = "";
+ if(!rows.length){
+  leaderboardRowsEl.textContent = "EI VIELÄ TULOKSIA";
+  return;
+ }
+ rows.slice(0,5).forEach((row,index)=>{
+  const line=document.createElement("div");
+  line.className="leaderboard-row";
+  const player=document.createElement("span");
+  player.textContent=String(row[0]||"-----").slice(0,5).toUpperCase();
+  const points=document.createElement("span");
+  points.textContent=String(Number(row[1])||0);
+  line.append(player,points);
+  leaderboardRowsEl.appendChild(line);
+ });
+}
+async function checkRecordQualification(finalScore){
+ const rows=await loadLeaderboard();
+ const qualifies=rows.length<5 || finalScore>Number(rows[4][1]||0);
+ if(!qualifies)return;
+ pendingRecordScore=finalScore;
+ nicknameForm.hidden=false;
+ nicknameMessage.textContent="UUSI ENNÄTYS! KIRJOITA 5 MERKIN NIMIMERKKI.";
+ nicknameInput.value=localStorage.getItem("karttapallo-nickname")||"";
+ nicknameInput.focus();
+}
+async function submitRecord(event){
+ event.preventDefault();
+ const nickname=nicknameInput.value.trim().toUpperCase();
+ if(nickname.length!==5){
+  nicknameMessage.textContent="NIMIMERKIN PITÄÄ OLLA TASAN 5 MERKKIÄ.";
+  return;
+ }
+ if(pendingRecordScore===null)return;
+ saveNicknameButton.disabled=true;
+ try{
+  const response=await fetch(SCORE_API_URL,{
+   method:"POST",
+   body:JSON.stringify({game:scoreGameId,name:nickname,score:pendingRecordScore})
+  });
+  if(!response.ok)throw new Error("Tallennus epäonnistui.");
+  localStorage.setItem("karttapallo-nickname",nickname);
+  pendingRecordScore=null;
+  nicknameForm.hidden=true;
+  nicknameMessage.textContent="";
+  await loadLeaderboard();
+ }catch(error){
+  nicknameMessage.textContent="TALLENNUS EI ONNISTUNUT. YRITÄ UUDELLEEN.";
+  console.error(error);
+ }finally{
+  saveNicknameButton.disabled=false;
+ }
+}
+nicknameForm.addEventListener("submit",submitRecord);
+
+
 // Äänitiedostot sijaitsevat karttapallo/audio-kansiossa.
 const backgroundMusic = new Audio("audio/karttamusa.mp3");
 backgroundMusic.loop = true;
@@ -316,7 +396,9 @@ function endGame(reason){
  document.getElementById("result-score").textContent=score;
  document.getElementById("result-detail").textContent=victory?`Kaikki ${countryList.length} maata tunnistettu! Saat 100 bonuspistettä. Lopputulos: ${score} pistettä.`:`Kokonaispisteet: ${score}. Oikeita vastauksia: ${answeredCountries.size}.`;
  result.style.display="flex";
+ nicknameForm.hidden=true;
  document.getElementById("progress-count").textContent=`${answeredCountries.size} / ${countryList.length} VALMISTA`;
+ checkRecordQualification(score);
 }
 function prepareSession(isPractice){
  if(countryList.length===0)return false;
@@ -400,7 +482,9 @@ againButton.addEventListener("click",()=>practiceMode?prepareSession(true):start
 restartButton.addEventListener("click",startGame);
 musicToggle.addEventListener("click",toggleMusic);
 updateMusicButton();
+document.getElementById("leaderboard-continent").textContent=(config.name.toLocaleUpperCase("fi-FI")+" TOP 5");
 document.title=config.identifyTitle||("Tunnista "+config.name);
 document.getElementById("game-heading").textContent=config.identifyTitle||("Tunnista "+config.name);
 document.getElementById("game-heading").textContent=config.identifyTitle||("Tunnista "+config.name);
+loadLeaderboard();
 loadMap();
