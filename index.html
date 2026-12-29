@@ -439,11 +439,11 @@ transform:translateX(-50%) scale(1.08);
 /* SANARAJA – kivitaulu osana luolan aarteita */
 .sanaraja-stone {
   top: auto;
-  right: 17%;
-  bottom: 13%;
+  right: 12%;
+  bottom: 21%;
   width: 126px;
-  transform: perspective(420px) rotateX(9deg) rotateZ(-7deg);
-  transform-origin: 50% 82%;
+  transform: perspective(420px) rotateX(9deg) rotateZ(80deg);
+  transform-origin: 50% 50%;
   animation: none;
   z-index: 4;
 }
@@ -480,7 +480,7 @@ transform:translateX(-50%) scale(1.08);
   pointer-events: none;
 }
 .sanaraja-stone:hover {
-  transform: rotate(0deg) translateY(-7px) scale(1.06);
+  transform: perspective(420px) rotateX(9deg) rotateZ(80deg) translateY(-7px) scale(1.06);
   animation-play-state: paused;
 }
 .sanaraja-stone:hover img {
@@ -506,10 +506,10 @@ transform:translateX(-50%) scale(1.08);
   50% { transform: translateY(-7px) rotate(1deg); }
 }
 @keyframes stone-launch {
-  0% { opacity: 1; transform: rotate(3deg) scale(1); }
-  28% { opacity: 1; transform: rotate(-4deg) scale(1.16) translateY(-13px); }
-  58% { opacity: 1; transform: rotate(7deg) scale(1.08) translateY(-27px); }
-  100% { opacity: 0; transform: rotate(14deg) scale(.08) translate(38px,-145px); }
+  0% { opacity: 1; transform: perspective(420px) rotateX(9deg) rotateZ(80deg) scale(1); }
+  28% { opacity: 1; transform: perspective(420px) rotateX(9deg) rotateZ(68deg) scale(1.16) translateY(-13px); }
+  58% { opacity: 1; transform: perspective(420px) rotateX(9deg) rotateZ(94deg) scale(1.08) translateY(-27px); }
+  100% { opacity: 0; transform: perspective(420px) rotateX(9deg) rotateZ(112deg) scale(.08) translate(38px,-145px); }
 }
 @media(max-width:700px) {
   .sanaraja-stone {
