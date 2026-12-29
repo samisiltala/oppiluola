@@ -20,8 +20,11 @@ body{min-height:100dvh}
 .country:focus,.country:focus-visible{outline:0!important;stroke:#080808;stroke-width:1}
 .country.correct-flash{stroke:#fff;stroke-width:3;filter:brightness(1.35)}
 .country.wrong-flash{stroke:#fff;stroke-width:3;filter:brightness(.7) sepia(1) saturate(5) hue-rotate(315deg)}
+.country.answer-reveal{stroke:#fff;stroke-width:3;animation:answerReveal .42s steps(2,end) infinite;filter:brightness(1.9) saturate(1.5)}
 .small-target{fill:var(--yellow);stroke:#111;stroke-width:2;vector-effect:non-scaling-stroke;cursor:pointer}
 .small-target:hover{fill:#fff176;stroke:#fff;stroke-width:3}
+.small-target.answer-reveal{fill:#fff;stroke:#ffd43b;stroke-width:4;animation:answerReveal .42s steps(2,end) infinite;filter:drop-shadow(0 0 12px #ffd43b)}
+@keyframes answerReveal{0%,100%{opacity:1}50%{opacity:.18}}
 #hud{position:absolute;z-index:3;top:0;left:0;right:0;height:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:12px;padding:clamp(10px,2vw,22px);pointer-events:none;text-shadow:0 2px 8px #000}
 #question-wrap{grid-column:2;grid-row:1;text-align:center;justify-self:center;align-self:start;min-width:0}
 #prompt-label{font-size:clamp(9px,1vw,12px);letter-spacing:.18em;color:#c5cbd2;text-transform:uppercase}
