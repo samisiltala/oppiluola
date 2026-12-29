@@ -216,8 +216,8 @@ window.KARTTAPALLO_CONTINENTS = {
           "#e76f51"
       ],
       "bounds": {
-          "minLon": -20,
-          "maxLon": 55,
+          "minLon": -27,
+          "maxLon": 65,
           "minLat": -36,
           "maxLat": 38,
           "midLat": 1
