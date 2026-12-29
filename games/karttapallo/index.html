@@ -57,7 +57,12 @@ html, body {
     font-weight: bold;
     letter-spacing: 3px;
     text-decoration: none;
-    text-shadow: 1px 2px 4px #241307;
+    -webkit-text-stroke: 1px rgba(48, 25, 10, .9);
+    paint-order: stroke fill;
+    text-shadow:
+        1px 2px 3px #1b0d05,
+        0 0 7px rgba(0, 0, 0, .9),
+        0 0 13px rgba(255, 218, 145, .38);
     cursor: pointer;
     transition: all .3s ease;
     white-space: nowrap;
