@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yatzy – prototyyppi</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px;background:#e8e8e8;color:#171717;font-family:Arial,sans-serif}
+main{max-width:1180px;margin:0 auto}
+h1{margin:0 0 14px;text-align:center;letter-spacing:4px}
+.setup,.game{background:#fff;border:1px solid #aaa;padding:16px;margin:0 auto 16px;max-width:900px}
+.setup-row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+.field{display:flex;flex-direction:column;gap:5px}
+input,select,button{font:inherit;padding:9px}
+button{cursor:pointer}
+.primary{background:#222;color:white;border:0;border-radius:4px;padding:12px 24px;font-weight:bold}
+.hidden{display:none!important}
+.players-inputs{display:grid;grid-template-columns:repeat(4,minmax(120px,1fr));gap:8px;margin:12px 0}
+.play-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.turn{font-weight:bold;font-size:1.15rem}
+.stats{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.dice-area{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:20px 0}
+.die{width:76px;height:76px;border:2px solid #555;border-radius:12px;background:#fff;box-shadow:0 3px 5px #0002;display:grid;place-items:center;font-size:48px;line-height:1;cursor:pointer;user-select:none;transition:transform .12s,background .12s,border .12s}
+.die.held{background:#fff2bf;border:4px solid #b8860b;transform:translateY(-7px)}
+.die.rolling{animation:shake .45s ease-in-out}
+@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-13deg) translateY(-4px)}50%{transform:rotate(13deg) translateY(3px)}75%{transform:rotate(-8deg)}}
+.actions{text-align:center;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.status{text-align:center;min-height:24px;margin:10px 0;font-weight:bold}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:white;table-layout:fixed}
+th,td{border:1px solid #777;padding:8px 6px;text-align:center;height:38px}
+th:first-child,td:first-child{width:170px;text-align:left;font-weight:bold;padding-left:12px}
+thead th{border-bottom:3px solid #222}
+.category{cursor:pointer}
+.category.available:hover{background:#fff1c4}
+.category.disabled{color:#999;cursor:default}
+.category.selected{background:#d9f0d7}
+tfoot td{font-weight:bold;border-top:2px solid #222}
+.small{font-size:.85rem;color:#555}
+.rules{max-width:900px;margin:10px auto}
+.rules summary{cursor:pointer;display:inline-block;background:#fff;border:1px solid #aaa;border-radius:20px;padding:7px 13px}
+.rules-content{background:#fff;border:1px solid #aaa;padding:12px;margin-top:8px}
+.end{text-align:center;font-size:1.2rem;font-weight:bold;margin:14px}
+@media(max-width:650px){body{padding:8px}.players-inputs{grid-template-columns:repeat(2,minmax(0,1fr))}.die{width:56px;height:56px;font-size:36px}th:first-child,td:first-child{width:125px}th,td{padding:5px 3px;font-size:.88rem}}
+</style>
+</head>
+<body>
+<main>
+<h1>YATZY</h1>
+<section class="setup" id="setup">
+  <div class="setup-row">
+    <label class="field">Pelimuoto
+      <select id="mode"><option value="classic">Perinteinen Yatzy</option><option value="stock">Varasto-Yatzy</option></select>
+    </label>
+    <label class="field">Pelaajia
+      <select id="playerCount"><option>1</option><option selected>2</option><option>3</option><option>4</option></select>
+    </label>
+  </div>
+  <div class="players-inputs" id="playerNames"></div>
+  <button class="primary" id="start">ALOITA PELI</button>
+</section>
+
+<section class="game hidden" id="game">
+  <div class="play-head">
+    <div class="turn" id="turnLabel"></div>
+    <div class="stats"><span id="throwsLabel">Heitot: 0 / 3</span><span id="stockLabel"></span></div>
+  </div>
+  <div class="dice-area" id="diceArea"></div>
+  <div class="actions">
+    <button class="primary" id="roll">HEITÄ</button>
+    <button id="finish" disabled>VALITSE TULOS</button>
+  </div>
+  <div class="status" id="status">Heitä noppia aloittaaksesi.</div>
+  <div class="small">Voit lukita nopan klikkaamalla sitä. Valitse lopuksi pistetaulukosta täytettävä rivi.</div>
+</section>
+
+<div class="table-wrap">
+<table id="scoreTable" class="hidden">
+<thead id="tableHead"></thead><tbody id="tableBody"></tbody><tfoot id="tableFoot"></tfoot>
+</table>
+</div>
+<details class="rules">
+<summary>ⓘ Säännöt</summary>
+<div class="rules-content">
+<strong>Heittäminen:</strong> Vuorolla heitetään viittä noppaa. Enintään kolme heittoa; heittojen välillä nopat voi lukita klikkaamalla niitä. Valitse lopuksi yksi vapaa pistetaulukon rivi.<br><br>
+<strong>Perinteinen Yatzy:</strong> Vuorolla käyttämättä jääneet heitot eivät siirry eteenpäin.<br>
+<strong>Varasto-Yatzy:</strong> Vuorolla käyttämättä jääneet heitot lisätään omaan varastoon. Varastoheittoja voi kerätä rajattomasti ja käyttää myöhemmillä vuoroilla.<br><br>
+<strong>Pisteytys:</strong> Yläosan bonus on 50 pistettä, kun ykkösten–kuutosten välisummaa on vähintään 63. Yatzy on 50 pistettä.
+</div>
+</details>
+</main>
+<script>
+const categories=[
+ {id:"ones",name:"Ykköset",upper:1},{id:"twos",name:"Kakkoset",upper:2},{id:"threes",name:"Kolmoset",upper:3},
+ {id:"fours",name:"Neloset",upper:4},{id:"fives",name:"Viitoset",upper:5},{id:"sixes",name:"Kuutoset",upper:6},
+ {id:"pair",name:"Pari"},{id:"twoPairs",name:"Kaksi paria"},{id:"threeKind",name:"Kolme samaa"},
+ {id:"fourKind",name:"Neljä samaa"},{id:"smallStraight",name:"Pikku suora"},{id:"largeStraight",name:"Iso suora"},
+ {id:"fullHouse",name:"Täyskäsi"},{id:"chance",name:"Sattuma"},{id:"yatzy",name:"Yatzy"}
+];
+const faces=["⚀","⚁","⚂","⚃","⚄","⚅"];
+let players=[],current=0,mode="classic",dice=[0,0,0,0,0],held=[false,false,false,false,false],throws=0,bank=0,turnStarted=false,gameOver=false;
+const $=id=>document.getElementById(id);
+function renderNameInputs(){
+ const count=Number($("playerCount").value);$("playerNames").innerHTML="";
+ for(let i=0;i<count;i++){const input=document.createElement("input");input.placeholder="Pelaaja "+(i+1);input.value="Pelaaja "+(i+1);input.id="name"+i;$("playerNames").append(input)}
+}
+$("playerCount").addEventListener("change",renderNameInputs);renderNameInputs();
+$("start").addEventListener("click",()=>{
+ mode=$("mode").value;const count=Number($("playerCount").value);
+ players=Array.from({length:count},(_,i)=>({name:$("name"+i).value.trim()||"Pelaaja "+(i+1),scores:{},bank:0}));
+ current=0;gameOver=false;$("setup").classList.add("hidden");$("game").classList.remove("hidden");$("scoreTable").classList.remove("hidden");buildTable();beginTurn();
+});
+function buildTable(){
+ $("tableHead").innerHTML="<tr><th>YATZY</th>"+players.map(p=>"<th>"+escapeHtml(p.name)+"</th>").join("")+"</tr>";
+ $("tableBody").innerHTML=categories.map(c=>"<tr><td>"+c.name+"</td>"+players.map((p,i)=>'<td class="category" data-player="'+i+'" data-cat="'+c.id+'"></td>').join("")+"</tr>").join("");
+ $("tableFoot").innerHTML="<tr><td>Summa</td>"+players.map((p,i)=>'<td id="total'+i+'">0</td>').join("")+"</tr>";
+ $("tableBody").addEventListener("click",tableClick);
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function beginTurn(){
+ throws=0;held=[false,false,false,false,false];dice=[0,0,0,0,0];turnStarted=false;
+ render();$("status").textContent="Heitä noppia aloittaaksesi.";
+}
+function render(){
+ $("turnLabel").textContent=players[current].name+" – vuoro";
+ $("throwsLabel").textContent="Heitot: "+throws+" / 3";
+ $("stockLabel").textContent=mode==="stock"?"Varastoheitot: "+players[current].bank:"";
+ $("diceArea").innerHTML=dice.map((v,i)=>'<button class="die '+(held[i]?"held":"")+'" data-die="'+i+'" '+(!turnStarted?'disabled':'')+' aria-label="Noppa '+(i+1)+(held[i]?", lukittu":", vapaa")+'">'+(v?faces[v-1]:"?")+'</button>').join("");
+ $("diceArea").querySelectorAll(".die").forEach(el=>el.addEventListener("click",()=>{const i=Number(el.dataset.die);held[i]=!held[i];render()}));
+ $("roll").disabled=throws>=3||gameOver;
+ $("finish").disabled=!turnStarted;
+ $("finish").textContent="VALITSE TULOS";
+ updateCategories();
+}
+function updateCategories(){
+ document.querySelectorAll(".category").forEach(cell=>{
+ const p=players[Number(cell.dataset.player)],id=cell.dataset.cat;
+ cell.classList.toggle("disabled",p.scores[id]!==undefined);
+ cell.classList.toggle("available",Number(cell.dataset.player)===current&&p.scores[id]===undefined&&turnStarted);
+ cell.classList.toggle("selected",p.scores[id]!==undefined);
+ cell.textContent=p.scores[id]===undefined?"":p.scores[id];
+ });
+ players.forEach((p,i)=>{$("total"+i).textContent=total(p)});
+}
+function rollDice(){
+ if(throws>=3||gameOver)return;
+ const cost=throws===0?1:1;
+ if(mode==="stock"&&throws===0&&players[current].bank>0){
+   // Each turn begins with three regular rolls; banked rolls are additional and can be used deliberately.
+ }
+ if(!turnStarted){turnStarted=true}
+ const anim=[...$("diceArea").querySelectorAll(".die")];
+ anim.forEach((el,i)=>{if(!held[i])el.classList.add("rolling")});
+ $("roll").disabled=true;
+ setTimeout(()=>{
+  dice=dice.map((v,i)=>held[i]?v:1+Math.floor(Math.random()*6));
+  throws++;render();
+  $("status").textContent=throws===3?"Viimeinen heitto tehty. Valitse pistetaulukosta rivi.":"Lukitse haluamasi nopat tai heitä uudelleen.";
+ },450);
+}
+$("roll").addEventListener("click",rollDice);
+function tableClick(e){
+ const cell=e.target.closest(".category");if(!cell)return;
+ const pi=Number(cell.dataset.player),id=cell.dataset.cat;
+ if(pi!==current||players[pi].scores[id]!==undefined||!turnStarted)return;
+ const score=scoreFor(id,dice);
+ players[pi].scores[id]=score;
+ if(mode==="stock")players[pi].bank+=Math.max(0,3-throws);
+ updateCategories();
+ const finished=players.every(p=>Object.keys(p.scores).length===categories.length);
+ if(finished){gameOver=true;$("status").textContent="Peli päättyi! Voittaja: "+players.reduce((a,b)=>total(a)>=total(b)?a:b).name;$("roll").disabled=true;return}
+ current=(current+1)%players.length;beginTurn();
+}
+function scoreFor(id,d){
+ const counts=Array(7).fill(0);d.forEach(x=>counts[x]++);
+ const sum=d.reduce((a,b)=>a+b,0),vals=counts.slice(1);
+ if(["ones","twos","threes","fours","fives","sixes"].includes(id)){const face=categories.find(c=>c.id===id).upper;return counts[face]*face}
+ if(id==="pair"){for(let n=6;n>=1;n--)if(counts[n]>=2)return n*2;return 0}
+ if(id==="twoPairs"){const pairs=[];for(let n=6;n>=1;n--)if(counts[n]>=2)pairs.push(n);return pairs.length>=2?(pairs[0]+pairs[1])*2:0}
+ if(id==="threeKind"){for(let n=6;n>=1;n--)if(counts[n]>=3)return n*3;return 0}
+ if(id==="fourKind"){for(let n=6;n>=1;n--)if(counts[n]>=4)return n*4;return 0}
+ if(id==="smallStraight")return [1,2,3,4,5].every(n=>counts[n])?15:0;
+ if(id==="largeStraight")return [2,3,4,5,6].every(n=>counts[n])?20:0;
+ if(id==="fullHouse"){const a=vals.includes(3),b=vals.includes(2);return a&&b?sum:0}
+ if(id==="chance")return sum;
+ if(id==="yatzy")return counts.some(n=>n===5)?50:0;
+ return 0;
+}
+function total(p){
+ const upper=categories.slice(0,6).reduce((s,c)=>s+(p.scores[c.id]||0),0);
+ const lower=categories.slice(6).reduce((s,c)=>s+(p.scores[c.id]||0),0);
+ return upper+(upper>=63?50:0)+lower;
+}
