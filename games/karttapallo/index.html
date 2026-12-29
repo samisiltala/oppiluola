@@ -160,6 +160,42 @@ html, body {
     transform: translate(-50%, -50%) scale(1.12);
 }
 
+/* Maanosien nimien pehmeä hover-tausta */
+.europe, .africa, .asia, .americas {
+    isolation: isolate;
+}
+
+.europe::before, .africa::before, .asia::before, .americas::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -10px -18px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse,
+        rgba(0, 0, 0, .68) 0%,
+        rgba(0, 0, 0, .42) 48%,
+        rgba(0, 0, 0, .12) 70%,
+        transparent 82%);
+    filter: blur(9px);
+    opacity: 0;
+    transform: scale(.88);
+    transition: opacity .3s ease, transform .3s ease;
+    pointer-events: none;
+}
+
+.europe:hover::before, .africa:hover::before,
+.asia:hover::before, .americas:hover::before,
+.europe:focus-visible::before, .africa:focus-visible::before,
+.asia:focus-visible::before, .americas:focus-visible::before {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.europe:focus-visible, .africa:focus-visible,
+.asia:focus-visible, .americas:focus-visible {
+    outline: none;
+}
+
 /* Pergamenttivalikko */
 
 .modal {
