@@ -112,7 +112,7 @@ $("start").addEventListener("click",()=>{
 });
 function buildTable(){
  $("tableHead").innerHTML="<tr><th>YATZY</th>"+players.map(p=>"<th>"+escapeHtml(p.name)+"</th>").join("")+"</tr>";
- $("tableBody").innerHTML=categories.map(c=>"<tr><td>"+c.name+"</td>"+players.map((p,i)=>'<td class="category" data-player="'+i+'" data-cat="'+c.id+'"></td>').join("")+"</tr>").join("");
+ $("tableBody").innerHTML=categories.slice(0,6).map(c=>"<tr><td>"+c.name+"</td>"+players.map((p,i)=>'<td class="category" data-player="'+i+'" data-cat="'+c.id+'"></td>').join("")+"</tr>").join("")+"<tr><td>Välisummaa</td>"+players.map((p,i)=>'<td id="subtotal'+i+'">0</td>').join("")+"</tr>"+categories.slice(6).map(c=>"<tr><td>"+c.name+"</td>"+players.map((p,i)=>'<td class="category" data-player="'+i+'" data-cat="'+c.id+'"></td>').join("")+"</tr>").join("");
  $("tableFoot").innerHTML="<tr><td>Summa</td>"+players.map((p,i)=>'<td id="total'+i+'">0</td>').join("")+"</tr>";
  $("tableBody").addEventListener("click",tableClick);
 }
@@ -138,7 +138,7 @@ function updateCategories(){
  cell.classList.toggle("selected",p.scores[id]!==undefined);
  cell.textContent=p.scores[id]===undefined?"":p.scores[id];
  });
- players.forEach((p,i)=>{$("total"+i).textContent=total(p)});
+ players.forEach((p,i)=>{const upper=categories.slice(0,6).reduce((s,c)=>s+(p.scores[c.id]||0),0);$("subtotal"+i).textContent=upper;$("total"+i).textContent=total(p)});
 }
 function rollDice(){
  if(throws>=turnMax||gameOver)return;
