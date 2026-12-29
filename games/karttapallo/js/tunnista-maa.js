@@ -189,10 +189,18 @@ function choose(country){
   updateStats();
 
   if(lives<=0){
+   // Näytä oikea vastaus kartalla ennen pelin päättymistä.
+   question.classList.remove("wrong-answer");
+   question.textContent=current.name.toLocaleUpperCase("fi-FI");
+   const revealElements=[...current.group.querySelectorAll("path"),...targets.querySelectorAll(".small-target")];
+   const countryDot=[...targets.children].find(dot=>dot.getAttribute("aria-label")===current.name);
+   if(countryDot)countryDot.classList.add("answer-reveal");
+   current.group.querySelectorAll("path").forEach(path=>path.classList.add("answer-reveal"));
    feedbackTimeout=window.setTimeout(()=>{
-    question.classList.remove("wrong-answer");
+    current.group.querySelectorAll("path").forEach(path=>path.classList.remove("answer-reveal"));
+    if(countryDot)countryDot.classList.remove("answer-reveal");
     endGame("Elämät loppuivat.");
-   },750);
+   },2500);
   }else{
    feedbackTimeout=window.setTimeout(()=>{
     question.classList.remove("wrong-answer");
