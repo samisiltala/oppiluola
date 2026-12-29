@@ -73,6 +73,34 @@ html, body {
     transform: translate(-50%, -50%) scale(1.12);
 }
 
+/* Afrikka */
+.africa {
+    position: absolute;
+    left: 56%;
+    top: 57%;
+    transform: translate(-50%, -50%);
+    padding: 12px 18px;
+    color: #f5d58b;
+    font-size: clamp(15px, 2vw, 27px);
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-decoration: none;
+    text-shadow: 1px 2px 4px #241307;
+    cursor: pointer;
+    transition: all .3s ease;
+    white-space: nowrap;
+}
+
+.africa:hover {
+    color: #fff3c4;
+    text-shadow:
+        0 0 5px #fff0b0,
+        0 0 14px #f4c45f,
+        0 0 28px #e6a936,
+        2px 3px 5px #241307;
+    transform: translate(-50%, -50%) scale(1.12);
+}
+
 /* Pergamenttivalikko */
 
 .modal {
@@ -224,6 +252,9 @@ html, body {
         <a href="#" class="europe" id="europeButton">
             EUROOPPA
         </a>
+        <a href="#" class="africa" id="africaButton">
+            AFRIKKA
+        </a>
     </div>
 
 </main>
@@ -232,6 +263,13 @@ html, body {
     <div class="parchment">
         <a href="palapeli.html">Eurooppa – palapeli</a>
         <a href="tunnista-maa.html">Tunnista maa</a>
+    </div>
+</div>
+
+<div class="modal" id="africaModal">
+    <div class="parchment">
+        <a href="palapeli.html?continent=africa">Afrikka – palapeli</a>
+        <a href="tunnista-maa.html?continent=africa">Tunnista maa</a>
     </div>
 </div>
 
@@ -267,22 +305,27 @@ fullscreenButton.addEventListener("click", async () => {
 document.addEventListener("fullscreenchange", updateFullscreenButton);
 updateFullscreenButton();
 
-const modal = document.getElementById("europeModal");
+const europeModal = document.getElementById("europeModal");
+const africaModal = document.getElementById("africaModal");
 
-document.getElementById("europeButton").addEventListener("click", event => {
-    event.preventDefault();
-    modal.classList.add("open");
-});
+function setupContinentMenu(buttonId, modal) {
+    document.getElementById(buttonId).addEventListener("click", event => {
+        event.preventDefault();
+        modal.classList.add("open");
+    });
 
-modal.addEventListener("click", event => {
-    if (event.target === modal) {
-        modal.classList.remove("open");
-    }
-});
+    modal.addEventListener("click", event => {
+        if (event.target === modal) modal.classList.remove("open");
+    });
+}
+
+setupContinentMenu("europeButton", europeModal);
+setupContinentMenu("africaButton", africaModal);
 
 document.addEventListener("keydown", event => {
     if (event.key === "Escape") {
-        modal.classList.remove("open");
+        europeModal.classList.remove("open");
+        africaModal.classList.remove("open");
     }
 });
 </script>
