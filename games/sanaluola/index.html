@@ -45,13 +45,17 @@ button {
 }
 
 #matrixCanvas {
-  position: absolute;
+  position: fixed;
   inset: 0;
-  width: 100%;
-  height: 100%;
+  width: 100vw;
+  height: 100vh;
   pointer-events: none;
-  opacity: 0.18;
+  opacity: 0.25;
   z-index: 0;
+}
+
+body.game-active #matrixCanvas {
+  opacity: 0.18;
 }
 
 #nameInput {
@@ -282,6 +286,8 @@ button {
 /* ── PELI – DESKTOP-LAYOUT ──────────────────────────── */
 
 .container {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: 200px 1fr 220px;
   gap: 30px;
@@ -799,10 +805,11 @@ button {
 
 <div id="app">
 
-<a href="../../index.html" class="homeButton">Koti</a>
+<canvas id="matrixCanvas" aria-hidden="true"></canvas>
+
+<a href="../../index.html" class="homeButton"></a>
 
 <div id="overlay">
-  <canvas id="matrixCanvas"></canvas>
   <div class="overlayBox">
     <h2 id="gameTitle">SALAISET SANAT</h2>
     <input id="nameInput" placeholder="Nimesi" maxlength="6">
@@ -963,6 +970,8 @@ function startMatrix() {
 /* ── ALOITUS ─────────────────────────────────────────── */
 
 function startGame() {
+  document.body.classList.add("game-active")
+
   if (document.documentElement.requestFullscreen) {
     document.documentElement.requestFullscreen().catch(() => {})
   }
