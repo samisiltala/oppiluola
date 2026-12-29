@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Karttapallo – Tunnista Amerikan maat</title>
+<style>
+:root{color-scheme:dark;--ink:#f7f8fb;--muted:#aab4c4;--accent:#ff4658;--panel:#111722;--line:#fff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#05070b;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 24px}
+h1{font-size:clamp(22px,3vw,34px);margin:0;letter-spacing:1px}
+header p{margin:4px 0 0;color:var(--muted);font-size:13px}
+#score{font-weight:800;color:var(--accent);white-space:nowrap}
+main{max-width:1450px;margin:auto;padding:0 18px 20px;display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:14px}
+.board,.side{background:var(--panel);border:1px solid #293242;border-radius:14px;padding:12px}
+svg{display:block;width:100%;height:auto;max-height:calc(100vh - 130px);background:#dce9ed;border-radius:9px}
+.country{stroke:#fff;stroke-width:.7;vector-effect:non-scaling-stroke;fill:#9eb4c3;transition:fill .15s}
+.country.target{fill:#ff4658;stroke:#fff;stroke-width:1.8}
+.country.correct{fill:#56c596}
+.side{display:flex;flex-direction:column;gap:14px}
+.kicker{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:1.5px}
+.question{font-size:22px;font-weight:750;line-height:1.3}
+.hint{font-size:13px;color:var(--muted);line-height:1.5}
+#choices{display:grid;gap:9px}
+.choice{background:#1b2533;border:1px solid #344256;color:#fff;padding:13px 12px;border-radius:9px;text-align:left;font-size:15px;font-weight:650;cursor:pointer}
+.choice:hover:not(:disabled){border-color:var(--accent);background:#252f3d}
+.choice:disabled{opacity:.9;cursor:default}
+.choice.good{background:#174d3c;border-color:#56c596}
+.choice.bad{background:#54212b;border-color:#ff6574}
+#feedback{min-height:48px;color:#f5dca0;font-weight:650;line-height:1.4}
+button.primary{background:#b91c32;border:1px solid #ff4658;color:#fff;border-radius:9px;padding:13px 16px;font-weight:800;cursor:pointer}
+button.primary:hover{filter:brightness(1.15)}
+.stats{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;border-top:1px solid #293242;padding-top:12px}
+@media(max-width:850px){main{grid-template-columns:1fr}.side{order:-1}svg{max-height:none}}
+</style>
+</head>
+<body>
+<header><div><h1>Tunnista Amerikan maat</h1><p>Katso punaisella merkittyä maata ja valitse sen nimi.</p></div><div id="score">0 pistettä</div></header>
+<main>
+<section class="board"><svg id="map" viewBox="0 0 1000 1000" role="img" aria-label="Amerikan kartta"><rect width="1000" height="1000" fill="#dce9ed"/><g id="countries"></g></svg></section>
+<aside class="side">
+ <div class="kicker" id="round">KIERROS 1</div>
+ <div class="question">Mikä maa on merkitty punaisella?</div>
+ <div class="hint">Valitse oikea nimi neljästä vaihtoehdosta. Kartta pysyy näkyvissä koko tehtävän ajan.</div>
+ <div id="choices"></div>
+ <div id="feedback" aria-live="polite">Valitse vastaus aloittaaksesi.</div>
+ <button class="primary" id="next" type="button" disabled>SEURAAVA MAA</button>
+ <div class="stats"><span>Oikein: <strong id="correct">0</strong></span><span>Vastattu: <strong id="answered">0</strong></span></div>
+</aside>
+</main>
+<script>
+const NS="http://www.w3.org/2000/svg";
+const names={CA:"Kanada",US:"Yhdysvallat",MX:"Meksiko",GL:"Grönlanti",BZ:"Belize",GT:"Guatemala",SV:"El Salvador",HN:"Honduras",NI:"Nicaragua",CR:"Costa Rica",PA:"Panama",BS:"Bahama",CU:"Kuuba",JM:"Jamaika",HT:"Haiti",DO:"Dominikaaninen tasavalta",AG:"Antigua ja Barbuda",KN:"Saint Kitts ja Nevis",DM:"Dominica",LC:"Saint Lucia",VC:"Saint Vincent ja Grenadiinit",BB:"Barbados",GD:"Grenada",TT:"Trinidad ja Tobago",GY:"Guyana",SR:"Suriname",VE:"Venezuela",CO:"Kolumbia",EC:"Ecuador",PE:"Peru",BR:"Brasilia",BO:"Bolivia",PY:"Paraguay",CL:"Chile",AR:"Argentiina",UY:"Uruguay"};
+const codes=Object.keys(names),minLon=-180,maxLon=-30,minLat=-57,maxLat=84,midLat=13.5,cos=Math.cos(midLat*Math.PI/180),W=1000,H=1000,pad={x:55,y:35};
+const rawW=(maxLon-minLon)*cos,rawH=maxLat-minLat,scale=Math.min((W-pad.x*2)/rawW,(H-pad.y*2)/rawH),mapW=rawW*scale,mapH=rawH*scale,offsetX=(W-mapW)/2,offsetY=(H-mapH)/2;
+const project=p=>[offsetX+(p[0]-minLon)*cos*scale,offsetY+(maxLat-p[1])*scale];
+const layer=document.getElementById("countries"),choiceBox=document.getElementById("choices");
+const paths=new Map();let current=null,correct=0,answered=0,score=0,locked=false;
+function svgEl(tag,attrs={}){const e=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);return e}
+function makePath(geometry){const polygons=geometry.type==="Polygon"?[geometry.coordinates]:geometry.coordinates;let d="";for(const polygon of polygons)for(const ring of polygon){if(!ring.length)continue;const a=project(ring[0]);d+="M"+a[0].toFixed(2)+","+a[1].toFixed(2);for(let i=1;i<ring.length;i++){const p=project(ring[i]);d+="L"+p[0].toFixed(2)+","+p[1].toFixed(2)}d+="Z"}return d}
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function nextQuestion(){
+ if(current)paths.get(current)?.classList.remove("target","correct");
+ locked=false;document.getElementById("next").disabled=true;
+ current=codes[Math.floor(Math.random()*codes.length)];
+ paths.get(current)?.classList.add("target");
+ document.getElementById("round").textContent="KIERROS "+(answered+1);
+ document.getElementById("feedback").textContent="Valitse oikea vastaus.";
+ const wrong=shuffle(codes.filter(c=>c!==current)).slice(0,3);
+ const options=shuffle([current,...wrong]);choiceBox.replaceChildren();
+ for(const code of options){const b=document.createElement("button");b.className="choice";b.textContent=names[code];b.addEventListener("click",()=>answer(code,b));choiceBox.appendChild(b)}
+}
+function answer(code,button){
+ if(locked)return;locked=true;answered++;
+ const buttons=[...choiceBox.children];buttons.forEach(b=>b.disabled=true);
+ const good=code===current;
+ if(good){correct++;score+=10;button.classList.add("good");paths.get(current)?.classList.add("correct");document.getElementById("feedback").textContent="Oikein! "+names[current]+"."}
+ else{button.classList.add("bad");buttons.find(b=>b.textContent===names[current])?.classList.add("good");document.getElementById("feedback").textContent="Ei aivan. Oikea vastaus on "+names[current]+"."}
+ if(!good)paths.get(current)?.classList.add("correct");
+ document.getElementById("correct").textContent=correct;document.getElementById("answered").textContent=answered;document.getElementById("score").textContent=score+" pistettä";
+ document.getElementById("next").disabled=false;
+}
+async function start(){
+ try{
+  const res=await fetch("https://cdn.jsdelivr.net/gh/datasets/geo-countries@master/data/countries.geojson");
+  if(!res.ok)throw new Error("Kartta-aineiston lataus epäonnistui ("+res.status+").");
+  const data=await res.json();
+  for(const f of data.features){const code=f.properties["ISO3166-1-Alpha-2"];if(!names[code])continue;const p=svgEl("path",{d:makePath(f.geometry),class:"country"});const title=svgEl("title");title.textContent=names[code];p.appendChild(title);layer.appendChild(p);paths.set(code,p)}
+  if(paths.size!==codes.length)throw new Error("Kaikkia maita ei saatu ladattua ("+paths.size+"/"+codes.length+").");
+  nextQuestion();
+ }catch(e){document.getElementById("feedback").textContent=e.message;console.error(e)}
+}
+document.getElementById("next").addEventListener("click",nextQuestion);
+start();
+</script>
+</body>
+</html>
