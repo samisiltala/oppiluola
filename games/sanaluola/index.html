@@ -1444,12 +1444,48 @@ function newGame() {
 
 /* ── OTSIKKOANIMAATIO ────────────────────────────────── */
 
+// Pehmeä, matala syntetisaattoripulssi otsikon kirjainten lukittuessa.
+let titleAudioContext = null
+
+function playTitleTone() {
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext
+  if (!AudioContextClass) return
+
+  if (!titleAudioContext) titleAudioContext = new AudioContextClass()
+  if (titleAudioContext.state === "suspended") {
+    titleAudioContext.resume().catch(() => {})
+  }
+
+  const now = titleAudioContext.currentTime
+  const oscillator = titleAudioContext.createOscillator()
+  const filter = titleAudioContext.createBiquadFilter()
+  const gain = titleAudioContext.createGain()
+
+  oscillator.type = "sine"
+  oscillator.frequency.setValueAtTime(165, now)
+  oscillator.frequency.exponentialRampToValueAtTime(82, now + 0.16)
+
+  filter.type = "lowpass"
+  filter.frequency.setValueAtTime(420, now)
+
+  gain.gain.setValueAtTime(0.0001, now)
+  gain.gain.exponentialRampToValueAtTime(0.11, now + 0.025)
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.19)
+
+  oscillator.connect(filter)
+  filter.connect(gain)
+  gain.connect(titleAudioContext.destination)
+
+  oscillator.start(now)
+  oscillator.stop(now + 0.2)
+}
+
 function animateTitle() {
   const el = document.getElementById("gameTitle")
-  const bip = document.getElementById("bip")
   const original = "SALAISET SANAT"
   const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ#@!?$%&"
   let iteration = 0
+  let soundStep = 0
 
   const interval = setInterval(() => {
     let text = ""
@@ -1458,7 +1494,13 @@ function animateTitle() {
       text += i < iteration ? original[i] : chars[Math.floor(Math.random() * chars.length)]
     }
     el.textContent = text
-    if (bip) { bip.currentTime = 0; bip.play().catch(() => {}) }
+
+    // Ääni vain joka toisen kirjaimen lukittuessa.
+    if (Math.floor(iteration) > soundStep && Math.floor(iteration) % 2 === 0) {
+      playTitleTone()
+    }
+    soundStep = Math.floor(iteration)
+
     iteration += 0.30
     if (iteration >= original.length) {
       clearInterval(interval)
