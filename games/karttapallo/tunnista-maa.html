@@ -23,6 +23,13 @@ body{min-height:100dvh}
 .country.wrong-flash{stroke:#fff;stroke-width:3;filter:brightness(.7) sepia(1) saturate(5) hue-rotate(315deg)}
 .country.answer-reveal{stroke:#fff;stroke-width:3;animation:answerReveal .42s steps(2,end) infinite;filter:brightness(1.9) saturate(1.5)}
 .small-target{fill:var(--yellow);stroke:#111;stroke-width:2;vector-effect:non-scaling-stroke;cursor:pointer}
+.caribbean-inset-frame{fill:#050505;stroke:#ffd43b;stroke-width:2;vector-effect:non-scaling-stroke}
+.caribbean-inset-title{fill:#ffd43b;font:700 10px system-ui,Arial,sans-serif;letter-spacing:1px}
+.caribbean-country{stroke:#080808;stroke-width:1;stroke-linejoin:round;vector-effect:non-scaling-stroke;cursor:pointer}
+.caribbean-country:hover{filter:brightness(1.25)}
+.caribbean-dot{stroke-width:1.5}
+.caribbean-region{fill:none;stroke:#ffd43b;stroke-width:2;stroke-dasharray:6 4;vector-effect:non-scaling-stroke;pointer-events:none}
+.caribbean-connector{fill:none;stroke:#ffd43b;stroke-width:1.5;stroke-dasharray:5 4;opacity:.85;vector-effect:non-scaling-stroke;pointer-events:none}
 .small-target:hover{fill:#fff176;stroke:#fff;stroke-width:3}
 .small-target.answer-reveal{fill:#fff;stroke:#ffd43b;stroke-width:4;animation:answerReveal .42s steps(2,end) infinite;filter:drop-shadow(0 0 12px #ffd43b)}
 @keyframes answerReveal{0%,100%{opacity:1}50%{opacity:.18}}
