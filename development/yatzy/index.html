@@ -34,6 +34,10 @@ tbody tr:nth-child(7) td{border-top:2px solid #333;border-bottom:2px solid #333}
 tfoot td{font-weight:bold;border-top:3px double #222;background:#e1dacb}
 .play-panel{position:relative;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(10px,2vw,28px);border:1px solid #4b4337;border-radius:5px;background:linear-gradient(145deg,rgba(65,57,47,.68),rgba(17,16,15,.8));box-shadow:inset 0 1px 18px #0009,0 8px 25px #0007}
 .play-head{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid #6b5b40;padding:0 0 12px}
+.turn{font-weight:bold;font-size:clamp(25px,3vw,42px);letter-spacing:2px;color:#f0dfb8;text-shadow:0 3px 5px #000}
+.stats{display:flex;gap:12px;align-items:center;flex-wrap:wrap;color:#e6d3aa;font-size:clamp(20px,2.1vw,30px);font-weight:bold;letter-spacing:1px;text-shadow:0 2px 4px #000}
+#stockLabel{font-size:clamp(11px,1vw,14px);color:#cdbb95;letter-spacing:0;font-weight:normal}
+
 .turn{font-weight:bold;font-size:clamp(15px,1.5vw,22px);color:#e8d6ad}
 .stats{display:flex;gap:12px;align-items:center;flex-wrap:wrap;color:#cdbb95;font-size:clamp(11px,1vw,14px)}
 .dice-area{width:min(100%,700px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));justify-items:center;align-items:center;gap:clamp(7px,1.1vw,16px);margin:clamp(20px,5vh,55px) auto}
@@ -45,8 +49,17 @@ tfoot td{font-weight:bold;border-top:3px double #222;background:#e1dacb}
 .die.rolling{animation:shake .48s ease-in-out}
 @keyframes shake{0%,100%{transform:rotate(0) translateY(0)}20%{transform:rotate(-16deg) translateY(-8px)}45%{transform:rotate(18deg) translateY(4px)}70%{transform:rotate(-12deg) translateY(-3px)}}
 .actions{text-align:center;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+#roll{width:clamp(112px,10vw,150px);height:clamp(112px,10vw,150px);border-radius:50%;padding:0;border:4px solid #d6bd83;background:radial-gradient(circle at 34% 26%,#c9a76b 0%,#98713d 43%,#65451f 78%,#392614 100%);box-shadow:inset 0 3px 7px #f4dfad99,inset 0 -8px 12px #281809aa,0 8px 16px #000b,0 0 0 5px #44321f;letter-spacing:2px;font-size:clamp(17px,1.7vw,24px);transition:transform .12s,filter .12s,box-shadow .12s}
+#roll:hover:not(:disabled){filter:brightness(1.16);transform:translateY(-3px);box-shadow:inset 0 3px 7px #f4dfad99,inset 0 -8px 12px #281809aa,0 12px 19px #000c,0 0 0 5px #5b4328}
+#roll:active:not(:disabled){transform:translateY(3px);box-shadow:inset 0 5px 12px #281809aa,0 3px 7px #000b,0 0 0 5px #44321f}
+.die:not(:disabled){transition:transform .16s,box-shadow .16s,filter .16s}
+.die:not(:disabled):hover{transform:translateY(-5px) scale(1.04);filter:brightness(1.08);box-shadow:inset 2px 2px 4px #fff,inset -4px -5px 8px #8e877b,0 12px 16px #000b}
+.die.flash{animation:dieFlash .28s ease-out}
+@keyframes dieFlash{0%{filter:brightness(1)}45%{filter:brightness(1.9);box-shadow:0 0 22px #f7d98b, inset 2px 2px 4px #fff}100%{filter:brightness(1)}}
+.category.flash-result{animation:scoreFlash .65s ease-out}
+@keyframes scoreFlash{0%{background:#fff4b8;color:#16110b;transform:scale(1.08)}55%{background:#e8c86f;color:#16110b}100%{background:#d8d0bd;color:#201b15}}
 .status{text-align:center;min-height:24px;margin:10px 0;color:#d9c9a7;font-weight:bold;font-size:clamp(12px,1.1vw,15px)}
-.small{font-size:clamp(10px,.9vw,13px);color:#9e927c;text-align:center}
+.small{font-size:clamp(10px,.9vw,13px);color:#b6a789;text-align:center;letter-spacing:.3px}
 .rules{position:relative;z-index:3;align-self:flex-end;margin-top:8px}
 .rules summary{cursor:pointer;display:inline-block;color:#cdbb95;border:1px solid #62543e;border-radius:20px;padding:6px 12px;font-size:12px}
 .rules-content{position:absolute;right:0;bottom:32px;width:min(380px,80vw);background:#e8dfcc;color:#211d17;border:1px solid #897653;padding:12px;box-shadow:0 5px 18px #000a;font-size:13px}
@@ -79,11 +92,11 @@ tfoot td{font-weight:bold;border-top:3px double #222;background:#e1dacb}
 </table>
 </div>
 <section class="play-panel">
-<div class="play-head"><div class="turn" id="turnLabel"></div><div class="stats"><span id="throwsLabel">Heitot: 0 / 3</span><span id="stockLabel"></span></div></div>
+<div class="play-head"><div class="turn" id="turnLabel"></div><div class="stats"><span id="throwsLabel">HEITTO 0</span><span id="stockLabel"></span></div></div>
 <div class="dice-area" id="diceArea"></div>
 <div class="actions"><button class="primary" id="roll">HEITÄ</button></div>
-<div class="status" id="status">Heitä noppia aloittaaksesi.</div>
-<div class="small">Lukitse nopat klikkaamalla niitä.</div>
+<div class="small">Lukitse nopat klikkaamalla niitä</div>
+<div class="status" id="status" aria-live="polite"></div>
 </section>
 </section>
 <details class="rules">
@@ -133,11 +146,15 @@ function pipMarkup(value){
  return '<span class="pips">'+Array.from({length:9},(_,i)=>'<i class="pip '+(patterns[value]?.includes(i)?"on":"")+'"></i>').join("")+'</span>';
 }
 function render(){
- $("turnLabel").textContent=players[current].name+" – vuoro";
- $("throwsLabel").textContent="Heitot: "+throws+" / "+turnMax;
+ $("turnLabel").textContent=players[current].name.toLocaleUpperCase("fi-FI");
+ $("throwsLabel").textContent="HEITTO "+(throws+1);
  $("stockLabel").textContent=mode==="stock"?"Varastoheitot: "+players[current].bank:"";
  $("diceArea").innerHTML=dice.map((v,i)=>'<button class="die '+(held[i]?"held":"")+'" data-die="'+i+'" '+(!turnStarted?'disabled':'')+' aria-label="Noppa '+(i+1)+(held[i]?", lukittu":", vapaa")+'">'+pipMarkup(v)+'</button>').join("");
- $("diceArea").querySelectorAll(".die").forEach(el=>el.addEventListener("click",()=>{const i=Number(el.dataset.die);held[i]=!held[i];render()}));
+ $("diceArea").querySelectorAll(".die").forEach(el=>el.addEventListener("click",()=>{
+  const i=Number(el.dataset.die);held[i]=!held[i];playCue("lock");
+  render();
+  const updated=$("diceArea").querySelector('[data-die="'+i+'"]');if(updated){updated.classList.add("flash");setTimeout(()=>updated.classList.remove("flash"),300);}
+ }));
  $("roll").disabled=throws>=turnMax||gameOver;
  updateCategories();
 }
@@ -151,6 +168,21 @@ function updateCategories(){
  });
  players.forEach((p,i)=>{const upper=categories.slice(0,6).reduce((s,c)=>s+(p.scores[c.id]||0),0);$("subtotal"+i).textContent=upper;$("total"+i).textContent=total(p)});
 }
+let audioContext;
+function playCue(kind){
+ try{
+  audioContext=audioContext||new (window.AudioContext||window.webkitAudioContext)();
+  if(audioContext.state==="suspended")audioContext.resume();
+  const osc=audioContext.createOscillator(),gain=audioContext.createGain();
+  osc.connect(gain);gain.connect(audioContext.destination);
+  const now=audioContext.currentTime;
+  osc.type=kind==="score"?"sine":"triangle";
+  osc.frequency.setValueAtTime(kind==="score"?760:520,now);
+  osc.frequency.exponentialRampToValueAtTime(kind==="score"?1120:680,now+.075);
+  gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(kind==="score"?.11:.055,now+.012);gain.gain.exponentialRampToValueAtTime(.0001,now+.13);
+  osc.start(now);osc.stop(now+.14);
+ }catch(e){}
+}
 function rollDice(){
  if(throws>=turnMax||gameOver)return;
  const sound=$("rollSound");if(sound){sound.currentTime=0;sound.play().catch(()=>{});}
@@ -161,7 +193,7 @@ function rollDice(){
  setTimeout(()=>{
   dice=dice.map((v,i)=>held[i]?v:1+Math.floor(Math.random()*6));
   throws++;render();
-  $("status").textContent=throws===turnMax?"Viimeinen heitto tehty. Valitse pistetaulukosta rivi.":"Lukitse haluamasi nopat tai heitä uudelleen. Voit myös kirjata tuloksen nyt.";
+  $("status").textContent="";
   $("throwsLabel").textContent="Heitot: "+throws+" / "+turnMax;
  },450);
 }
@@ -172,8 +204,10 @@ function tableClick(e){
  if(pi!==current||players[pi].scores[id]!==undefined||!turnStarted)return;
  const score=scoreFor(id,dice);
  players[pi].scores[id]=score;
+ playCue("score");
  if(mode==="stock")players[pi].bank=Math.max(0,turnMax-throws);
  updateCategories();
+ const scoredCell=document.querySelector('.category[data-player="'+pi+'"][data-cat="'+id+'"]');if(scoredCell){scoredCell.classList.remove("flash-result");void scoredCell.offsetWidth;scoredCell.classList.add("flash-result");}
  const finished=players.every(p=>Object.keys(p.scores).length===categories.length);
  if(finished){gameOver=true;$("status").textContent="Peli päättyi! Voittaja: "+players.reduce((a,b)=>total(a)>=total(b)?a:b).name;$("roll").disabled=true;return}
  current=(current+1)%players.length;beginTurn();
