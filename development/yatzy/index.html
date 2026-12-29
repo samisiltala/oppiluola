@@ -71,6 +71,8 @@ tfoot td{font-weight:bold;border-top:3px double #222;background:#e1dacb}
 <body>
 <main>
 <audio id="rollSound" preload="auto" src="audio/nopat.mp3"></audio>
+<audio id="scoreSound" preload="auto" src="audio/ding.mp3"></audio>
+<audio id="turnSound" preload="auto" src="audio/knock.mp3"></audio>
 <section class="setup" id="setup">
   <div class="setup-row">
     <label class="field">Pelimuoto
@@ -171,6 +173,11 @@ function updateCategories(){
 }
 let audioContext;
 function playCue(kind){
+ if(kind==="score"||kind==="turn"){
+  const sound=$(kind==="score"?"scoreSound":"turnSound");
+  if(sound){sound.currentTime=0;sound.play().catch(()=>{});}
+  return;
+ }
  try{
   audioContext=audioContext||new (window.AudioContext||window.webkitAudioContext)();
   if(audioContext.state==="suspended")audioContext.resume();
