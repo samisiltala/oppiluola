@@ -174,10 +174,45 @@ html, body {
     background: rgba(0, 0, 0, .72);
     text-shadow: 0 0 10px #f3c76e;
 }
+
+/* Koko näytön painike */
+.fullscreen-button {
+    position: fixed;
+    top: 16px;
+    right: 18px;
+    z-index: 12;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(213, 173, 91, .7);
+    border-radius: 7px;
+    color: #f5d58b;
+    background: rgba(0, 0, 0, .5);
+    cursor: pointer;
+    transition: .2s;
+}
+.fullscreen-button:hover {
+    color: #fff1bd;
+    background: rgba(0, 0, 0, .78);
+    box-shadow: 0 0 12px rgba(243, 199, 110, .35);
+}
+.fullscreen-button svg { width: 22px; height: 22px; }
+.fullscreen-button:focus-visible { outline: 2px solid #fff1bd; outline-offset: 3px; }
+
 </style>
 </head>
 
 <body>
+
+
+<button class="fullscreen-button" id="fullscreenButton" type="button"
+        aria-label="Siirry koko näytön tilaan" title="Koko näyttö">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/>
+    </svg>
+</button>
 
 <main class="map-stage">
 
@@ -205,6 +240,33 @@ html, body {
 </a>
 
 <script>
+
+const fullscreenButton = document.getElementById("fullscreenButton");
+
+function updateFullscreenButton() {
+    const active = Boolean(document.fullscreenElement);
+    fullscreenButton.setAttribute("aria-label", active ? "Poistu koko näytön tilasta" : "Siirry koko näytön tilaan");
+    fullscreenButton.title = active ? "Poistu koko näytöstä (Esc)" : "Koko näyttö";
+    fullscreenButton.innerHTML = active
+        ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v5H3M16 3v5h5M3 16h5v5M21 16h-5v5"/></svg>'
+        : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/></svg>';
+}
+
+fullscreenButton.addEventListener("click", async () => {
+    try {
+        if (document.fullscreenElement) {
+            await document.exitFullscreen();
+        } else if (document.documentElement.requestFullscreen) {
+            await document.documentElement.requestFullscreen();
+        }
+    } catch (error) {
+        console.warn("Koko näytön tilan vaihtaminen ei onnistunut:", error);
+    }
+});
+
+document.addEventListener("fullscreenchange", updateFullscreenButton);
+updateFullscreenButton();
+
 const modal = document.getElementById("europeModal");
 
 document.getElementById("europeButton").addEventListener("click", event => {
