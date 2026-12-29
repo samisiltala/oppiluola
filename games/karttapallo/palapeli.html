@@ -6,7 +6,7 @@
 <title>Karttapallo – palapeli</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=VT323&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--ink:#fff;--muted:#b7c0d0;--paper:#000;--sea:#000;--green:#ff3b4e}
 *{box-sizing:border-box}
@@ -81,6 +81,16 @@ body.theme-light #theme-toggle{background:#172033;color:#fff;border-color:#47556
 .karttapallo-home svg{width:22px;height:22px;display:block}
 .karttapallo-home:focus-visible{outline:2px solid #fff;outline-offset:3px}
 
+
+#leaderboard{margin:0 0 12px;padding:9px 10px;border:1px solid #ff4658;background:#080808;border-radius:8px;color:#ff684d;font-family:"VT323",monospace}
+#leaderboard-title{font-size:21px;letter-spacing:1px;margin-bottom:5px}
+.leaderboard-row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:19px;line-height:1.15}
+.leaderboard-row strong{font-weight:700;color:#ff684d;white-space:nowrap}
+#leaderboard-rows:empty{min-height:8px}
+#puzzle-nickname-form{margin:0 0 10px;padding:9px;border:1px solid #ff4658;border-radius:8px;background:#111}
+#puzzle-nickname-form[hidden]{display:none}
+#puzzle-nickname-form p{font-size:11px;color:#ff684d;margin:0 0 7px}
+#puzzle-nickname-form input{width:100%;padding:8px;margin-bottom:7px;background:#000;color:#fff;border:1px solid #ff4658;border-radius:6px;font:inherit}
 </style>
 </head>
 <body>
@@ -105,6 +115,8 @@ body.theme-light #theme-toggle{background:#172033;color:#fff;border-color:#47556
  </section>
  <aside id="tray">
   <div class="tray-head"><strong>Maapalat</strong><small>Valitse pala ja raahaa se kartalle. Oikein sijoitettu pala lukittuu.</small></div>
+  <div id="leaderboard"><div id="leaderboard-title">TOP 5</div><div id="leaderboard-rows">LADATAAN…</div></div>
+  <form id="puzzle-nickname-form" hidden><p id="puzzle-nickname-message"></p><input id="puzzle-nickname" type="text" minlength="1" maxlength="5" pattern="[A-Za-z0-9]{1,5}" autocomplete="nickname" aria-label="Enintään viiden merkin nimimerkki" required><button id="save-puzzle-nickname" type="submit">TALLENNA ENNÄTYS</button></form>
   <div class="modebar"><button id="training" class="active" type="button">Harjoittele</button><button id="game" type="button">Pelaa aikaa vastaan</button></div>
   <div class="game-info"><span id="mode-label">Harjoittelumoodi</span><span id="timer" hidden>00:00</span><button id="sound" type="button" aria-pressed="true">🔊 Ääni</button><button id="music" type="button" aria-pressed="true">♫ Musiikki päällä</button></div>
   <audio id="background-music" src="audio/quietphase-meditation-instrumental-486835.mp3" loop preload="auto"></audio>
@@ -127,5 +139,6 @@ body.theme-light #theme-toggle{background:#172033;color:#fff;border-color:#47556
 <!-- GoatCounter: yksityisyyttä kunnioittava kävijäseuranta -->
 <script data-goatcounter="https://oppiluola.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<script>document.getElementById("leaderboard-title").textContent=(new URLSearchParams(location.search).get("continent")==="africa"?"AFRIKKA":"EUROOPPA")+" TOP 5";</script>
 </body>
 </html>
