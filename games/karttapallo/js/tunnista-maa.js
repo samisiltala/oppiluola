@@ -483,6 +483,7 @@ restartButton.addEventListener("click",startGame);
 musicToggle.addEventListener("click",toggleMusic);
 updateMusicButton();
 document.getElementById("leaderboard-continent").textContent=(config.name.toLocaleUpperCase("fi-FI")+" TOP 5");
+document.getElementById("leaderboard-continent").textContent=config.name.toLocaleUpperCase("fi-FI")+" TOP 5";
 document.title=config.identifyTitle||("Tunnista "+config.name);
 document.getElementById("game-heading").textContent=config.identifyTitle||("Tunnista "+config.name);
 document.getElementById("game-heading").textContent=config.identifyTitle||("Tunnista "+config.name);
