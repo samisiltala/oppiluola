@@ -46,7 +46,7 @@ tfoot td{font-weight:bold;border-top:3px double #222;background:#e1dacb}
 .pip.on{visibility:visible}
 .die.rolling{animation:shake .48s ease-in-out}
 @keyframes shake{0%,100%{transform:rotate(0) translateY(0)}20%{transform:rotate(-16deg) translateY(-8px)}45%{transform:rotate(18deg) translateY(4px)}70%{transform:rotate(-12deg) translateY(-3px)}}
-.actions{text-align:center;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.actions{text-align:center;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:clamp(18px,4vh,44px)}
 #roll{width:clamp(112px,10vw,150px);height:clamp(112px,10vw,150px);border-radius:50%;padding:0;border:4px solid #f0cf43;background:radial-gradient(circle at 34% 26%,#292929 0%,#090909 60%,#000 100%);color:#ffe45c;box-shadow:inset 0 3px 7px #ffffff20,inset 0 -8px 12px #000,0 8px 16px #000b,0 0 0 5px #806b22;letter-spacing:2px;font-size:clamp(17px,1.7vw,24px);text-shadow:0 0 8px #f4d94c99;transition:transform .12s,filter .12s,box-shadow .12s}
 #roll:hover:not(:disabled){filter:brightness(1.2);transform:translateY(-3px);box-shadow:inset 0 3px 7px #ffffff25,inset 0 -8px 12px #000,0 12px 19px #000c,0 0 0 5px #c5a62e}
 #roll:active:not(:disabled){transform:translateY(3px);box-shadow:inset 0 5px 12px #000,0 3px 7px #000b,0 0 0 5px #806b22}
@@ -128,6 +128,7 @@ $("start").addEventListener("click",()=>{
  mode=$("mode").value;const count=Number($("playerCount").value);
  players=Array.from({length:count},(_,i)=>({name:$("name"+i).value.trim()||"Pelaaja "+(i+1),scores:{},bank:0}));
  current=0;gameOver=false;$("setup").classList.add("hidden");$("boardLayout").classList.remove("hidden");buildTable();beginTurn();
+ if(document.documentElement.requestFullscreen){document.documentElement.requestFullscreen().catch(()=>{});}
 });
 function buildTable(){
  $("tableHead").innerHTML="<tr><th>YATZY</th>"+players.map(p=>"<th>"+escapeHtml(p.name)+"</th>").join("")+"</tr>";
