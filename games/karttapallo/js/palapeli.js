@@ -24,7 +24,7 @@ function inBounds(poly){
 }
 function polygonPaths(geometry){
  const polygons=geometry.type==="Polygon"?[geometry.coordinates]:geometry.coordinates;
- return polygons.filter(inEurope).map(poly=>{
+ return polygons.filter(inBounds).map(poly=>{
   let d="";
   for(const ring of poly){if(!ring.length)continue;const a=project(ring[0]);d+="M"+a[0].toFixed(2)+","+a[1].toFixed(2);for(let i=1;i<ring.length;i++){const p=project(ring[i]);d+="L"+p[0].toFixed(2)+","+p[1].toFixed(2)}d+="Z"}
   return d;
@@ -44,7 +44,7 @@ function playEffect(id){
 }
 function playChime(){playEffect("correct-sound")}
 
-function update(){document.getElementById("progress").textContent=done.size+" / "+countries.length+" maata";if(done.size===countries.length){document.getElementById("message").textContent=mode==="game"?"config.name+" koottu ajassa "+formatTime(Date.now()-startedAt)+"! 🎉":"Hienoa! Koko "+config.name+" on koottu. 🎉";if(mode==="game")stopTimer()}}
+function update(){document.getElementById("progress").textContent=done.size+" / "+countries.length+" maata";if(done.size===countries.length){document.getElementById("message").textContent=mode==="game"?config.name+" koottu ajassa "+formatTime(Date.now()-startedAt)+"! 🎉":"Hienoa! Koko "+config.name+" on koottu. 🎉";if(mode==="game")stopTimer()}}
 function setMode(next){
  mode=next;done.clear();placed.replaceChildren();for(const card of pieces.children)card.hidden=false;
  startedAt=null;stopTimer();document.getElementById("timer").hidden=mode!=="game";document.getElementById("timer").textContent="00:00";
