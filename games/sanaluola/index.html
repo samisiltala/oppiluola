@@ -58,6 +58,10 @@ body.game-active #matrixCanvas {
   opacity: 0.18;
 }
 
+body.game-active .container {
+  visibility: visible;
+}
+
 #nameInput {
   font-family: 'Cinzel', serif;
   font-size: 24px;
@@ -286,6 +290,7 @@ body.game-active #matrixCanvas {
 /* ── PELI – DESKTOP-LAYOUT ──────────────────────────── */
 
 .container {
+  visibility: hidden;
   position: relative;
   z-index: 1;
   display: grid;
@@ -970,8 +975,6 @@ function startMatrix() {
 /* ── ALOITUS ─────────────────────────────────────────── */
 
 function startGame() {
-  document.body.classList.add("game-active")
-
   if (document.documentElement.requestFullscreen) {
     document.documentElement.requestFullscreen().catch(() => {})
   }
@@ -986,6 +989,8 @@ function startGame() {
     alert("Kirjoita nimesi ensin")
     return
   }
+
+  document.body.classList.add("game-active")
 
   playerName = name
   document.getElementById("playerName").textContent = "👤 " + playerName
