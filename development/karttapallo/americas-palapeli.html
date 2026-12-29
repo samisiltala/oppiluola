@@ -47,6 +47,21 @@ button{border:1px solid #4b5568;background:#10131b;color:#fff;border-radius:9px;
 button:hover{background:#25202a;border-color:#ff4658}
 .music-credit{font-family:system-ui,sans-serif;font-size:9px;line-height:1.35;color:#8f9aad;margin:-3px 0 9px}
 #map.dragover{outline:3px solid #ff4658;outline-offset:-5px}
+#leaderboard{margin:0 0 12px;padding:9px 10px;border:1px solid #ff4658;background:#080808;border-radius:8px;color:#ff684d;font-family:system-ui,sans-serif}
+#leaderboard-title{font-size:13px;font-weight:800;letter-spacing:1px;margin-bottom:5px}
+.leaderboard-row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;line-height:1.5}
+.leaderboard-row strong{font-weight:700;color:#ff684d;white-space:nowrap}
+#leaderboard-rows:empty{min-height:8px}
+#puzzle-nickname-form{margin:0 0 10px;padding:9px;border:1px solid #ff4658;border-radius:8px;background:#111}
+#puzzle-nickname-form[hidden]{display:none}
+#puzzle-nickname-form p{font-size:11px;color:#ff684d;margin:0 0 7px}
+#puzzle-nickname-form input{width:100%;padding:8px;margin-bottom:7px;background:#000;color:#fff;border:1px solid #ff4658;border-radius:6px;font:inherit}
+body.theme-light #leaderboard{background:#fffdf8;color:#243443;border-color:#819c8b}
+body.theme-light #leaderboard-title,body.theme-light .leaderboard-row strong{color:#315f49}
+body.theme-light #puzzle-nickname-form{background:#fffdf8;border-color:#819c8b}
+body.theme-light #puzzle-nickname-form p{color:#315f49}
+body.theme-light #puzzle-nickname-form input{background:#fff;color:#243443;border-color:#819c8b}
+
 @media(max-width:850px){main{grid-template-columns:1fr;height:auto;min-height:0}.board{height:58vh;min-height:380px}#tray{max-height:38vh}#pieces{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:520px){header{align-items:flex-start;flex-direction:column}main{padding:0 8px 8px}.board{height:52vh;min-height:330px}#pieces{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
@@ -90,6 +105,8 @@ body.theme-light #theme-toggle{background:#172033;color:#fff;border-color:#47556
  </section>
  <aside id="tray">
   <div class="tray-head"><strong>Maapalat</strong><small>Valitse pala ja raahaa se kartalle. Oikein sijoitettu pala lukittuu.</small></div>
+  <div id="leaderboard"><div id="leaderboard-title">AMERIKKA TOP 5</div><div id="leaderboard-rows">LADATAAN…</div></div>
+  <form id="puzzle-nickname-form" hidden><p id="puzzle-nickname-message"></p><input id="puzzle-nickname" type="text" minlength="1" maxlength="5" pattern="[A-Za-z0-9]{1,5}" autocomplete="nickname" aria-label="Enintään viiden merkin nimimerkki" required><button id="save-puzzle-nickname" type="submit">TALLENNA ENNÄTYS</button></form>
   <div class="modebar"><button id="training" class="active" type="button">Harjoittele</button><button id="game" type="button">Pelaa aikaa vastaan</button></div>
   <div class="game-info"><span id="mode-label">Harjoittelumoodi</span><span id="timer" hidden>00:00</span><button id="sound" type="button" aria-pressed="true">🔊 Ääni</button><button id="music" type="button" aria-pressed="true">♫ Musiikki päällä</button></div>
   <audio id="background-music" src="audio/quietphase-meditation-instrumental-486835.mp3" loop preload="auto"></audio>
@@ -120,6 +137,63 @@ const project=pt=>[offsetX+(pt[0]-minLon)*cos*scale,offsetY+(maxLat-pt[1])*scale
 const map=document.getElementById("map"),targets=document.getElementById("targets"),placed=document.getElementById("placed"),markers=document.getElementById("markers"),pieces=document.getElementById("pieces");
 let countries=[],done=new Set(),drag=null;
 let mode="training",startedAt=null,timerInterval=null,soundOn=true,audioContext=null;
+const SCORE_API_URL="https://script.google.com/macros/s/AKfycbx0iS5gOubgLfnn6PW8L876u8H6GuZUabl-Gccgj2TivLPcTvqXSSqNivg_wTxhBx6P/exec";
+const scoreGameId="americas-puzzle";
+const leaderboardRows=document.getElementById("leaderboard-rows");
+const nicknameForm=document.getElementById("puzzle-nickname-form");
+const nicknameInput=document.getElementById("puzzle-nickname");
+const nicknameMessage=document.getElementById("puzzle-nickname-message");
+const saveNicknameButton=document.getElementById("save-puzzle-nickname");
+let pendingPuzzleTime=null,recordHandled=false;
+function displayDuration(seconds){
+ const total=Math.floor(Number(seconds)||0),minutes=Math.floor(total/60),remaining=total%60;
+ return minutes?minutes+" min "+String(remaining).padStart(2,"0")+" s":remaining+" s";
+}
+async function loadPuzzleLeaderboard(){
+ try{
+  const response=await fetch(SCORE_API_URL+"?game="+scoreGameId);
+  if(!response.ok)throw new Error("Tuloslistan haku epäonnistui.");
+  const rows=await response.json();
+  leaderboardRows.replaceChildren();
+  if(!Array.isArray(rows)||!rows.length){leaderboardRows.textContent="EI TULOKSIA";return [];}
+  rows.slice(0,5).forEach(row=>{
+   const line=document.createElement("div");line.className="leaderboard-row";
+   const name=document.createElement("span");name.textContent=String(row[0]||"").slice(0,5);
+   const time=document.createElement("strong");time.textContent=displayDuration(row[1]);
+   line.append(name,time);leaderboardRows.append(line);
+  });
+  return rows;
+ }catch(error){leaderboardRows.textContent="EI YHTEYTTÄ";console.warn(error);return null;}
+}
+async function checkPuzzleRecord(seconds){
+ const rows=await loadPuzzleLeaderboard();
+ if(rows===null)return;
+ const qualifies=rows.length<5||seconds<Number(rows[rows.length-1][1]);
+ if(!qualifies)return;
+ pendingPuzzleTime=seconds;
+ nicknameForm.hidden=false;
+ nicknameMessage.textContent="UUSI ENNÄTYS! KIRJOITA 1–5 MERKIN NIMIMERKKI.";
+ nicknameInput.value=localStorage.getItem("karttapallo-nickname")||"";
+ requestAnimationFrame(()=>nicknameInput.focus());
+}
+async function submitPuzzleRecord(event){
+ event.preventDefault();
+ const name=nicknameInput.value.trim().toUpperCase();
+ if(name.length<1||name.length>5){nicknameMessage.textContent="NIMIMERKISSÄ SAA OLLA 1–5 MERKKIÄ.";return;}
+ if(pendingPuzzleTime===null)return;
+ saveNicknameButton.disabled=true;
+ try{
+  await fetch(SCORE_API_URL,{method:"POST",mode:"no-cors",body:JSON.stringify({game:scoreGameId,name:name,score:pendingPuzzleTime})});
+  localStorage.setItem("karttapallo-nickname",name);
+  nicknameMessage.textContent="TULOS LÄHETETTY – PÄIVITETÄÄN LISTAA…";
+  await new Promise(resolve=>setTimeout(resolve,900));
+  await loadPuzzleLeaderboard();
+  pendingPuzzleTime=null;nicknameForm.hidden=true;nicknameMessage.textContent="";
+ }catch(error){nicknameMessage.textContent="TALLENNUS EI ONNISTUNUT. YRITÄ UUDELLEEN.";console.error(error);}
+ finally{saveNicknameButton.disabled=false;}
+}
+nicknameForm.addEventListener("submit",submitPuzzleRecord);
+
 const assistedCountries=new Set(["BS","AG","KN","DM","LC","VC","BB","GD","TT","JM","HT","DO"]);
 function svgEl(tag,attrs={}){const el=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);return el}
 function inAmericas(poly){
@@ -152,9 +226,18 @@ function playEffect(id){
 }
 function playChime(){playEffect("correct-sound")}
 
-function update(){document.getElementById("progress").textContent=done.size+" / "+countries.length+" maata";if(done.size===countries.length){document.getElementById("message").textContent=mode==="game"?"Amerikka koottu ajassa "+formatTime(Date.now()-startedAt)+"! 🎉":"Hienoa! Koko Amerikka on koottu. 🎉";if(mode==="game")stopTimer()}}
+function update(){
+ document.getElementById("progress").textContent=done.size+" / "+countries.length+" maata";
+ if(done.size===countries.length){
+  document.getElementById("message").textContent=mode==="game"?"Amerikka koottu ajassa "+formatTime(Date.now()-startedAt)+"! 🎉":"Hienoa! Koko Amerikka on koottu. 🎉";
+  if(mode==="game"){
+   stopTimer();
+   if(!recordHandled&&startedAt!==null){recordHandled=true;const seconds=Math.round((Date.now()-startedAt)/1000);checkPuzzleRecord(seconds);}
+  }
+ }
+}
 function setMode(next){
- mode=next;done.clear();placed.replaceChildren();for(const card of pieces.children)card.hidden=false;
+ mode=next;recordHandled=false;pendingPuzzleTime=null;nicknameForm.hidden=true;done.clear();placed.replaceChildren();for(const card of pieces.children)card.hidden=false;
  startedAt=null;stopTimer();document.getElementById("timer").hidden=mode!=="game";document.getElementById("timer").textContent="00:00";
  document.getElementById("mode-label").textContent=mode==="training"?"Harjoittelumoodi":"Aikakisa";
  document.getElementById("training").classList.toggle("active",mode==="training");document.getElementById("game").classList.toggle("active",mode==="game");
@@ -281,6 +364,7 @@ document.getElementById("sound").addEventListener("click",()=>{
 });
 document.getElementById("shuffle").addEventListener("click",()=>{if(done.size) setMode(mode);else{shuffle();document.getElementById("message").textContent="Palat sekoitettu. Jatka kokoamista!"}});
 document.getElementById("reset").addEventListener("click",()=>setMode(mode));
+loadPuzzleLeaderboard();
 start();
 </script>
 </body>
