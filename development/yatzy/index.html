@@ -58,6 +58,7 @@ tfoot td{font-weight:bold;border-top:3px double #222;background:#e1dacb}
 <body>
 <main>
 <h1>YATZY</h1>
+<audio id="rollSound" preload="auto" src="audio/nopat.mp3"></audio>
 <section class="setup" id="setup">
   <div class="setup-row">
     <label class="field">Pelimuoto
@@ -152,6 +153,7 @@ function updateCategories(){
 }
 function rollDice(){
  if(throws>=turnMax||gameOver)return;
+ const sound=$("rollSound");if(sound){sound.currentTime=0;sound.play().catch(()=>{});}
  if(!turnStarted){turnStarted=true}
  const anim=[...$("diceArea").querySelectorAll(".die")];
  anim.forEach((el,i)=>{if(!held[i])el.classList.add("rolling")});
