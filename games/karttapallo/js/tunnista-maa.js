@@ -17,7 +17,7 @@ const musicToggle=document.getElementById("music-toggle"),restartButton=document
 let countryList=[],round=[],roundIndex=0,current=null,score=0,lives=3,timeLeft=60,running=false,practiceMode=false,wrongAttempts=0,timerInterval=null,answerLocked=false,questionStartedAt=0,feedbackTimeout=null,answeredCountries=new Set();
 
 const SCORE_API_URL = "https://script.google.com/macros/s/AKfycbx0iS5gOubgLfnn6PW8L876u8H6GuZUabl-Gccgj2TivLPcTvqXSSqNivg_wTxhBx6P/exec";
-const scoreGameId = continentId === "africa" ? "africa" : "europe";
+const scoreGameId = continentId === "africa" ? "africa" : continentId === "americas" ? "americas" : "europe";
 const leaderboardEl = document.getElementById("leaderboard");
 const leaderboardRowsEl = document.getElementById("leaderboard-rows");
 const nicknameForm = document.getElementById("nickname-form");
