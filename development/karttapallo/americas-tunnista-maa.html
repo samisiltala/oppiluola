@@ -148,8 +148,7 @@ button:hover{background:#fff176}
 <script>
 
 const NS="http://www.w3.org/2000/svg";
-const continentId=new URLSearchParams(location.search).get("continent")||"europe";
-const config=window.KARTTAPALLO_CONTINENTS?.[continentId]||window.KARTTAPALLO_CONTINENTS.europe;
+const config={id:"americas",name:"Amerikka",identifyTitle:"Tunnista Amerikan maat",geojson:"americas.geojson",names:{"CA":"Kanada","US":"Yhdysvallat","MX":"Meksiko","GL":"Grönlanti","BZ":"Belize","GT":"Guatemala","SV":"El Salvador","HN":"Honduras","NI":"Nicaragua","CR":"Costa Rica","PA":"Panama","BS":"Bahama","CU":"Kuuba","JM":"Jamaika","HT":"Haiti","DO":"Dominikaaninen tasavalta","AG":"Antigua ja Barbuda","KN":"Saint Kitts ja Nevis","DM":"Dominica","LC":"Saint Lucia","VC":"Saint Vincent ja Grenadiinit","BB":"Barbados","GD":"Grenada","TT":"Trinidad ja Tobago","GY":"Guyana","SR":"Suriname","VE":"Venezuela","CO":"Kolumbia","EC":"Ecuador","PE":"Peru","BR":"Brasilia","BO":"Bolivia","PY":"Paraguay","CL":"Chile","AR":"Argentiina","UY":"Uruguay"},colors:{},palette:["#ff595e","#ff924c","#ffca3a","#8ac926","#52b788","#00b4d8","#1982c4","#4267ac","#6a4c93","#c77dff","#f15bb5","#e76f51"],bounds:{minLon:-180,maxLon:-30,minLat:-57,maxLat:84,midLat:13.5},assistedCountries:["BS","AG","KN","DM","LC","VC","BB","GD","TT","JM","HT","DO"]};
 const names=config.names,palette=config.palette,countryColors=config.colors;
 const {minLon,maxLon,minLat,maxLat,midLat}=config.bounds;
 const cos=Math.cos(midLat*Math.PI/180);
