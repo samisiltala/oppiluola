@@ -12,9 +12,9 @@ const project=pt=>[offsetX+(pt[0]-minLon)*cos*scale,offsetY+(maxLat-pt[1])*scale
 const map=document.getElementById("map"),layer=document.getElementById("countries"),targets=document.getElementById("small-targets");
 const question=document.getElementById("question");
 const timerEl=document.getElementById("timer"),scoreEl=document.getElementById("score"),livesEl=document.getElementById("lives");
-const startButton=document.getElementById("start"),againButton=document.getElementById("again"),result=document.getElementById("result"),startScreen=document.getElementById("start-screen");
-const musicToggle=document.getElementById("music-toggle"),restartButton=document.getElementById("restart"),rewardEl=document.getElementById("reward");
-let countryList=[],round=[],roundIndex=0,current=null,score=0,lives=3,timeLeft=60,running=false,timerInterval=null,answerLocked=false,questionStartedAt=0,feedbackTimeout=null,answeredCountries=new Set();
+const startButton=document.getElementById("start"),practiceStartButton=document.getElementById("practice-start"),againButton=document.getElementById("again"),result=document.getElementById("result"),startScreen=document.getElementById("start-screen");
+const musicToggle=document.getElementById("music-toggle"),restartButton=document.getElementById("restart"),practiceToggle=document.getElementById("practice-toggle"),playModeButton=document.getElementById("play-mode"),rewardEl=document.getElementById("reward");
+let countryList=[],round=[],roundIndex=0,current=null,score=0,lives=3,timeLeft=60,running=false,practiceMode=false,wrongAttempts=0,timerInterval=null,answerLocked=false,questionStartedAt=0,feedbackTimeout=null,answeredCountries=new Set();
 
 // Äänitiedostot sijaitsevat karttapallo/audio-kansiossa.
 const backgroundMusic = new Audio("audio/karttamusa.mp3");
@@ -146,12 +146,17 @@ function showReward(points,bonus,extraLife=false){
 }
 function askNext(){
  if(!running)return;
- if(roundIndex>=round.length){round=shuffle(countryList);roundIndex=0}
+ if(roundIndex>=round.length){
+  if(practiceMode){endPractice();return}
+  round=shuffle(countryList);roundIndex=0;
+ }
  current=round[roundIndex++];
+ wrongAttempts=0;
  answerLocked=false;
  question.classList.remove("wrong-answer");
  questionStartedAt=performance.now();
  question.textContent=current.name.toLocaleUpperCase("fi-FI");
+ document.getElementById("prompt-label").textContent=practiceMode?"HARJOITTELE – ETSI MAA":"ETSI KARTALTA";
  updateProgress();
  updateStats();
 }
@@ -163,6 +168,38 @@ function flash(country,kind){
 function choose(country){
  if(!running||answerLocked||!current)return;
  answerLocked=true;
+ if(practiceMode){
+  if(country.code===current.code){
+   flash(country,"correct-flash");
+   playCorrectSound();
+   answeredCountries.add(country.code);
+   updateProgress();
+   feedbackTimeout=window.setTimeout(()=>{if(running)askNext()},650);
+  }else{
+   wrongAttempts++;
+   playWrongSound();
+   question.textContent=country.name.toLocaleUpperCase("fi-FI");
+   question.classList.add("wrong-answer");
+   feedbackTimeout=window.setTimeout(()=>{
+    if(!running)return;
+    question.classList.remove("wrong-answer");
+    question.textContent=current.name.toLocaleUpperCase("fi-FI");
+    if(wrongAttempts>=3){
+     const dot=[...targets.children].find(item=>item.getAttribute("aria-label")===current.name);
+     if(dot)dot.classList.add("answer-reveal");
+     current.group.querySelectorAll("path").forEach(path=>path.classList.add("answer-reveal"));
+     feedbackTimeout=window.setTimeout(()=>{
+      current.group.querySelectorAll("path").forEach(path=>path.classList.remove("answer-reveal"));
+      if(dot)dot.classList.remove("answer-reveal");
+      if(running)askNext();
+     },2200);
+    }else{
+     answerLocked=false;
+    }
+   },650);
+  }
+  return;
+ }
  if(country.code===current.code){
   const elapsed=(performance.now()-questionStartedAt)/1000;
   const bonus=elapsed<5;
@@ -233,6 +270,37 @@ function launchFireworks(){
  document.getElementById("victory-banner").style.display="block";
  setTimeout(()=>{layer.style.display="none";layer.innerHTML="";document.getElementById("victory-banner").style.display="none"},4300);
 }
+function endPractice(){
+ if(!running||!practiceMode)return;
+ running=false;
+ clearInterval(timerInterval);timerInterval=null;
+ clearTimeout(feedbackTimeout);feedbackTimeout=null;
+ stopBackgroundMusic();
+ question.classList.remove("wrong-answer");
+ question.textContent="HARJOITTELU VALMIS!";
+ document.getElementById("result-title").textContent="HIENOSTI HARJOITELTU!";
+ document.getElementById("result-score").textContent=answeredCountries.size+" / "+countryList.length;
+ document.getElementById("result-detail").textContent="Kävit läpi kaikki "+countryList.length+" maata. Voit harjoitella uudelleen tai siirtyä pelaamaan.";
+ document.getElementById("again").textContent="HARJOITTELE UUDELLEEN";
+ result.style.display="flex";
+ document.getElementById("progress-count").textContent=answeredCountries.size+" / "+countryList.length+" HARJOITELTU";
+}
+function stopPractice(){
+ if(!practiceMode)return;
+ running=false;
+ clearInterval(timerInterval);timerInterval=null;
+ clearTimeout(feedbackTimeout);feedbackTimeout=null;
+ stopBackgroundMusic();
+ practiceMode=false;
+ document.getElementById("game").classList.remove("practice-mode");
+ practiceToggle.hidden=true;playModeButton.hidden=true;restartButton.hidden=false;
+ result.style.display="none";startScreen.style.display="flex";
+ question.classList.remove("wrong-answer");
+ question.textContent=config.name.toLocaleUpperCase("fi-FI");
+ document.getElementById("prompt-label").textContent="VALITSE PELITAPA";
+ document.getElementById("start-description").textContent="Valitse harjoittelu tai pelaa 60 sekunnin haastetila kolmella elämällä.";
+ document.getElementById("again").textContent="PELAA UUDELLEEN";
+}
 function endGame(reason){
  if(!running)return;
  const victory=reason===`Kaikki ${countryList.length} maata tunnistettu!`;
@@ -250,16 +318,33 @@ function endGame(reason){
  result.style.display="flex";
  document.getElementById("progress-count").textContent=`${answeredCountries.size} / ${countryList.length} VALMISTA`;
 }
-function startGame(){
- if(countryList.length===0)return;
- clearInterval(timerInterval);clearTimeout(feedbackTimeout);feedbackTimeout=null;result.style.display="none";startScreen.style.display="none";
+function prepareSession(isPractice){
+ if(countryList.length===0)return false;
+ clearInterval(timerInterval);timerInterval=null;
+ clearTimeout(feedbackTimeout);feedbackTimeout=null;
+ result.style.display="none";startScreen.style.display="none";
+ practiceMode=isPractice;
+ document.getElementById("game").classList.toggle("practice-mode",practiceMode);
+ practiceToggle.hidden=!practiceMode;playModeButton.hidden=!practiceMode;restartButton.hidden=practiceMode;
+ practiceToggle.textContent="LOPETA HARJOITTELU";
  startBackgroundMusic();
  if(!document.fullscreenElement && document.documentElement.requestFullscreen){document.documentElement.requestFullscreen().catch(()=>{});}
- score=0;lives=3;timeLeft=60;running=true;answerLocked=false;answeredCountries.clear();
+ score=0;lives=3;timeLeft=60;running=true;answerLocked=false;wrongAttempts=0;answeredCountries.clear();
  document.getElementById("fireworks").style.display="none";document.getElementById("fireworks").innerHTML="";document.getElementById("victory-banner").style.display="none";updateProgress();
  round=shuffle(countryList);roundIndex=0;
- startButton.disabled=true;
+ startButton.disabled=false;
+ if(practiceMode){
+  document.getElementById("prompt-label").textContent="HARJOITTELE – ETSI MAA";
+  timerEl.textContent="HARJOITTELU";scoreEl.textContent="";livesEl.textContent="";
+ }else{
+  document.getElementById("prompt-label").textContent="ETSI KARTALTA";
+ }
  askNext();
+ return true;
+}
+function startGame(){
+ if(!prepareSession(false))return;
+ if(!document.fullscreenElement && document.documentElement.requestFullscreen){document.documentElement.requestFullscreen().catch(()=>{});}
  timerInterval=window.setInterval(()=>{
   if(!running)return;
   timeLeft=Math.max(0,timeLeft-1);updateStats();
@@ -308,7 +393,10 @@ async function loadMap(){
  }
 }
 startButton.addEventListener("click",startGame);
-againButton.addEventListener("click",startGame);
+practiceStartButton.addEventListener("click",()=>prepareSession(true));
+practiceToggle.addEventListener("click",stopPractice);
+playModeButton.addEventListener("click",startGame);
+againButton.addEventListener("click",()=>practiceMode?prepareSession(true):startGame());
 restartButton.addEventListener("click",startGame);
 musicToggle.addEventListener("click",toggleMusic);
 updateMusicButton();
