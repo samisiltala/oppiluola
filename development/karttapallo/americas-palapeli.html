@@ -227,10 +227,10 @@ function makeCard(c){
 }
 async function start(){
  try{
-  const response=await fetch("data/europe.geojson");if(!response.ok)throw new Error("Kartta-aineiston lataus epäonnistui ("+response.status+").");
+  const response=await fetch("https://cdn.jsdelivr.net/gh/datasets/geo-countries@master/data/countries.geojson");if(!response.ok)throw new Error("Kartta-aineiston lataus epäonnistui ("+response.status+").");
   const data=await response.json();
   for(const f of data.features){
-   const code=f.properties.iso_a2;if(!names[code])continue;
+   const code=f.properties["ISO3166-1-Alpha-2"];if(!names[code])continue;
    const paths=polygonPaths(f.geometry);if(!paths.length)continue;
    const group=svgEl("g"),targetPaths=[];
    for(const d of paths){const path=svgEl("path",{d,class:"target"});group.appendChild(path);targetPaths.push(path)}
