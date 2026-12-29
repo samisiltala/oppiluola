@@ -13,7 +13,7 @@ const map=document.getElementById("map"),targets=document.getElementById("target
 let countries=[],done=new Set(),drag=null;
 let mode="training",startedAt=null,timerInterval=null,soundOn=true,audioContext=null,recordHandled=false;
 const SCORE_API_URL="https://script.google.com/macros/s/AKfycbx0iS5gOubgLfnn6PW8L876u8H6GuZUabl-Gccgj2TivLPcTvqXSSqNivg_wTxhBx6P/exec";
-const scoreGameId=continentId==="africa"?"africa-puzzle":continentId==="americas"?"americas-puzzle":"europe-puzzle";
+const scoreGameId=continentId==="africa"?"africa-puzzle":continentId==="americas"?"americas-puzzle":continentId==="asia"?"asia-puzzle":"europe-puzzle";
 const leaderboardRows=document.getElementById("leaderboard-rows");
 const nicknameForm=document.getElementById("puzzle-nickname-form");
 const nicknameInput=document.getElementById("puzzle-nickname");
