@@ -215,12 +215,20 @@ function addCaribbeanInset(){
    const path=svgEl("path",{d,fill:color(code),class:"caribbean-country","aria-label":country.name});
    path.addEventListener("click",()=>choose(country));group.appendChild(path);
   }
-  const pos=smallCountryPoint(feature.geometry);
-  if(pos){
+  // Suuret saaret valitaan suoraan niiden karttamuodoista.
+  // Vain pienimmille saarivaltioille tehdään erilliset, toisistaan erotetut pallukat.
+  const markerOffsets={
+   AG:[24,-20], KN:[4,-32], DM:[23,-10], LC:[34,5],
+   VC:[24,22], BB:[43,35], GD:[10,43], TT:[35,53]
+  };
+  const offset=markerOffsets[code];
+  if(offset){
    const all=collectCoords(feature.geometry);
    const cx=all.reduce((sum,p)=>sum+insetProject(p)[0],0)/all.length;
    const cy=all.reduce((sum,p)=>sum+insetProject(p)[1],0)/all.length;
-   const dot=svgEl("circle",{cx,cy,r:5.5,class:"small-target caribbean-dot",tabindex:"0",role:"button","aria-label":country.name});
+   const mx=cx+offset[0],my=cy+offset[1];
+   group.appendChild(svgEl("line",{x1:cx,y1:cy,x2:mx,y2:my,class:"caribbean-marker-link"}));
+   const dot=svgEl("circle",{cx:mx,cy:my,r:6,class:"small-target caribbean-dot",tabindex:"0",role:"button","aria-label":country.name});
    dot.addEventListener("click",()=>choose(country));
    dot.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();choose(country)}});
    group.appendChild(dot);
