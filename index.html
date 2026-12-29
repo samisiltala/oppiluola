@@ -622,11 +622,23 @@ transform:translateX(-50%) scale(1.08);
   width: 178px;
   transform: rotate(2deg);
   transform-origin: 50% 82%;
-  animation: globe-drift 5.8s ease-in-out infinite;
+  animation: none;
   z-index: 4;
 }
+.karttapallo-treasure::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 8%;
+  right: 4%;
+  bottom: 1%;
+  height: 15%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(0,0,0,.88) 0%, rgba(0,0,0,.58) 42%, rgba(0,0,0,0) 78%);
+  filter: blur(10px);
+}
 .karttapallo-treasure img {
-  filter: brightness(.94) contrast(1.06) drop-shadow(0 18px 14px rgba(0,0,0,.68));
+  filter: brightness(.94) contrast(1.06) drop-shadow(0 23px 17px rgba(0,0,0,.82)) drop-shadow(0 5px 5px rgba(0,0,0,.55));
   transition: filter .25s ease, transform .25s ease;
 }
 .karttapallo-treasure::after {
