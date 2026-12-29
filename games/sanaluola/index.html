@@ -1480,14 +1480,17 @@ function playTitleTone() {
   oscillator.stop(now + 0.2)
 }
 
+let titleAnimationInterval = null
+
 function animateTitle() {
   const el = document.getElementById("gameTitle")
+  if (titleAnimationInterval) clearInterval(titleAnimationInterval)
   const original = "SALAISET SANAT"
   const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ#@!?$%&"
   let iteration = 0
   let soundStep = 0
 
-  const interval = setInterval(() => {
+  titleAnimationInterval = setInterval(() => {
     let text = ""
     for (let i = 0; i < original.length; i++) {
       if (original[i] === " ") { text += " "; continue }
@@ -1503,7 +1506,8 @@ function animateTitle() {
 
     iteration += 0.30
     if (iteration >= original.length) {
-      clearInterval(interval)
+      clearInterval(titleAnimationInterval)
+      titleAnimationInterval = null
       el.textContent = original
     }
   }, 60)
@@ -1554,6 +1558,21 @@ window.addEventListener("load", () => {
 
   startMatrix()
   animateTitle()
+
+  // Selain estää äänen automaattisen käynnistämisen ennen käyttäjän elettä.
+  // Ensimmäinen klikkaus nimikenttään avaa äänikanavan ja käynnistää otsikon animaation uudelleen.
+  const titleOverlay = document.getElementById("overlay")
+  titleOverlay.addEventListener("pointerdown", e => {
+    if (e.target.closest("button") || titleAudioContext) return
+
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext
+    if (!AudioContextClass) return
+
+    titleAudioContext = new AudioContextClass()
+    titleAudioContext.resume().then(() => {
+      animateTitle()
+    }).catch(() => {})
+  }, { once: true })
 })
 
 /* ── PIKAKUVAKE LOPETUKSEEN (debug) ──────────────────── */
