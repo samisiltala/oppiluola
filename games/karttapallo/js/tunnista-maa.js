@@ -62,9 +62,10 @@ async function checkRecordQualification(finalScore){
  if(!qualifies)return;
  pendingRecordScore=finalScore;
  nicknameForm.hidden=false;
+ nicknameForm.style.display="block";
  nicknameMessage.textContent="UUSI ENNÄTYS! KIRJOITA 5 MERKIN NIMIMERKKI.";
  nicknameInput.value=localStorage.getItem("karttapallo-nickname")||"";
- nicknameInput.focus();
+ window.requestAnimationFrame(()=>nicknameInput.focus());
 }
 async function submitRecord(event){
  event.preventDefault();
