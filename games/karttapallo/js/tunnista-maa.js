@@ -441,6 +441,12 @@ async function loadMap(){
   const response=await fetch("data/"+config.geojson);
   if(!response.ok)throw new Error(`Kartta-aineiston lataus epäonnistui (${response.status}).`);
   const data=await response.json();
+  if(continentId==="americas"){
+   const usaResponse=await fetch("data/usa.geojson");
+   if(!usaResponse.ok)throw new Error("Yhdysvaltojen kartta-aineiston lataus epäonnistui ("+usaResponse.status+").");
+   const usaData=await usaResponse.json();
+   data.features=data.features.filter(feature=>feature.properties.iso_a2!=="US").concat(usaData.features);
+  }
   for(const feature of data.features){
    const code=feature.properties.iso_a2;
    if(!names[code])continue;
