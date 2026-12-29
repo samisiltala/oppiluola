@@ -280,51 +280,84 @@ function fitSentenceToWidth() {
   sentenceEl.style.overflowX = 'visible';
 }
 
+let renderedSentenceTaskId = null;
+let renderedSentenceCompleted = false;
+let sentenceCharacterElements = [];
+let sentenceBoundaryElements = [];
+
 function renderSentence() {
   const task = currentTask();
-  sentenceEl.replaceChildren();
-  sentenceEl.classList.remove('completed');
-  sentenceEl.style.fontSize = '';
+  const isCompleted = state.completed.has(task.id);
+  const needsRebuild =
+    renderedSentenceTaskId !== task.id ||
+    renderedSentenceCompleted !== isCompleted;
 
-  if (state.completed.has(task.id)) {
-    sentenceEl.classList.add('completed');
-    sentenceEl.textContent = task.teksti;
-    return;
-  }
+  if (needsRebuild) {
+    sentenceEl.replaceChildren();
+    sentenceEl.classList.toggle('completed', isCompleted);
+    sentenceEl.style.fontSize = '';
+    sentenceCharacterElements = [];
+    sentenceBoundaryElements = [];
 
-  const chars = cleanSentence(task.teksti).split('');
-  const groups = state.feedbackGroups;
+    if (isCompleted) {
+      sentenceEl.textContent = task.teksti;
+    } else {
+      const chars = cleanSentence(task.teksti).split('');
 
-  chars.forEach((char, i) => {
-    const unit = document.createElement('span');
-    unit.className = 'sentence-unit';
+      chars.forEach((char, i) => {
+        const unit = document.createElement('span');
+        unit.className = 'sentence-unit';
 
-    const group = groups.find(g => i >= g.start && i < g.end);
-    const span = document.createElement('span');
-    span.className = 'char' +
-      (group?.status === 'good' ? ' good' : group?.status === 'bad' ? ' bad' : '');
-    span.textContent = char;
-    unit.appendChild(span);
+        const span = document.createElement('span');
+        span.className = 'char';
+        span.textContent = char;
+        unit.appendChild(span);
+        sentenceCharacterElements.push(span);
 
-    if (i < chars.length - 1) {
-      const pos = i + 1;
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'boundary';
-      const locked = state.lockedBoundaries.has(pos);
-      const selected = state.boundaries.has(pos);
-      if (selected) button.classList.add('selected');
-      if (locked) button.classList.add('locked');
-      button.disabled = locked || state.completed.has(task.id);
-      button.setAttribute(
-        'aria-label',
-        `Sanaraja kirjainten ${i + 1} ja ${i + 2} välissä${selected ? ', valittu' : ''}`
-      );
-      button.addEventListener('click', () => toggleBoundary(pos));
-      unit.appendChild(button);
+        if (i < chars.length - 1) {
+          const pos = i + 1;
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'boundary';
+          button.setAttribute(
+            'aria-label',
+            `Sanaraja kirjainten ${i + 1} ja ${i + 2} välissä`
+          );
+          button.addEventListener('click', () => toggleBoundary(pos));
+          unit.appendChild(button);
+          sentenceBoundaryElements.push(button);
+        }
+
+        sentenceEl.appendChild(unit);
+      });
     }
 
-    sentenceEl.appendChild(unit);
+    renderedSentenceTaskId = task.id;
+    renderedSentenceCompleted = isCompleted;
+  }
+
+  if (isCompleted) return;
+
+  // Päivitetään vain värit ja sanarajojen tilat. Kirjain-elementtejä ei
+  // rakenneta uudelleen, joten teksti pysyy paikallaan valintojen aikana.
+  const groups = state.feedbackGroups;
+  sentenceCharacterElements.forEach((span, i) => {
+    const group = groups.find(g => i >= g.start && i < g.end);
+    span.classList.toggle('good', group?.status === 'good');
+    span.classList.toggle('bad', group?.status === 'bad');
+  });
+
+  sentenceBoundaryElements.forEach((button, i) => {
+    const pos = i + 1;
+    const selected = state.boundaries.has(pos);
+    const locked = state.lockedBoundaries.has(pos);
+    button.classList.toggle('selected', selected);
+    button.classList.toggle('locked', locked);
+    button.disabled = locked;
+    button.setAttribute(
+      'aria-label',
+      `Sanaraja kirjainten ${pos} ja ${pos + 1} välissä${selected ? ', valittu' : ''}`
+    );
   });
 
   window.requestAnimationFrame(fitSentenceToWidth);
