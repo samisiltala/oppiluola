@@ -523,12 +523,12 @@ transform:translateX(-50%) scale(1.08);
 
 /* VANHA KOMPASSI – yksi uusi aarre Oppiluolan portaalissa. */
 .compass-treasure {
-  left: 27%;
-  bottom: 8%;
-  width: 166px;
-  transform: rotate(4deg);
-  transform-origin: 50% 78%;
-  animation: compass-drift 5.4s ease-in-out infinite;
+  left: 28%;
+  bottom: 7%;
+  width: 128px;
+  transform: rotate(13deg);
+  transform-origin: 50% 82%;
+  animation: none;
   z-index: 4;
 }
 .compass-treasure::before {
@@ -596,7 +596,7 @@ transform:translateX(-50%) scale(1.08);
   100% { opacity: 0; transform: rotate(24deg) scale(.08) translate(-28px,-130px); }
 }
 @media(max-width:700px) {
-  .compass-treasure { top: auto; left: 43%; bottom: 19%; width: 96px; }
+  .compass-treasure { top: auto; left: 43%; bottom: 18%; width: 78px; }
   .compass-treasure::after { bottom: -15px; font-size: 8px; letter-spacing: 1.2px; }
 }
 @media(prefers-reduced-motion: reduce) {
