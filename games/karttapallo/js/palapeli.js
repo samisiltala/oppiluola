@@ -15,7 +15,7 @@ let mode="training",startedAt=null,timerInterval=null,soundOn=true,audioContext=
 const SCORE_API_URL="https://script.google.com/macros/s/AKfycbx0iS5gOubgLfnn6PW8L876u8H6GuZUabl-Gccgj2TivLPcTvqXSSqNivg_wTxhBx6P/exec";
 const scoreGameId=continentId==="africa"?"africa-puzzle":"europe-puzzle";
 const leaderboardRows=document.getElementById("leaderboard-rows");
-const nicknameForm=document.getElementById("nickname-form");
+const nicknameForm=document.getElementById("puzzle-nickname-form");
 const nicknameInput=document.getElementById("puzzle-nickname");
 const nicknameMessage=document.getElementById("puzzle-nickname-message");
 const saveNicknameButton=document.getElementById("save-puzzle-nickname");
