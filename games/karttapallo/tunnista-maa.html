@@ -37,6 +37,10 @@ body{min-height:100dvh}
 #controls{position:absolute;z-index:4;left:clamp(10px,2vw,22px);bottom:clamp(10px,2vw,22px);display:flex;gap:8px;pointer-events:auto}
 #controls button{padding:10px 14px;font-size:clamp(10px,1vw,13px);border:1px solid #6b6b6b;background:#151515;color:#f5f7fa}
 #controls button:hover{background:#292929;border-color:#ffd43b}
+#controls button.mode-action{border-color:#ffd43b;color:#ffd43b}
+.practice-mode #stats{display:none}
+#start-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+#start-actions button{min-width:145px}
 #reward{position:absolute;z-index:4;left:50%;top:clamp(82px,12vh,130px);transform:translateX(-50%);font-size:clamp(18px,2.4vw,30px);font-weight:950;color:#ffd43b;text-shadow:0 0 12px #ff8c00,0 2px 6px #000;opacity:0;pointer-events:none;white-space:nowrap}
 #reward.show{animation:rewardRise .95s ease-out}
 @keyframes rewardRise{0%{opacity:0;transform:translate(-50%,18px) scale(.65)}18%{opacity:1;transform:translate(-50%,0) scale(1.2)}38%{transform:translate(-50%,0) scale(1)}78%{opacity:1}100%{opacity:0;transform:translate(-50%,-34px) scale(1.04)}}
@@ -92,6 +96,8 @@ button:hover{background:#fff176}
  </div>
  <div id="controls">
   <button id="music-toggle" type="button">MUSIIKKI: PÄÄLLÄ</button>
+  <button id="practice-toggle" class="mode-action" type="button" hidden>LOPETA HARJOITTELU</button>
+  <button id="play-mode" class="mode-action" type="button" hidden>PELAA</button>
   <button id="restart" type="button">ALOITA ALUSTA</button>
  </div>
  <div id="reward" aria-live="polite"></div>
@@ -99,8 +105,11 @@ button:hover{background:#fff176}
  <div id="start-screen">
   <div class="overlay-card">
    <h1 id="game-heading">TUNNISTA MAA</h1>
-   <p>Etsi kartalta pyydetty maa. Sinulla on 60 sekuntia ja kolme elämää.</p>
-   <button id="start" type="button">ALOITA PELI</button>
+   <p id="start-description">Valitse harjoittelu tai pelaa 60 sekunnin haastetila kolmella elämällä.</p>
+   <div id="start-actions">
+    <button id="practice-start" type="button">HARJOITTELE</button>
+    <button id="start" type="button">PELAA</button>
+   </div>
   </div>
  </div>
  <div id="result" role="dialog" aria-modal="true" aria-labelledby="result-title">
