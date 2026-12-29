@@ -83,7 +83,7 @@ function inBounds(poly){
 }
 function polygonPaths(geometry){
  const polygons=geometry.type==="Polygon"?[geometry.coordinates]:geometry.coordinates;
- return polygons.filter(inEurope).map(poly=>{
+ return polygons.filter(inBounds).map(poly=>{
   let d="";
   for(const ring of poly){
    if(!ring.length)continue;
@@ -177,7 +177,7 @@ function choose(country){
   updateStats();
   updateProgress();
   showReward(points,bonus,extraLife);
-  if(answeredCountries.size>=countryList.length){feedbackTimeout=window.setTimeout(()=>endGame("Kaikki 49 maata tunnistettu!"),900);}
+  if(answeredCountries.size>=countryList.length){feedbackTimeout=window.setTimeout(()=>endGame(`Kaikki ${countryList.length} maata tunnistettu!`),900);}
   else{feedbackTimeout=window.setTimeout(()=>{if(running)askNext()},650);}
  }else{
   lives--;
@@ -228,7 +228,7 @@ function launchFireworks(){
 }
 function endGame(reason){
  if(!running)return;
- const victory=reason==="Kaikki 49 maata tunnistettu!";
+ const victory=reason===`Kaikki ${countryList.length} maata tunnistettu!`;
  running=false;clearInterval(timerInterval);timerInterval=null;clearTimeout(feedbackTimeout);feedbackTimeout=null;stopBackgroundMusic();
  if(victory){
   score+=100;
@@ -307,5 +307,5 @@ musicToggle.addEventListener("click",toggleMusic);
 updateMusicButton();
 document.title=config.identifyTitle||("Tunnista "+config.name);
 document.getElementById("game-heading").textContent=config.identifyTitle||("Tunnista "+config.name);
-document.getElementById("start-heading").textContent=config.name.toLocaleUpperCase("fi-FI");
+document.getElementById("game-heading").textContent=config.identifyTitle||("Tunnista "+config.name);
 loadMap();
