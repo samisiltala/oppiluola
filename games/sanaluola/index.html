@@ -1461,23 +1461,23 @@ function playTitleTone() {
   const filter = titleAudioContext.createBiquadFilter()
   const gain = titleAudioContext.createGain()
 
-  oscillator.type = "sine"
-  oscillator.frequency.setValueAtTime(165, now)
-  oscillator.frequency.exponentialRampToValueAtTime(82, now + 0.16)
+  oscillator.type = "triangle"
+  oscillator.frequency.setValueAtTime(330, now)
+  oscillator.frequency.exponentialRampToValueAtTime(175, now + 0.22)
 
   filter.type = "lowpass"
-  filter.frequency.setValueAtTime(420, now)
+  filter.frequency.setValueAtTime(900, now)
 
   gain.gain.setValueAtTime(0.0001, now)
-  gain.gain.exponentialRampToValueAtTime(0.11, now + 0.025)
-  gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.19)
+  gain.gain.exponentialRampToValueAtTime(0.22, now + 0.035)
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.25)
 
   oscillator.connect(filter)
   filter.connect(gain)
   gain.connect(titleAudioContext.destination)
 
   oscillator.start(now)
-  oscillator.stop(now + 0.2)
+  oscillator.stop(now + 0.26)
 }
 
 let titleAnimationInterval = null
@@ -1570,6 +1570,8 @@ window.addEventListener("load", () => {
 
     titleAudioContext = new AudioContextClass()
     titleAudioContext.resume().then(() => {
+      // Kuuluva aloituspulssi varmistaa, että selain hyväksyi äänen käyttäjän klikkauksesta.
+      playTitleTone()
       animateTitle()
     }).catch(() => {})
   }, { once: true })
