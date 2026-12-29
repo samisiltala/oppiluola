@@ -58,6 +58,9 @@ tfoot td{font-weight:bold;border-top:3px double #222;background:#e1dacb}
 .turn.player-arrive{animation:playerArrive .85s ease-out}
 @keyframes playerArrive{0%{opacity:.25;transform:scale(.88);filter:brightness(1)}45%{opacity:1;transform:scale(1.06);filter:brightness(1.9);text-shadow:0 0 24px #f4d36a,0 4px 7px #000}100%{opacity:1;transform:scale(1);filter:brightness(1)}}
 @keyframes scoreFlash{0%{background:#fff4a8;color:#16110b;transform:scale(1.08);box-shadow:0 0 0 2px #f4d34e,0 0 18px 7px #ffdf4d}45%{background:#ffe36a;color:#16110b;box-shadow:0 0 0 2px #f4d34e,0 0 22px 9px #ffdf4d}100%{background:#d8d0bd;color:#17130e;box-shadow:0 0 0 0 transparent}}
+#yatzyCelebration{display:none;margin-top:clamp(12px,2.5vh,28px);font-family:Georgia,serif;font-size:clamp(48px,7vw,100px);font-weight:900;letter-spacing:clamp(5px,1vw,14px);line-height:1;color:#ffe45c;text-align:center;-webkit-text-stroke:1px #8c5a08;text-shadow:0 0 7px #fff3a0,0 0 18px #ffcf32,0 0 38px #f49b16,3px 5px 0 #5c3508;transform-origin:center;}
+#yatzyCelebration.show{display:block;animation:yatzyBurst 1.8s cubic-bezier(.15,.8,.2,1) both}
+@keyframes yatzyBurst{0%{opacity:0;transform:scale(.25) rotate(-9deg);filter:brightness(2)}25%{opacity:1;transform:scale(1.2) rotate(3deg);filter:brightness(1.7)}45%{transform:scale(.96) rotate(-1deg)}65%{transform:scale(1.05) rotate(0)}100%{opacity:1;transform:scale(1);filter:brightness(1)}}
 .status{text-align:center;min-height:24px;margin:10px 0;color:#d9c9a7;font-weight:bold;font-size:clamp(12px,1.1vw,15px)}
 .small{font-size:clamp(10px,.9vw,13px);color:#b6a789;text-align:center;letter-spacing:.3px;margin-top:auto;padding-top:clamp(22px,5vh,58px)}
 .rules{position:relative;z-index:3;align-self:flex-end;margin-top:8px}
@@ -73,6 +76,7 @@ tfoot td{font-weight:bold;border-top:3px double #222;background:#e1dacb}
 <audio id="rollSound" preload="auto" src="audio/nopat.mp3"></audio>
 <audio id="scoreSound" preload="auto" src="audio/ding.mp3"></audio>
 <audio id="turnSound" preload="auto" src="audio/knock.mp3"></audio>
+<audio id="yatzySound" preload="auto" src="audio/tadaa.mp3"></audio>
 <section class="setup" id="setup">
   <div class="setup-row">
     <label class="field">Pelimuoto
@@ -96,6 +100,7 @@ tfoot td{font-weight:bold;border-top:3px double #222;background:#e1dacb}
 <div class="play-head"><div class="turn" id="turnLabel"></div><div class="stats"><span id="throwsLabel">HEITTO 0</span><span id="stockLabel"></span></div></div>
 <div class="dice-area" id="diceArea"></div>
 <div class="actions"><button class="primary" id="roll">HEITÄ</button></div>
+<div id="yatzyCelebration" aria-live="polite">YATZY!</div>
 <div class="small">LUKITSE NOPAT KLIKKAMALLA NIITÄ</div>
 <div class="status" id="status" aria-live="polite"></div>
 </section>
@@ -192,6 +197,14 @@ function playCue(kind){
   osc.start(now);osc.stop(now+(isTurn?.075:.14));
  }catch(e){}
 }
+function celebrateYatzy(){
+ const banner=$("yatzyCelebration");banner.classList.remove("show");void banner.offsetWidth;banner.classList.add("show");
+ const sound=$("yatzySound");if(sound){sound.currentTime=0;sound.play().catch(()=>{});}
+ clearTimeout(window.yatzyHideTimer);window.yatzyHideTimer=setTimeout(()=>banner.classList.remove("show"),4200);
+}
+document.addEventListener("keydown",e=>{
+ if(e.ctrlKey&&e.key.toLowerCase()==="y"&&!e.repeat){e.preventDefault();celebrateYatzy();}
+});
 function rollDice(){
  if(throws>=turnMax||gameOver)return;
  const sound=$("rollSound");if(sound){sound.currentTime=0;sound.play().catch(()=>{});}
@@ -214,6 +227,7 @@ function tableClick(e){
  const score=scoreFor(id,dice);
  players[pi].scores[id]=score;
  playCue("score");
+ if(id==="yatzy"&&score===50)celebrateYatzy();
  if(mode==="stock")players[pi].bank=Math.max(0,turnMax-throws);
  updateCategories();
  const scoredCell=document.querySelector('.category[data-player="'+pi+'"][data-cat="'+id+'"]');
