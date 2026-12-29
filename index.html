@@ -523,16 +523,30 @@ transform:translateX(-50%) scale(1.08);
 
 /* VANHA KOMPASSI – yksi uusi aarre Oppiluolan portaalissa. */
 .compass-treasure {
-  top: 22%;
-  left: 7%;
-  width: 154px;
-  transform: rotate(-8deg);
-  transform-origin: 50% 55%;
+  left: 27%;
+  bottom: 8%;
+  width: 166px;
+  transform: rotate(4deg);
+  transform-origin: 50% 78%;
   animation: compass-drift 5.4s ease-in-out infinite;
   z-index: 4;
 }
+.compass-treasure::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 15%;
+  right: 12%;
+  bottom: 1%;
+  height: 13%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(0,0,0,.72), rgba(0,0,0,0) 72%);
+  filter: blur(7px);
+}
 .compass-treasure img {
-  filter: drop-shadow(0 17px 13px rgba(0,0,0,.62));
+  display: block;
+  width: 100%;
+  filter: drop-shadow(0 8px 7px rgba(0,0,0,.48));
   transition: filter .25s ease, transform .25s ease;
 }
 .compass-treasure::after {
@@ -572,17 +586,17 @@ transform:translateX(-50%) scale(1.08);
   filter: brightness(1.65) drop-shadow(0 0 30px rgba(255,220,120,.9));
 }
 @keyframes compass-drift {
-  0%, 100% { transform: translateY(0) rotate(-8deg); }
-  50% { transform: translateY(-8px) rotate(-5deg); }
+  0%, 100% { transform: translateY(0) rotate(4deg); }
+  50% { transform: translateY(-5px) rotate(2deg); }
 }
 @keyframes compass-open {
-  0% { opacity: 1; transform: rotate(-8deg) scale(1); }
-  32% { opacity: 1; transform: rotate(7deg) scale(1.16) translateY(-10px); }
-  68% { opacity: 1; transform: rotate(-4deg) scale(1.22) translateY(-22px); }
+  0% { opacity: 1; transform: rotate(4deg) scale(1); }
+  32% { opacity: 1; transform: rotate(-5deg) scale(1.16) translateY(-10px); }
+  68% { opacity: 1; transform: rotate(3deg) scale(1.22) translateY(-22px); }
   100% { opacity: 0; transform: rotate(24deg) scale(.08) translate(-28px,-130px); }
 }
 @media(max-width:700px) {
-  .compass-treasure { top: 23%; left: 4%; width: 108px; }
+  .compass-treasure { top: auto; left: 43%; bottom: 19%; width: 96px; }
   .compass-treasure::after { bottom: -15px; font-size: 8px; letter-spacing: 1.2px; }
 }
 @media(prefers-reduced-motion: reduce) {
@@ -696,7 +710,7 @@ transform:translateX(-50%) scale(1.08);
 
 <a href="games/vanha-kompassi/" class="treasure compass-treasure"
    aria-label="Avaa Vanha kompassi – ilmansuunnat ja karttataidot" title="Vanha kompassi">
-  <img src="assets/portal/vanha-kompassi.svg" alt="Vanha messinkikompassi">
+  <img src="assets/portal/vanha-kompassi.webp" alt="Vanha messinkikompassi valokuvana">
 </a>
 
 
