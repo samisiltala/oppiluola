@@ -36,7 +36,7 @@ button {
 #overlay {
   position: fixed;
   inset: 0;
-  background: url("assets/images/papyrus.jpg") center/cover no-repeat;
+  background: transparent;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -1010,10 +1010,6 @@ function startGame() {
     musicEl.play().catch(() => {})
   }
 
-  if (matrixInterval) {
-    clearInterval(matrixInterval)
-    matrixInterval = null
-  }
 }
 
 /* ── LAUTA ───────────────────────────────────────────── */
