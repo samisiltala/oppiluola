@@ -438,17 +438,30 @@ transform:translateX(-50%) scale(1.08);
 
 /* SANARAJA – kivitaulu osana luolan aarteita */
 .sanaraja-stone {
-  top: 21%;
-  right: 7%;
-  width: 158px;
-  transform: rotate(3deg);
+  top: auto;
+  right: 17%;
+  bottom: 13%;
+  width: 126px;
+  transform: perspective(420px) rotateX(9deg) rotateZ(-7deg);
   transform-origin: 50% 82%;
-  animation: stone-drift 5.2s ease-in-out infinite;
+  animation: none;
   z-index: 4;
 }
+.sanaraja-stone::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 7%;
+  right: 5%;
+  bottom: 0;
+  height: 17%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(0,0,0,.78) 0%, rgba(0,0,0,.42) 45%, rgba(0,0,0,0) 78%);
+  filter: blur(8px);
+}
 .sanaraja-stone img {
-  filter: brightness(1.05) contrast(1.08) drop-shadow(0 16px 12px rgba(0,0,0,.58));
-  transform: translateZ(0);
+  filter: brightness(.98) contrast(1.08) drop-shadow(0 12px 9px rgba(0,0,0,.68));
+  transform: perspective(420px) rotateX(9deg) rotateZ(-2deg);
 }
 .sanaraja-stone::after {
   content: "SANARAJA";
@@ -500,9 +513,10 @@ transform:translateX(-50%) scale(1.08);
 }
 @media(max-width:700px) {
   .sanaraja-stone {
-    top: 22%;
-    right: 5%;
-    width: 108px;
+    top: auto;
+    right: 9%;
+    bottom: 20%;
+    width: 88px;
   }
   .sanaraja-stone::after {
     bottom: -15px;
