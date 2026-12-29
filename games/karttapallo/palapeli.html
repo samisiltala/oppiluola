@@ -139,6 +139,6 @@ body.theme-light #theme-toggle{background:#172033;color:#fff;border-color:#47556
 <!-- GoatCounter: yksityisyyttä kunnioittava kävijäseuranta -->
 <script data-goatcounter="https://oppiluola.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
-<script>document.getElementById("leaderboard-title").textContent=(new URLSearchParams(location.search).get("continent")==="africa"?"AFRIKKA":"EUROOPPA")+" TOP 5";</script>
+<script>const continent=new URLSearchParams(location.search).get("continent")||"europe";document.getElementById("leaderboard-title").textContent=({europe:"EUROOPPA",africa:"AFRIKKA",americas:"AMERIKKA"}[continent]||"EUROOPPA")+" TOP 5";</script>
 </body>
 </html>
