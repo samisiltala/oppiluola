@@ -28,8 +28,8 @@ thead th{border-bottom:3px solid #222}
 thead th:first-child{font-size:clamp(13px,1.3vw,19px);letter-spacing:1px}
 .category{cursor:pointer}
 .category.available:hover{background:#d9c89f}
-.category.disabled{color:#999;cursor:default}
-.category.selected{background:#d8d0bd}
+.category.disabled{color:#17130e;cursor:default;font-weight:600}
+.category.selected{background:#d8d0bd;color:#17130e;font-weight:700}
 tbody tr:nth-child(7) td{border-top:2px solid #333;border-bottom:2px solid #333}
 tfoot td{font-weight:bold;border-top:3px double #222;background:#e1dacb}
 .play-panel{position:relative;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(10px,2vw,28px);border:1px solid #4b4337;border-radius:5px;background:linear-gradient(145deg,rgba(65,57,47,.68),rgba(17,16,15,.8));box-shadow:inset 0 1px 18px #0009,0 8px 25px #0007}
@@ -38,7 +38,6 @@ tfoot td{font-weight:bold;border-top:3px double #222;background:#e1dacb}
 .stats{display:flex;gap:12px;align-items:center;flex-wrap:wrap;color:#e6d3aa;font-size:clamp(20px,2.1vw,30px);font-weight:bold;letter-spacing:1px;text-shadow:0 2px 4px #000}
 #stockLabel{font-size:clamp(19px,2vw,29px);color:#f0d99f;letter-spacing:1px;font-weight:bold;text-shadow:0 2px 5px #000;white-space:nowrap}
 
-.turn{font-weight:bold;font-size:clamp(15px,1.5vw,22px);color:#e8d6ad}
 .stats{display:flex;gap:12px;align-items:center;flex-wrap:wrap;color:#cdbb95;font-size:clamp(11px,1vw,14px)}
 .dice-area{width:min(100%,700px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));justify-items:center;align-items:center;gap:clamp(7px,1.1vw,16px);margin:clamp(20px,5vh,55px) auto}
 .die{width:clamp(48px,6.1vw,88px);aspect-ratio:1;border:1px solid #aaa397;border-radius:15%;background:linear-gradient(145deg,#fffef7 0%,#e6e1d5 62%,#c9c1b2 100%);box-shadow:inset 2px 2px 4px #fff, inset -4px -5px 8px #8e877b,0 8px 12px #0009;display:grid;place-items:center;padding:10%;cursor:pointer;user-select:none;transition:transform .16s,box-shadow .16s,filter .16s}
@@ -59,7 +58,7 @@ tfoot td{font-weight:bold;border-top:3px double #222;background:#e1dacb}
 .category.flash-result{animation:scoreFlash .24s ease-in-out 3}
 .turn.player-arrive{animation:playerArrive .85s ease-out}
 @keyframes playerArrive{0%{opacity:.25;transform:scale(.88);filter:brightness(1)}45%{opacity:1;transform:scale(1.06);filter:brightness(1.9);text-shadow:0 0 24px #f4d36a,0 4px 7px #000}100%{opacity:1;transform:scale(1);filter:brightness(1)}}
-@keyframes scoreFlash{0%{background:#fff4b8;color:#16110b;transform:scale(1.08)}55%{background:#e8c86f;color:#16110b}100%{background:#d8d0bd;color:#201b15}}
+@keyframes scoreFlash{0%{background:#fff4b8;color:#16110b;transform:scale(1.08)}55%{background:#e8c86f;color:#16110b}100%{background:#d8d0bd;color:#17130e}}
 .status{text-align:center;min-height:24px;margin:10px 0;color:#d9c9a7;font-weight:bold;font-size:clamp(12px,1.1vw,15px)}
 .small{font-size:clamp(10px,.9vw,13px);color:#b6a789;text-align:center;letter-spacing:.3px;margin-top:auto;padding-top:clamp(22px,5vh,58px)}
 .rules{position:relative;z-index:3;align-self:flex-end;margin-top:8px}
