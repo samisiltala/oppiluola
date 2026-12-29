@@ -60,6 +60,7 @@ tfoot td{font-weight:bold;border-top:3px double #222;background:#e1dacb}
 @keyframes scoreFlash{0%{background:#fff4a8;color:#16110b;transform:scale(1.08);box-shadow:0 0 0 2px #f4d34e,0 0 18px 7px #ffdf4d}45%{background:#ffe36a;color:#16110b;box-shadow:0 0 0 2px #f4d34e,0 0 22px 9px #ffdf4d}100%{background:#d8d0bd;color:#17130e;box-shadow:0 0 0 0 transparent}}
 #yatzyCelebration{display:none;margin-top:clamp(12px,2.5vh,28px);font-family:Georgia,serif;font-size:clamp(48px,7vw,100px);font-weight:900;letter-spacing:clamp(5px,1vw,14px);line-height:1;color:#ffe45c;text-align:center;-webkit-text-stroke:1px #8c5a08;text-shadow:0 0 7px #fff3a0,0 0 18px #ffcf32,0 0 38px #f49b16,3px 5px 0 #5c3508;transform-origin:center;}
 #yatzyCelebration.show{display:block;animation:yatzyBurst 1.8s cubic-bezier(.15,.8,.2,1) both}
+#yatzyCelebration.winner-message{font-size:clamp(28px,4.2vw,58px);letter-spacing:clamp(1px,.35vw,5px);line-height:1.15;max-width:100%;}
 @keyframes yatzyBurst{0%{opacity:0;transform:scale(.25) rotate(-9deg);filter:brightness(2)}25%{opacity:1;transform:scale(1.2) rotate(3deg);filter:brightness(1.7)}45%{transform:scale(.96) rotate(-1deg)}65%{transform:scale(1.05) rotate(0)}100%{opacity:1;transform:scale(1);filter:brightness(1)}}
 .status{text-align:center;min-height:24px;margin:10px 0;color:#d9c9a7;font-weight:bold;font-size:clamp(12px,1.1vw,15px)}
 .small{font-size:clamp(10px,.9vw,13px);color:#b6a789;text-align:center;letter-spacing:.3px;margin-top:auto;padding-top:clamp(22px,5vh,58px)}
@@ -197,8 +198,8 @@ function playCue(kind){
   osc.start(now);osc.stop(now+(isTurn?.075:.14));
  }catch(e){}
 }
-function celebrateYatzy(){
- const banner=$("yatzyCelebration");banner.classList.remove("show");void banner.offsetWidth;banner.classList.add("show");
+function celebrateYatzy(message="YATZY!",winner=false){
+ const banner=$("yatzyCelebration");banner.textContent=message;banner.classList.toggle("winner-message",winner);banner.classList.remove("show");void banner.offsetWidth;banner.classList.add("show");
  const sound=$("yatzySound");if(sound){sound.currentTime=0;sound.play().catch(()=>{});}
  clearTimeout(window.yatzyHideTimer);window.yatzyHideTimer=setTimeout(()=>banner.classList.remove("show"),4200);
 }
@@ -230,7 +231,12 @@ function tableClick(e){
  const scoredCell=document.querySelector('.category[data-player="'+pi+'"][data-cat="'+id+'"]');
  if(scoredCell){scoredCell.classList.remove("flash-result");void scoredCell.offsetWidth;scoredCell.classList.add("flash-result");}
  const finished=players.every(p=>Object.keys(p.scores).length===categories.length);
- if(finished){gameOver=true;$("status").textContent="Peli päättyi! Voittaja: "+players.reduce((a,b)=>total(a)>=total(b)?a:b).name;$("roll").disabled=true;return}
+ if(finished){
+  gameOver=true;$("roll").disabled=true;$("status").textContent="";
+  const winner=players.reduce((a,b)=>total(a)>=total(b)?a:b);
+  celebrateYatzy(winner.name.toLocaleUpperCase("fi-FI")+" VOITTI TULOKSELLA "+total(winner)+"!",true);
+  return;
+ }
  $("roll").disabled=true;
  setTimeout(()=>{
   playCue("turn");
