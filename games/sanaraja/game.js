@@ -228,14 +228,17 @@ function applyWorldBackground() {
     (scene ? scene.image : 'images/kipina-metsa.webp');
   const gameScreen = $('game-screen');
 
-  // In practice mode the image belongs only to the practice-room panel.
-  // Clearing the page and game canvas backgrounds prevents a second copy
-  // from showing behind the panel.
+  // Harjoittelun taustakuva asetetaan sekä valintahuoneeseen että
+  // varsinaiseen pelinäkymään: valintahuone piilotetaan harjoituksen alkaessa.
   if (state.practiceMode) {
+    const practiceBackground =
+      `linear-gradient(180deg, rgba(20, 12, 5, .08), rgba(20, 12, 5, .18)), url("${imagePath}?v=3")`;
     document.body.style.backgroundImage = 'none';
-    gameScreen.style.backgroundImage = 'none';
-    $('practice-room').style.backgroundImage =
-      `linear-gradient(180deg, rgba(20, 12, 5, .08), rgba(20, 12, 5, .18)), url("${imagePath}?v=2")`;
+    gameScreen.style.backgroundImage = practiceBackground;
+    gameScreen.style.backgroundSize = 'cover';
+    gameScreen.style.backgroundPosition = 'center center';
+    gameScreen.style.backgroundRepeat = 'no-repeat';
+    $('practice-room').style.backgroundImage = practiceBackground;
     $('practice-room').style.backgroundSize = 'cover';
     $('practice-room').style.backgroundPosition = 'center center';
     $('practice-room').style.backgroundRepeat = 'no-repeat';
