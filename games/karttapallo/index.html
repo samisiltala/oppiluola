@@ -160,6 +160,17 @@ html, body {
     transform: translate(-50%, -50%) scale(1.12);
 }
 
+/* Nimien parempi erottuvuus myös normaalitilassa */
+.europe, .africa, .asia, .americas {
+    -webkit-text-stroke: 1.1px rgba(20, 10, 4, .92);
+    paint-order: stroke fill;
+    text-shadow:
+        1px 2px 3px #100803,
+        0 0 6px rgba(0, 0, 0, .95),
+        0 0 12px rgba(0, 0, 0, .62),
+        0 0 18px rgba(0, 0, 0, .32);
+}
+
 /* Maanosien nimien pehmeä hover-tausta */
 .europe, .africa, .asia, .americas {
     isolation: isolate;
