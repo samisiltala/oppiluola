@@ -9,7 +9,6 @@
 html,body{width:100%;height:100%;margin:0;overflow:hidden}
 body{padding:clamp(10px,1.5vw,24px);background:linear-gradient(rgba(12,9,7,.28),rgba(12,9,7,.42)),url("puutausta.jpg") center center/cover fixed no-repeat;color:#e8dfcc;font-family:Georgia,"Times New Roman",serif}
 main{width:100%;height:100%;max-width:1600px;margin:0 auto;display:flex;flex-direction:column;min-height:0}
-h1{margin:0 0 10px;text-align:center;letter-spacing:7px;font-family:Georgia,serif;font-size:clamp(20px,2.4vw,34px);color:#d8c49a;text-shadow:0 2px 4px #000}
 .setup{position:relative;z-index:2;background:#d9d0bc;color:#24201a;border:1px solid #8e8067;padding:14px;margin:0 auto 12px;max-width:760px;box-shadow:0 8px 28px #0008}
 .setup-row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
 .field{display:flex;flex-direction:column;gap:5px}
@@ -55,10 +54,10 @@ tfoot td{font-weight:bold;border-top:3px double #222;background:#e1dacb}
 .die:not(:disabled):hover{transform:translateY(-5px) scale(1.04);filter:brightness(1.08);box-shadow:inset 2px 2px 4px #fff,inset -4px -5px 8px #8e877b,0 12px 16px #000b}
 .die.flash{animation:dieFlash .28s ease-out}
 @keyframes dieFlash{0%{filter:brightness(1)}45%{filter:brightness(1.9);box-shadow:0 0 22px #f7d98b, inset 2px 2px 4px #fff}100%{filter:brightness(1)}}
-.category.flash-result{animation:scoreFlash .24s ease-in-out 3}
+.category.flash-result{position:relative;z-index:1;animation:scoreFlash .3s ease-in-out 3}
 .turn.player-arrive{animation:playerArrive .85s ease-out}
 @keyframes playerArrive{0%{opacity:.25;transform:scale(.88);filter:brightness(1)}45%{opacity:1;transform:scale(1.06);filter:brightness(1.9);text-shadow:0 0 24px #f4d36a,0 4px 7px #000}100%{opacity:1;transform:scale(1);filter:brightness(1)}}
-@keyframes scoreFlash{0%{background:#fff4b8;color:#16110b;transform:scale(1.08)}55%{background:#e8c86f;color:#16110b}100%{background:#d8d0bd;color:#17130e}}
+@keyframes scoreFlash{0%{background:#fff4a8;color:#16110b;transform:scale(1.08);box-shadow:0 0 0 2px #f4d34e,0 0 18px 7px #ffdf4d}45%{background:#ffe36a;color:#16110b;box-shadow:0 0 0 2px #f4d34e,0 0 22px 9px #ffdf4d}100%{background:#d8d0bd;color:#17130e;box-shadow:0 0 0 0 transparent}}
 .status{text-align:center;min-height:24px;margin:10px 0;color:#d9c9a7;font-weight:bold;font-size:clamp(12px,1.1vw,15px)}
 .small{font-size:clamp(10px,.9vw,13px);color:#b6a789;text-align:center;letter-spacing:.3px;margin-top:auto;padding-top:clamp(22px,5vh,58px)}
 .rules{position:relative;z-index:3;align-self:flex-end;margin-top:8px}
@@ -71,7 +70,6 @@ tfoot td{font-weight:bold;border-top:3px double #222;background:#e1dacb}
 </head>
 <body>
 <main>
-<h1>YATZY</h1>
 <audio id="rollSound" preload="auto" src="audio/nopat.mp3"></audio>
 <section class="setup" id="setup">
   <div class="setup-row">
@@ -96,7 +94,7 @@ tfoot td{font-weight:bold;border-top:3px double #222;background:#e1dacb}
 <div class="play-head"><div class="turn" id="turnLabel"></div><div class="stats"><span id="throwsLabel">HEITTO 0</span><span id="stockLabel"></span></div></div>
 <div class="dice-area" id="diceArea"></div>
 <div class="actions"><button class="primary" id="roll">HEITÄ</button></div>
-<div class="small">Lukitse nopat klikkaamalla niitä</div>
+<div class="small">LUKITSE NOPAT KLIKKAMALLA NIITÄ</div>
 <div class="status" id="status" aria-live="polite"></div>
 </section>
 </section>
@@ -178,11 +176,12 @@ function playCue(kind){
   const osc=audioContext.createOscillator(),gain=audioContext.createGain();
   osc.connect(gain);gain.connect(audioContext.destination);
   const now=audioContext.currentTime;
-  osc.type=kind==="score"?"sine":"triangle";
-  osc.frequency.setValueAtTime(kind==="score"?760:520,now);
-  osc.frequency.exponentialRampToValueAtTime(kind==="score"?1120:680,now+.075);
-  gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(kind==="score"?.11:.055,now+.012);gain.gain.exponentialRampToValueAtTime(.0001,now+.13);
-  osc.start(now);osc.stop(now+.14);
+  const isTurn=kind==="turn";
+  osc.type=isTurn?"square":kind==="score"?"sine":"triangle";
+  osc.frequency.setValueAtTime(isTurn?1250:kind==="score"?760:520,now);
+  osc.frequency.exponentialRampToValueAtTime(isTurn?720:kind==="score"?1120:680,now+(isTurn?.035:.075));
+  gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(isTurn?.045:kind==="score"?.11:.055,now+.006);gain.gain.exponentialRampToValueAtTime(.0001,now+(isTurn?.065:.13));
+  osc.start(now);osc.stop(now+(isTurn?.075:.14));
  }catch(e){}
 }
 function rollDice(){
