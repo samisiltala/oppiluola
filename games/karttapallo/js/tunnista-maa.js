@@ -70,23 +70,25 @@ async function checkRecordQualification(finalScore){
 async function submitRecord(event){
  event.preventDefault();
  const nickname=nicknameInput.value.trim().toUpperCase();
- if(nickname.length!==5){
-  nicknameMessage.textContent="NIMIMERKIN PITÄÄ OLLA TASAN 5 MERKKIÄ.";
+ if(nickname.length<1 || nickname.length>5){
+  nicknameMessage.textContent="NIMIMERKISSÄ SAA OLLA 1–5 MERKKIÄ.";
   return;
  }
  if(pendingRecordScore===null)return;
  saveNicknameButton.disabled=true;
  try{
-  const response=await fetch(SCORE_API_URL,{
+  await fetch(SCORE_API_URL,{
    method:"POST",
+   mode:"no-cors",
    body:JSON.stringify({game:scoreGameId,name:nickname,score:pendingRecordScore})
   });
-  if(!response.ok)throw new Error("Tallennus epäonnistui.");
   localStorage.setItem("karttapallo-nickname",nickname);
   pendingRecordScore=null;
+  nicknameMessage.textContent="TULOS LÄHETETTY – PÄIVITETÄÄN LISTAA…";
+  await new Promise(resolve=>setTimeout(resolve,900));
+  await loadLeaderboard();
   nicknameForm.hidden=true;
   nicknameMessage.textContent="";
-  await loadLeaderboard();
  }catch(error){
   nicknameMessage.textContent="TALLENNUS EI ONNISTUNUT. YRITÄ UUDELLEEN.";
   console.error(error);
