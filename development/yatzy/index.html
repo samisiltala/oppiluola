@@ -6,43 +6,53 @@
 <title>Yatzy – prototyyppi</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;padding:20px;background:#e8e8e8;color:#171717;font-family:Arial,sans-serif}
-main{max-width:1180px;margin:0 auto}
-h1{margin:0 0 14px;text-align:center;letter-spacing:4px}
-.setup,.game{background:#fff;border:1px solid #aaa;padding:16px;margin:0 auto 16px;max-width:900px}
+html,body{width:100%;height:100%;margin:0;overflow:hidden}
+body{padding:clamp(10px,1.5vw,24px);background:radial-gradient(ellipse at 70% 40%,#34302b 0%,#1d1b19 55%,#11100f 100%);color:#e8dfcc;font-family:Georgia,"Times New Roman",serif}
+main{width:100%;height:100%;max-width:1600px;margin:0 auto;display:flex;flex-direction:column;min-height:0}
+h1{margin:0 0 10px;text-align:center;letter-spacing:7px;font-family:Georgia,serif;font-size:clamp(20px,2.4vw,34px);color:#d8c49a;text-shadow:0 2px 4px #000}
+.setup{position:relative;z-index:2;background:#d9d0bc;color:#24201a;border:1px solid #8e8067;padding:14px;margin:0 auto 12px;max-width:760px;box-shadow:0 8px 28px #0008}
 .setup-row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
 .field{display:flex;flex-direction:column;gap:5px}
-input,select,button{font:inherit;padding:9px}
+input,select,button{font:inherit;padding:8px}
 button{cursor:pointer}
-.primary{background:#222;color:white;border:0;border-radius:4px;padding:12px 24px;font-weight:bold}
+.primary{background:linear-gradient(#b99a61,#806033);color:#fff8e9;border:1px solid #e0c58e;border-radius:3px;padding:12px 24px;font-weight:bold;letter-spacing:1px;box-shadow:0 3px 6px #0008;text-shadow:0 1px 2px #000}
+.primary:disabled{opacity:.45;cursor:default}
 .hidden{display:none!important}
 .players-inputs{display:grid;grid-template-columns:repeat(4,minmax(120px,1fr));gap:8px;margin:12px 0}
-.play-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.turn{font-weight:bold;font-size:1.15rem}
-.stats{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-.dice-area{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:20px 0}
-.die{width:76px;height:76px;border:2px solid #555;border-radius:12px;background:#fff;box-shadow:0 3px 5px #0002;display:grid;place-items:center;font-size:48px;line-height:1;cursor:pointer;user-select:none;transition:transform .12s,background .12s,border .12s}
-.die.held{background:#fff2bf;border:4px solid #b8860b;transform:translateY(-7px)}
-.die.rolling{animation:shake .45s ease-in-out}
-@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-13deg) translateY(-4px)}50%{transform:rotate(13deg) translateY(3px)}75%{transform:rotate(-8deg)}}
-.actions{text-align:center;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
-.status{text-align:center;min-height:24px;margin:10px 0;font-weight:bold}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;background:white;table-layout:fixed}
-th,td{border:1px solid #777;padding:8px 6px;text-align:center;height:38px}
-th:first-child,td:first-child{width:170px;text-align:left;font-weight:bold;padding-left:12px}
+.board-layout{display:grid;grid-template-columns:minmax(430px,54%) minmax(0,46%);gap:clamp(14px,2vw,30px);flex:1;min-height:0;align-items:stretch}
+.table-wrap{min-width:0;min-height:0;display:flex;align-items:center}
+table{width:100%;height:auto;border-collapse:collapse;background:#eee9dc;color:#201b15;table-layout:fixed;box-shadow:0 8px 25px #0009;border:1px solid #17130e;font-family:Arial,sans-serif}
+th,td{border:1px solid #77736b;padding:2px 5px;text-align:center;height:clamp(24px,4.05vh,34px);font-size:clamp(10px,.95vw,14px)}
+th:first-child,td:first-child{width:39%;text-align:left;font-weight:bold;padding-left:10px}
 thead th{border-bottom:3px solid #222}
+thead th:first-child{font-size:clamp(13px,1.3vw,19px);letter-spacing:1px}
 .category{cursor:pointer}
-.category.available:hover{background:#fff1c4}
+.category.available:hover{background:#d9c89f}
 .category.disabled{color:#999;cursor:default}
-.category.selected{background:#d9f0d7}
-tfoot td{font-weight:bold;border-top:2px solid #222}
-.small{font-size:.85rem;color:#555}
-.rules{max-width:900px;margin:10px auto}
-.rules summary{cursor:pointer;display:inline-block;background:#fff;border:1px solid #aaa;border-radius:20px;padding:7px 13px}
-.rules-content{background:#fff;border:1px solid #aaa;padding:12px;margin-top:8px}
+.category.selected{background:#d8d0bd}
+tbody tr:nth-child(7) td{border-top:2px solid #333;border-bottom:2px solid #333}
+tfoot td{font-weight:bold;border-top:3px double #222;background:#e1dacb}
+.play-panel{position:relative;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(10px,2vw,28px);border:1px solid #4b4337;border-radius:5px;background:linear-gradient(145deg,rgba(65,57,47,.68),rgba(17,16,15,.8));box-shadow:inset 0 1px 18px #0009,0 8px 25px #0007}
+.play-head{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid #6b5b40;padding:0 0 12px}
+.turn{font-weight:bold;font-size:clamp(15px,1.5vw,22px);color:#e8d6ad}
+.stats{display:flex;gap:12px;align-items:center;flex-wrap:wrap;color:#cdbb95;font-size:clamp(11px,1vw,14px)}
+.dice-area{display:flex;justify-content:center;align-items:center;gap:clamp(7px,1.1vw,16px);flex-wrap:wrap;margin:clamp(20px,5vh,55px) 0}
+.die{width:clamp(48px,6.1vw,88px);aspect-ratio:1;border:1px solid #aaa397;border-radius:15%;background:linear-gradient(145deg,#fffef7 0%,#e6e1d5 62%,#c9c1b2 100%);box-shadow:inset 2px 2px 4px #fff, inset -4px -5px 8px #8e877b,0 8px 12px #0009;display:grid;place-items:center;padding:10%;cursor:pointer;user-select:none;transition:transform .16s,box-shadow .16s,filter .16s}
+.die.held{outline:3px solid #d5ad5d;outline-offset:4px;transform:translateY(-8px);box-shadow:inset 2px 2px 4px #fff,inset -4px -5px 8px #8e877b,0 13px 15px #000b}
+.pips{width:100%;height:100%;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:3%;align-items:center;justify-items:center}
+.pip{width:70%;height:70%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#555 0%,#171717 65%,#000 100%);box-shadow:inset 0 1px 2px #000,0 1px 1px #fff8;visibility:hidden}
+.pip.on{visibility:visible}
+.die.rolling{animation:shake .48s ease-in-out}
+@keyframes shake{0%,100%{transform:rotate(0) translateY(0)}20%{transform:rotate(-16deg) translateY(-8px)}45%{transform:rotate(18deg) translateY(4px)}70%{transform:rotate(-12deg) translateY(-3px)}}
+.actions{text-align:center;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.status{text-align:center;min-height:24px;margin:10px 0;color:#d9c9a7;font-weight:bold;font-size:clamp(12px,1.1vw,15px)}
+.small{font-size:clamp(10px,.9vw,13px);color:#9e927c;text-align:center}
+.rules{position:relative;z-index:3;align-self:flex-end;margin-top:8px}
+.rules summary{cursor:pointer;display:inline-block;color:#cdbb95;border:1px solid #62543e;border-radius:20px;padding:6px 12px;font-size:12px}
+.rules-content{position:absolute;right:0;bottom:32px;width:min(380px,80vw);background:#e8dfcc;color:#211d17;border:1px solid #897653;padding:12px;box-shadow:0 5px 18px #000a;font-size:13px}
 .end{text-align:center;font-size:1.2rem;font-weight:bold;margin:14px}
-@media(max-width:650px){body{padding:8px}.players-inputs{grid-template-columns:repeat(2,minmax(0,1fr))}.die{width:56px;height:56px;font-size:36px}th:first-child,td:first-child{width:125px}th,td{padding:5px 3px;font-size:.88rem}}
+@media(max-width:760px){html,body{height:auto;min-height:100%;overflow:auto}.board-layout{grid-template-columns:1fr}.table-wrap{overflow-x:auto}.play-panel{min-height:330px}.players-inputs{grid-template-columns:repeat(2,minmax(120px,1fr))}th,td{height:27px}}
+
 </style>
 </head>
 <body>
@@ -61,24 +71,20 @@ tfoot td{font-weight:bold;border-top:2px solid #222}
   <button class="primary" id="start">ALOITA PELI</button>
 </section>
 
-<section class="game hidden" id="game">
-  <div class="play-head">
-    <div class="turn" id="turnLabel"></div>
-    <div class="stats"><span id="throwsLabel">Heitot: 0 / 3</span><span id="stockLabel"></span></div>
-  </div>
-  <div class="dice-area" id="diceArea"></div>
-  <div class="actions">
-    <button class="primary" id="roll">HEITÄ</button>
-  </div>
-  <div class="status" id="status">Heitä noppia aloittaaksesi.</div>
-  <div class="small">Voit lukita nopan klikkaamalla sitä. Valitse lopuksi pistetaulukosta täytettävä rivi.</div>
-</section>
-
+<section class="board-layout hidden" id="boardLayout">
 <div class="table-wrap">
-<table id="scoreTable" class="hidden">
+<table id="scoreTable">
 <thead id="tableHead"></thead><tbody id="tableBody"></tbody><tfoot id="tableFoot"></tfoot>
 </table>
 </div>
+<section class="play-panel">
+<div class="play-head"><div class="turn" id="turnLabel"></div><div class="stats"><span id="throwsLabel">Heitot: 0 / 3</span><span id="stockLabel"></span></div></div>
+<div class="dice-area" id="diceArea"></div>
+<div class="actions"><button class="primary" id="roll">HEITÄ</button></div>
+<div class="status" id="status">Heitä noppia aloittaaksesi.</div>
+<div class="small">Lukitse nopat klikkaamalla niitä.</div>
+</section>
+</section>
 <details class="rules">
 <summary>ⓘ Säännöt</summary>
 <div class="rules-content">
@@ -108,7 +114,7 @@ $("playerCount").addEventListener("change",renderNameInputs);renderNameInputs();
 $("start").addEventListener("click",()=>{
  mode=$("mode").value;const count=Number($("playerCount").value);
  players=Array.from({length:count},(_,i)=>({name:$("name"+i).value.trim()||"Pelaaja "+(i+1),scores:{},bank:0}));
- current=0;gameOver=false;$("setup").classList.add("hidden");$("game").classList.remove("hidden");$("scoreTable").classList.remove("hidden");buildTable();beginTurn();
+ current=0;gameOver=false;$("setup").classList.add("hidden");$("boardLayout").classList.remove("hidden");buildTable();beginTurn();
 });
 function buildTable(){
  $("tableHead").innerHTML="<tr><th>YATZY</th>"+players.map(p=>"<th>"+escapeHtml(p.name)+"</th>").join("")+"</tr>";
@@ -121,11 +127,15 @@ function beginTurn(){
  throws=0;turnMax=3+(mode==="stock"?players[current].bank:0);held=[false,false,false,false,false];dice=[0,0,0,0,0];turnStarted=false;
  render();$("status").textContent="Heitä noppia aloittaaksesi.";
 }
+function pipMarkup(value){
+ const patterns={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+ return '<span class="pips">'+Array.from({length:9},(_,i)=>'<i class="pip '+(patterns[value]?.includes(i)?"on":"")+'"></i>').join("")+'</span>';
+}
 function render(){
  $("turnLabel").textContent=players[current].name+" – vuoro";
  $("throwsLabel").textContent="Heitot: "+throws+" / "+turnMax;
  $("stockLabel").textContent=mode==="stock"?"Varastoheitot: "+players[current].bank:"";
- $("diceArea").innerHTML=dice.map((v,i)=>'<button class="die '+(held[i]?"held":"")+'" data-die="'+i+'" '+(!turnStarted?'disabled':'')+' aria-label="Noppa '+(i+1)+(held[i]?", lukittu":", vapaa")+'">'+(v?faces[v-1]:"?")+'</button>').join("");
+ $("diceArea").innerHTML=dice.map((v,i)=>'<button class="die '+(held[i]?"held":"")+'" data-die="'+i+'" '+(!turnStarted?'disabled':'')+' aria-label="Noppa '+(i+1)+(held[i]?", lukittu":", vapaa")+'">'+pipMarkup(v)+'</button>').join("");
  $("diceArea").querySelectorAll(".die").forEach(el=>el.addEventListener("click",()=>{const i=Number(el.dataset.die);held[i]=!held[i];render()}));
  $("roll").disabled=throws>=turnMax||gameOver;
  updateCategories();
