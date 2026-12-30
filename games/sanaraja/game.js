@@ -362,8 +362,32 @@ function getFeedbackGroups() {
   return groups;
 }
 
+let sentenceSpeechEnabled = true;
+
+function getPlayerSentence() {
+  const chars = cleanSentence(currentTask().teksti).split('');
+  const boundaries = state.boundaries;
+  return chars.map((char, index) => char + (boundaries.has(index + 1) ? ' ' : '')).join('').trim();
+}
+
+function speakPlayerSentence() {
+  if (!sentenceSpeechEnabled || !('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) return;
+  const text = getPlayerSentence();
+  if (!text) return;
+  const speech = window.speechSynthesis;
+  speech.cancel();
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = 'fi-FI';
+  utterance.rate = 0.88;
+  utterance.pitch = 1;
+  const finnishVoice = speech.getVoices().find(voice => /^fi([-_]|$)/i.test(voice.lang));
+  if (finnishVoice) utterance.voice = finnishVoice;
+  speech.speak(utterance);
+}
+
 function checkAnswer() {
   if (state.checked || state.completed.has(currentTask().id)) return;
+  speakPlayerSentence();
 
   state.attempts++;
 
@@ -1106,6 +1130,16 @@ async function init() {
     updateScoreDisplay();
     renderSentence();
 
+    $('speech-toggle').addEventListener('click', () => {
+      sentenceSpeechEnabled = !sentenceSpeechEnabled;
+      const button = $('speech-toggle');
+      button.setAttribute('aria-pressed', String(sentenceSpeechEnabled));
+      button.setAttribute('aria-label', sentenceSpeechEnabled ? 'Puhe päällä' : 'Puhe pois');
+      button.title = sentenceSpeechEnabled ? 'Puhe päällä' : 'Puhe pois';
+      button.querySelector('.speech-label').textContent = sentenceSpeechEnabled ? 'Puhe päällä' : 'Puhe pois';
+      button.querySelector('[aria-hidden="true"]').textContent = sentenceSpeechEnabled ? '🔊' : '🔇';
+      if (!sentenceSpeechEnabled && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+    });
     $('check-button').addEventListener('click', checkAnswer);
     $('next-button').addEventListener('click', nextTask);
     $('submit-transition-answer').addEventListener('click', submitTransitionAnswer);
