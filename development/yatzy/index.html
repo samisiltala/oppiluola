@@ -221,13 +221,6 @@ document.querySelectorAll("[data-count]").forEach(button=>button.addEventListene
  renderNameInputs();
 }));
 renderNameInputs();
-$("soundToggle").addEventListener("click",()=>{
- soundsEnabled=!soundsEnabled;
- const button=$("soundToggle");
- button.textContent=soundsEnabled?"♫ ÄÄNET PÄÄLLÄ":"♫ ÄÄNET POIS";
- button.setAttribute("aria-pressed",String(soundsEnabled));
- button.setAttribute("aria-label",soundsEnabled?"Äänet päällä":"Äänet pois");
-});
 $("hintToggle").addEventListener("click",()=>{
  hintsEnabled=!hintsEnabled;
  const button=$("hintToggle");
