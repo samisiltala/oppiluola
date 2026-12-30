@@ -1910,6 +1910,19 @@ body:not(.intro-active) {
   position: relative;
   z-index: 3;
 }
+#game-screen .speech-toggle {
+  position: fixed;
+  z-index: 90;
+  top: 16px;
+  right: 310px;
+  margin: 0;
+  min-height: 36px;
+  background: rgba(5, 23, 24, .58);
+  backdrop-filter: blur(7px);
+  font-size: .68rem;
+  white-space: nowrap;
+}
+#game-screen .speech-toggle[aria-pressed="false"] { opacity: .72; }
 #game-screen .game-music-button {
   position: fixed;
   z-index: 90;
@@ -1967,6 +1980,14 @@ body:not(.intro-active) {
   .story-card .story-text {
     font-size: 1.02rem;
     line-height: 1.42;
+  }
+  #game-screen .speech-toggle {
+    top: 10px;
+    right: 250px;
+    min-height: 34px;
+    padding: 6px 8px;
+    gap: 5px;
+    font-size: .6rem;
   }
   #game-screen .game-music-button {
     top: 10px;
