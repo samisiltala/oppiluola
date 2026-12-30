@@ -683,6 +683,85 @@ transform:translateX(-50%) scale(1.08);
   .karttapallo-treasure { animation: none; }
 }
 
+
+/* VANHA NOPPA – kulunut luolan lattialle asetettu aarre. */
+.yatzy-die-treasure {
+  left: 44%;
+  bottom: 7%;
+  width: 104px;
+  transform: rotate(-7deg);
+  transform-origin: 50% 82%;
+  animation: none;
+  z-index: 4;
+}
+.yatzy-die-treasure::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 8%;
+  right: 5%;
+  bottom: 1%;
+  height: 17%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(0,0,0,.88) 0%, rgba(0,0,0,.55) 44%, rgba(0,0,0,0) 78%);
+  filter: blur(9px);
+}
+.yatzy-die-treasure img {
+  display: block;
+  width: 100%;
+  filter: brightness(.9) contrast(1.08) drop-shadow(0 15px 11px rgba(0,0,0,.76));
+  transition: filter .25s ease, transform .25s ease;
+}
+.yatzy-die-treasure::after {
+  content: "YATZY";
+  position: absolute;
+  left: 50%;
+  bottom: -19px;
+  transform: translate(-50%, 4px);
+  color: #f0cf89;
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-shadow: 0 2px 6px rgba(0,0,0,.9), 0 0 12px rgba(255,195,90,.5);
+  opacity: 0;
+  transition: opacity .25s ease, transform .25s ease;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.yatzy-die-treasure:hover {
+  transform: rotate(0deg) translateY(-7px) scale(1.06);
+}
+.yatzy-die-treasure:hover img {
+  filter: brightness(1.13) contrast(1.1) drop-shadow(0 0 22px rgba(255,220,120,.72)) drop-shadow(0 18px 14px rgba(0,0,0,.65));
+}
+.yatzy-die-treasure:hover::after,
+.yatzy-die-treasure:focus-visible::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.yatzy-die-treasure.is-opening {
+  pointer-events: none;
+  animation: yatzy-die-open .68s cubic-bezier(.2,.8,.25,1) forwards;
+}
+.yatzy-die-treasure.is-opening img {
+  filter: brightness(1.7) drop-shadow(0 0 28px rgba(255,220,120,.9));
+}
+@keyframes yatzy-die-open {
+  0% { opacity: 1; transform: rotate(-7deg) scale(1); }
+  32% { opacity: 1; transform: rotate(5deg) scale(1.16) translateY(-10px); }
+  68% { opacity: 1; transform: rotate(-3deg) scale(1.22) translateY(-22px); }
+  100% { opacity: 0; transform: rotate(20deg) scale(.08) translate(25px,-130px); }
+}
+@media(max-width:700px) {
+  .yatzy-die-treasure { left: 47%; bottom: 12%; width: 72px; }
+  .yatzy-die-treasure::after { bottom: -15px; font-size: 8px; letter-spacing: 1.2px; }
+}
+@media(prefers-reduced-motion: reduce) {
+  .yatzy-die-treasure { animation: none; }
+  .yatzy-die-treasure.is-opening { animation: none; opacity: 0; }
+}
+
 </style>
 
 </head>
@@ -737,6 +816,10 @@ transform:translateX(-50%) scale(1.08);
 </a>
 
 
+<a href="development/yatzy/" class="treasure yatzy-die-treasure" aria-label="Avaa Yatzy-noppapeli" title="Yatzy">
+  <img src="assets/portal/vanha-noppa.webp" alt="Vanha kulunut luunvärinen noppa">
+</a>
+
 <a href="games/karttapallo/" class="treasure karttapallo-treasure"
    aria-label="Avaa Karttapallo – Euroopan palapeli ja maiden tunnistaminen" title="Karttapallo">
   <img src="assets/portal/karttapallo.png" alt="Vanha pronssinen karttapallo jalustalla">
@@ -779,6 +862,18 @@ if (compassTreasure) {
     if (compassTreasure.classList.contains("is-opening")) return;
     const destination = compassTreasure.href;
     compassTreasure.classList.add("is-opening");
+    window.setTimeout(() => { window.location.href = destination; }, 680);
+  });
+}
+
+const yatzyDieTreasure = document.querySelector(".yatzy-die-treasure");
+if (yatzyDieTreasure) {
+  yatzyDieTreasure.addEventListener("click", (event) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (yatzyDieTreasure.classList.contains("is-opening")) return;
+    const destination = yatzyDieTreasure.href;
+    yatzyDieTreasure.classList.add("is-opening");
     window.setTimeout(() => { window.location.href = destination; }, 680);
   });
 }
