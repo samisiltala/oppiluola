@@ -86,9 +86,14 @@ tfoot td{font-weight:bold;border-top:3px double #222;background:#e1dacb}
 
 .home-button{position:fixed;top:14px;right:16px;z-index:20;display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border:1px solid #c49a48;border-radius:22px;background:linear-gradient(#51351f,#29190f);color:#f0d477;font: bold 13px Georgia,serif;letter-spacing:.5px;text-decoration:none;text-shadow:0 1px 3px #000;box-shadow:0 3px 9px #0009;cursor:pointer;transition:filter .15s,box-shadow .15s}
 .home-button:hover{filter:brightness(1.25);box-shadow:0 0 12px #e6a92c88,0 3px 9px #0009}
-#gameMenuButton{position:absolute;top:auto;right:auto;left:12px;bottom:12px}
+.game-controls{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:8px;z-index:20}
+#gameMenuButton{position:static}
+#soundToggle{display:inline-flex;align-items:center;gap:5px;padding:8px 11px;border:1px solid #c49a48;border-radius:22px;background:linear-gradient(#51351f,#29190f);color:#f0d477;font:bold 12px Georgia,serif;letter-spacing:.3px;text-shadow:0 1px 3px #000;box-shadow:0 3px 9px #0009;cursor:pointer;transition:filter .15s,box-shadow .15s}
+#soundToggle:hover{filter:brightness(1.25);box-shadow:0 0 12px #e6a92c88,0 3px 9px #0009}
+#soundToggle[aria-pressed="false"]{color:#c5b99f;border-color:#82745d;background:linear-gradient(#39332b,#211d18)}
+
 #boardLayout{position:relative}
-@media(max-width:760px){.home-button{top:8px;right:8px;padding:7px 10px;font-size:12px}.setup{padding-top:38px}#gameMenuButton{top:auto;right:auto;left:8px;bottom:8px}}
+@media(max-width:760px){.home-button{top:8px;right:8px;padding:7px 10px;font-size:12px}.setup{padding-top:38px}.game-controls{left:8px;bottom:8px;gap:6px}#soundToggle{padding:7px 9px;font-size:11px}}
 </style>
 </head>
 <body>
@@ -128,7 +133,10 @@ tfoot td{font-weight:bold;border-top:3px double #222;background:#e1dacb}
 </section>
 
 <section class="board-layout hidden" id="boardLayout">
+<div class="game-controls">
 <button type="button" class="home-button" id="gameMenuButton">⌂ VALIKKO</button>
+<button type="button" id="soundToggle" aria-pressed="true" aria-label="Äänet päällä">♫ ÄÄNET PÄÄLLÄ</button>
+</div>
 <div class="table-wrap">
 <table id="scoreTable">
 <thead id="tableHead"></thead><tbody id="tableBody"></tbody><tfoot id="tableFoot"></tfoot>
@@ -187,6 +195,13 @@ document.querySelectorAll("[data-count]").forEach(button=>button.addEventListene
  renderNameInputs();
 }));
 renderNameInputs();
+$("soundToggle").addEventListener("click",()=>{
+ soundsEnabled=!soundsEnabled;
+ const button=$("soundToggle");
+ button.textContent=soundsEnabled?"♫ ÄÄNET PÄÄLLÄ":"♫ ÄÄNET POIS";
+ button.setAttribute("aria-pressed",String(soundsEnabled));
+ button.setAttribute("aria-label",soundsEnabled?"Äänet päällä":"Äänet pois");
+});
 $("gameMenuButton").addEventListener("click",()=>{
  $("boardLayout").classList.add("hidden");
  $("setup").classList.remove("hidden");
@@ -238,7 +253,9 @@ function updateCategories(){
  players.forEach((p,i)=>{const upper=categories.slice(0,6).reduce((s,c)=>s+(p.scores[c.id]||0),0);$("subtotal"+i).textContent=upper;$("bonus"+i).textContent=upper>=63?50:0;$("total"+i).textContent=total(p)});
 }
 let audioContext;
+let soundsEnabled=true;
 function playCue(kind){
+ if(!soundsEnabled)return;
  if(kind==="score"||kind==="turn"){
   const sound=$(kind==="score"?"scoreSound":"turnSound");
   if(sound){sound.currentTime=0;sound.play().catch(()=>{});}
@@ -260,12 +277,12 @@ function playCue(kind){
 }
 function celebrateYatzy(message="YATZY!",winner=false){
  const banner=$("yatzyCelebration");banner.textContent=message;banner.classList.toggle("winner-message",winner);banner.classList.remove("show");void banner.offsetWidth;banner.classList.add("show");
- const sound=$("yatzySound");if(sound){sound.currentTime=0;sound.play().catch(()=>{});}
+ if(soundsEnabled){const sound=$("yatzySound");if(sound){sound.currentTime=0;sound.play().catch(()=>{});}}
  clearTimeout(window.yatzyHideTimer);window.yatzyHideTimer=setTimeout(()=>banner.classList.remove("show"),4200);
 }
 function rollDice(){
  if(throws>=turnMax||gameOver)return;
- const sound=$("rollSound");if(sound){sound.currentTime=0;sound.play().catch(()=>{});}
+ if(soundsEnabled){const sound=$("rollSound");if(sound){sound.currentTime=0;sound.play().catch(()=>{});}}
  if(!turnStarted){turnStarted=true}
  const anim=[...$("diceArea").querySelectorAll(".die")];
  anim.forEach((el,i)=>{if(!held[i])el.classList.add("rolling")});
