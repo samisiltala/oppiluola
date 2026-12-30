@@ -102,10 +102,12 @@ tfoot td{font-weight:bold;border-top:3px double #222;background:#e1dacb}
 #gameMenuButton{position:static}
 #soundToggle{display:inline-flex;align-items:center;gap:5px;padding:8px 11px;border:1px solid #c49a48;border-radius:22px;background:linear-gradient(#51351f,#29190f);color:#f0d477;font:bold 12px Georgia,serif;letter-spacing:.3px;text-shadow:0 1px 3px #000;box-shadow:0 3px 9px #0009;cursor:pointer;transition:filter .15s,box-shadow .15s}
 #soundToggle:hover{filter:brightness(1.25);box-shadow:0 0 12px #e6a92c88,0 3px 9px #0009}
-#soundToggle[aria-pressed="false"]{color:#c5b99f;border-color:#82745d;background:linear-gradient(#39332b,#211d18)}
+#soundToggle[aria-pressed="false"],#hintToggle[aria-pressed="false"]{color:#c5b99f;border-color:#82745d;background:linear-gradient(#39332b,#211d18)}
+#hintToggle{display:inline-flex;align-items:center;gap:5px;padding:8px 11px;border:1px solid #c49a48;border-radius:22px;background:linear-gradient(#51351f,#29190f);color:#f0d477;font:bold 12px Georgia,serif;letter-spacing:.3px;text-shadow:0 1px 3px #000;box-shadow:0 3px 9px #0009;cursor:pointer;transition:filter .15s,box-shadow .15s}
+#hintToggle:hover{filter:brightness(1.25);box-shadow:0 0 12px #e6a92c88,0 3px 9px #0009}
 
 #boardLayout{position:relative}
-@media(max-width:760px){.home-button{top:8px;right:8px;padding:7px 10px;font-size:12px}.setup{padding-top:38px}.game-controls{left:8px;bottom:8px;gap:6px}#soundToggle{padding:7px 9px;font-size:11px}}
+@media(max-width:760px){.home-button{top:8px;right:8px;padding:7px 10px;font-size:12px}.setup{padding-top:38px}.game-controls{left:8px;bottom:8px;gap:6px}#soundToggle,#hintToggle{padding:7px 9px;font-size:11px}}
 </style>
 </head>
 <body>
@@ -158,6 +160,7 @@ tfoot td{font-weight:bold;border-top:3px double #222;background:#e1dacb}
 <div class="game-controls">
 <button type="button" class="home-button" id="gameMenuButton">⌂ VALIKKO</button>
 <button type="button" id="soundToggle" aria-pressed="true" aria-label="Äänet päällä">♫ ÄÄNET PÄÄLLÄ</button>
+<button type="button" id="hintToggle" aria-pressed="true" aria-label="Vihjeet päällä">✦ VIHJEET PÄÄLLÄ</button>
 </div>
 <div class="table-wrap">
 <table id="scoreTable">
@@ -224,6 +227,14 @@ $("soundToggle").addEventListener("click",()=>{
  button.setAttribute("aria-pressed",String(soundsEnabled));
  button.setAttribute("aria-label",soundsEnabled?"Äänet päällä":"Äänet pois");
 });
+$("hintToggle").addEventListener("click",()=>{
+ hintsEnabled=!hintsEnabled;
+ const button=$("hintToggle");
+ button.textContent=hintsEnabled?"✦ VIHJEET PÄÄLLÄ":"✦ VIHJEET POIS";
+ button.setAttribute("aria-pressed",String(hintsEnabled));
+ button.setAttribute("aria-label",hintsEnabled?"Vihjeet päällä":"Vihjeet pois");
+ updateColumnHint();
+});
 $("gameMenuButton").addEventListener("click",()=>{
  $("boardLayout").classList.add("hidden");
  $("setup").classList.remove("hidden");
@@ -265,14 +276,18 @@ function render(){
  updateCategories();
  updateColumnHint();
 }
+let hintsEnabled=true;
 function updateColumnHint(){
  const active=turnStarted&&throws>=turnMax&&!gameOver;
+ document.querySelectorAll("#scoreTable tr").forEach(row=>{
+  [...row.children].forEach((cell,index)=>cell.classList.toggle("column-hint",active&&!hintsEnabled&&index===current+1));
+ });
  document.querySelectorAll("#scoreTable .category").forEach(cell=>{
   const playerIndex=Number(cell.dataset.player);
   const categoryId=cell.dataset.cat;
   const available=playerIndex===current&&players[playerIndex].scores[categoryId]===undefined;
   const score=available?scoreFor(categoryId,dice):0;
-  cell.classList.toggle("score-hint",active&&available&&score>0);
+  cell.classList.toggle("score-hint",active&&hintsEnabled&&available&&score>0);
  });
 }
 function updateCategories(){
