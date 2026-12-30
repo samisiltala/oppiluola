@@ -80,6 +80,15 @@ tfoot td{font-weight:bold;border-top:3px double #222;background:#e1dacb}
 #yatzyCelebration.winner-message{font-size:clamp(28px,4.2vw,58px);letter-spacing:clamp(1px,.35vw,5px);line-height:1.15;max-width:100%;}
 @keyframes yatzyBurst{0%{opacity:0;transform:scale(.25) rotate(-9deg);filter:brightness(2)}25%{opacity:1;transform:scale(1.2) rotate(3deg);filter:brightness(1.7)}45%{transform:scale(.96) rotate(-1deg)}65%{transform:scale(1.05) rotate(0)}100%{opacity:1;transform:scale(1);filter:brightness(1)}}
 .status{text-align:center;min-height:24px;margin:10px 0;color:#d9c9a7;font-weight:bold;font-size:clamp(12px,1.1vw,15px)}
+#zeroConfirm{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:#000a}
+#zeroConfirm.hidden{display:none!important}
+.zero-confirm-card{width:min(440px,92vw);padding:22px;border:2px solid #c49a48;border-radius:10px;background:linear-gradient(145deg,#49321f,#1d1711);color:#f2e4c5;text-align:center;box-shadow:0 12px 40px #000c}
+.zero-confirm-card h2{margin:0 0 12px;color:#ffe45c;font: bold 22px Georgia,serif}
+.zero-confirm-card p{margin:0 0 18px;font:16px/1.5 Georgia,serif}
+.zero-confirm-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.zero-confirm-actions button{padding:10px 16px;border:1px solid #c49a48;border-radius:22px;background:#302116;color:#f0d477;font:bold 13px Georgia,serif;cursor:pointer}
+.zero-confirm-actions button.confirm-zero{background:linear-gradient(#98702b,#684719);color:#fff3a3;border-color:#ffe77a}
+
 .small{font-size:clamp(10px,.9vw,13px);color:#b6a789;text-align:center;letter-spacing:.3px;margin-top:auto;padding-top:clamp(22px,5vh,58px)}
 .rules{position:relative;z-index:3;align-self:flex-end;margin-top:8px}
 .rules summary{cursor:pointer;display:inline-block;color:#cdbb95;border:1px solid #62543e;border-radius:20px;padding:6px 12px;font-size:12px}
@@ -135,6 +144,16 @@ tfoot td{font-weight:bold;border-top:3px double #222;background:#e1dacb}
   <button id="start">ALOITA PELI</button>
 </section>
 
+<div id="zeroConfirm" class="hidden" role="dialog" aria-modal="true" aria-labelledby="zeroConfirmTitle">
+ <div class="zero-confirm-card">
+  <h2 id="zeroConfirmTitle">Oletko varma?</h2>
+  <p id="zeroConfirmMessage"></p>
+  <div class="zero-confirm-actions">
+   <button type="button" id="cancelZero">PERUUTA</button>
+   <button type="button" class="confirm-zero" id="confirmZero">MERKITSE 0</button>
+  </div>
+ </div>
+</div>
 <section class="board-layout hidden" id="boardLayout">
 <div class="game-controls">
 <button type="button" class="home-button" id="gameMenuButton">⌂ VALIKKO</button>
@@ -310,11 +329,45 @@ function rollDice(){
  },450);
 }
 $("roll").addEventListener("click",rollDice);
+let pendingZeroCell=null;
+$("cancelZero").addEventListener("click",()=>{
+ pendingZeroCell=null;
+ $("zeroConfirm").classList.add("hidden");
+});
+$("confirmZero").addEventListener("click",()=>{
+ const cell=pendingZeroCell;
+ pendingZeroCell=null;
+ $("zeroConfirm").classList.add("hidden");
+ if(cell)recordScore(cell,0);
+});
+function scoreDescription(id,score){
+ const category=categories.find(item=>item.id===id);
+ return category?category.name+" ("+score+" pistettä)":score+" pistettä";
+}
 function tableClick(e){
  const cell=e.target.closest(".category");if(!cell)return;
  const pi=Number(cell.dataset.player),id=cell.dataset.cat;
  if(pi!==current||players[pi].scores[id]!==undefined||!turnStarted)return;
  const score=scoreFor(id,dice);
+ if(score===0){
+  const alternatives=categories
+   .filter(category=>category.id!==id&&players[pi].scores[category.id]===undefined)
+   .map(category=>({name:category.name,score:scoreFor(category.id,dice)}))
+   .filter(item=>item.score>0)
+   .sort((a,b)=>b.score-a.score);
+  if(alternatives.length){
+   const best=alternatives[0];
+   pendingZeroCell=cell;
+   $("zeroConfirmMessage").textContent="Nopistasi voisi saada "+scoreDescription(best.name,best.score)+", mutta valitsit "+scoreDescription(id,0)+". Haluatko varmasti merkitä nollan?";
+   $("zeroConfirm").classList.remove("hidden");
+   return;
+  }
+ }
+ recordScore(cell,score);
+}
+function recordScore(cell,score){
+ const pi=Number(cell.dataset.player),id=cell.dataset.cat;
+ if(pi!==current||players[pi].scores[id]!==undefined||!turnStarted)return;
  players[pi].scores[id]=score;
  updateColumnHint();
  $("status").textContent="";
