@@ -387,7 +387,6 @@ function speakPlayerSentence() {
 
 function checkAnswer() {
   if (state.checked || state.completed.has(currentTask().id)) return;
-  speakPlayerSentence();
 
   state.attempts++;
 
@@ -400,6 +399,7 @@ function checkAnswer() {
   correctlyPlacedBounds.forEach(position => state.lockedBoundaries.add(position));
 
   if (allGood) {
+    speakPlayerSentence();
     const firstAttemptBonus = state.attempts === 1;
     state.score += firstAttemptBonus ? 15 : 10;
     showScoreReward(10, firstAttemptBonus ? 5 : 0);
