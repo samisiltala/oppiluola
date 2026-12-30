@@ -103,6 +103,8 @@ tfoot td{font-weight:bold;border-top:3px double #222;background:#e1dacb}
 #gameMenuButton{position:static}
 #soundToggle{display:inline-flex;align-items:center;gap:5px;padding:8px 11px;border:1px solid #c49a48;border-radius:22px;background:linear-gradient(#51351f,#29190f);color:#f0d477;font:bold 12px Georgia,serif;letter-spacing:.3px;text-shadow:0 1px 3px #000;box-shadow:0 3px 9px #0009;cursor:pointer;transition:filter .15s,box-shadow .15s}
 #soundToggle:hover{filter:brightness(1.25);box-shadow:0 0 12px #e6a92c88,0 3px 9px #0009}
+#volumeToggle{display:inline-flex;align-items:center;padding:8px 11px;border:1px solid #c49a48;border-radius:22px;background:linear-gradient(#51351f,#29190f);color:#f0d477;font:bold 12px Georgia,serif;letter-spacing:.3px;text-shadow:0 1px 3px #000;box-shadow:0 3px 9px #0009;cursor:pointer;transition:filter .15s,box-shadow .15s}
+#volumeToggle:hover{filter:brightness(1.25);box-shadow:0 0 12px #e6a92c88,0 3px 9px #0009}
 #soundToggle[aria-pressed="false"],#hintToggle[aria-pressed="false"]{color:#c5b99f;border-color:#82745d;background:linear-gradient(#39332b,#211d18)}
 #hintToggle{display:inline-flex;align-items:center;gap:5px;padding:8px 11px;border:1px solid #c49a48;border-radius:22px;background:linear-gradient(#51351f,#29190f);color:#f0d477;font:bold 12px Georgia,serif;letter-spacing:.3px;text-shadow:0 1px 3px #000;box-shadow:0 3px 9px #0009;cursor:pointer;transition:filter .15s,box-shadow .15s}
 #hintToggle:hover{filter:brightness(1.25);box-shadow:0 0 12px #e6a92c88,0 3px 9px #0009}
@@ -161,6 +163,7 @@ tfoot td{font-weight:bold;border-top:3px double #222;background:#e1dacb}
 <div class="game-controls">
 <button type="button" class="home-button" id="gameMenuButton">⌂ VALIKKO</button>
 <button type="button" id="soundToggle" aria-pressed="true" aria-label="Äänet päällä">♫ ÄÄNET PÄÄLLÄ</button>
+<button type="button" id="volumeToggle" title="Vaihda äänenvoimakkuutta (1–3)" aria-label="Äänenvoimakkuus 2">ÄÄNEN TASO 2</button>
 <button type="button" id="hintToggle" aria-pressed="true" aria-label="Vihjeet päällä">✦ VIHJEET PÄÄLLÄ</button>
 </div>
 <div class="table-wrap">
@@ -303,11 +306,22 @@ function updateCategories(){
 }
 let audioContext;
 let soundsEnabled=true;
+let volumeLevel=2;
+const volumeValues={1:0.3,2:0.6,3:1};
+let soundVolume=volumeValues[volumeLevel];
+$("volumeToggle").addEventListener("click",()=>{
+ volumeLevel=volumeLevel%3+1;
+ soundVolume=volumeValues[volumeLevel];
+ const button=$("volumeToggle");
+ button.textContent="ÄÄNEN TASO "+volumeLevel;
+ button.setAttribute("aria-label","Äänenvoimakkuus "+volumeLevel);
+ playCue("select");
+});
 function playCue(kind){
  if(!soundsEnabled)return;
  if(kind==="score"||kind==="turn"){
   const sound=$(kind==="score"?"scoreSound":"turnSound");
-  if(sound){sound.currentTime=0;sound.play().catch(()=>{});}
+  if(sound){sound.volume=soundVolume;sound.currentTime=0;sound.play().catch(()=>{});}
   return;
  }
  try{
@@ -320,18 +334,18 @@ function playCue(kind){
   osc.type=isTurn?"square":kind==="score"?"sine":"triangle";
   osc.frequency.setValueAtTime(isTurn?1250:kind==="score"?760:520,now);
   osc.frequency.exponentialRampToValueAtTime(isTurn?720:kind==="score"?1120:680,now+(isTurn?.035:.075));
-  gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(isTurn?.045:kind==="score"?.11:.055,now+.006);gain.gain.exponentialRampToValueAtTime(.0001,now+(isTurn?.065:.13));
+  gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime((isTurn?.045:kind==="score"?.11:.055)*soundVolume,now+.006);gain.gain.exponentialRampToValueAtTime(.0001,now+(isTurn?.065:.13));
   osc.start(now);osc.stop(now+(isTurn?.075:.14));
  }catch(e){}
 }
 function celebrateYatzy(message="YATZY!",winner=false){
  const banner=$("yatzyCelebration");banner.textContent=message;banner.classList.toggle("winner-message",winner);banner.classList.remove("show");void banner.offsetWidth;banner.classList.add("show");
- if(soundsEnabled){const sound=$("yatzySound");if(sound){sound.currentTime=0;sound.play().catch(()=>{});}}
+ if(soundsEnabled){const sound=$("yatzySound");if(sound){sound.volume=soundVolume;sound.currentTime=0;sound.play().catch(()=>{});}}
  clearTimeout(window.yatzyHideTimer);window.yatzyHideTimer=setTimeout(()=>banner.classList.remove("show"),4200);
 }
 function rollDice(){
  if(throws>=turnMax||gameOver)return;
- if(soundsEnabled){const sound=$("rollSound");if(sound){sound.currentTime=0;sound.play().catch(()=>{});}}
+ if(soundsEnabled){const sound=$("rollSound");if(sound){sound.volume=soundVolume;sound.currentTime=0;sound.play().catch(()=>{});}}
  if(!turnStarted){turnStarted=true}
  const anim=[...$("diceArea").querySelectorAll(".die")];
  anim.forEach((el,i)=>{if(!held[i])el.classList.add("rolling")});
