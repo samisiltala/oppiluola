@@ -69,6 +69,9 @@ tfoot td{font-weight:bold;border-top:3px double #222;background:#e1dacb}
 .die.flash{animation:dieFlash .28s ease-out}
 @keyframes dieFlash{0%{filter:brightness(1)}45%{filter:brightness(1.9);box-shadow:0 0 22px #f7d98b, inset 2px 2px 4px #fff}100%{filter:brightness(1)}}
 .category.flash-result{position:relative;z-index:1;animation:scoreFlash .3s ease-in-out 3}
+@keyframes columnHint{0%,100%{background-color:#eee9dc;box-shadow:inset 0 0 0 0 #e9bd3a}50%{background-color:#ffe58a;box-shadow:inset 0 0 0 2px #c28b16}}
+#scoreTable td.column-hint,#scoreTable th.column-hint{animation:columnHint .85s ease-in-out infinite}
+
 .turn.player-arrive{animation:playerArrive .85s ease-out}
 @keyframes playerArrive{0%{opacity:.25;transform:scale(.88);filter:brightness(1)}45%{opacity:1;transform:scale(1.06);filter:brightness(1.9);text-shadow:0 0 24px #f4d36a,0 4px 7px #000}100%{opacity:1;transform:scale(1);filter:brightness(1)}}
 @keyframes scoreFlash{0%{background:#fff4a8;color:#16110b;transform:scale(1.08);box-shadow:0 0 0 2px #f4d34e,0 0 18px 7px #ffdf4d}45%{background:#ffe36a;color:#16110b;box-shadow:0 0 0 2px #f4d34e,0 0 22px 9px #ffdf4d}100%{background:#d8d0bd;color:#17130e;box-shadow:0 0 0 0 transparent}}
@@ -241,6 +244,13 @@ function render(){
  }));
  $("roll").disabled=throws>=turnMax||gameOver;
  updateCategories();
+ updateColumnHint();
+}
+function updateColumnHint(){
+ const active=turnStarted&&throws>=turnMax&&!gameOver;
+ document.querySelectorAll("#scoreTable tr").forEach(row=>{
+  [...row.children].forEach((cell,index)=>cell.classList.toggle("column-hint",active&&index===current+1));
+ });
 }
 function updateCategories(){
  document.querySelectorAll(".category").forEach(cell=>{
@@ -290,7 +300,12 @@ function rollDice(){
  setTimeout(()=>{
   dice=dice.map((v,i)=>held[i]?v:1+Math.floor(Math.random()*6));
   throws++;render();
-  $("status").textContent="";
+  const remaining=categories.filter(category=>players[current].scores[category.id]===undefined);
+  const noPositiveScore=remaining.length>0&&remaining.every(category=>scoreFor(category.id,dice)===0);
+  $("status").textContent=noPositiveScore
+   ?"Et saa tulosta jäljellä oleviin sarakkeisiin. Merkitse 0 valitsemaasi sarakkeeseen."
+   :throws>=turnMax?"Valitse taulukosta sarake, johon merkitset tuloksen.":"";
+
 
  },450);
 }
@@ -301,6 +316,8 @@ function tableClick(e){
  if(pi!==current||players[pi].scores[id]!==undefined||!turnStarted)return;
  const score=scoreFor(id,dice);
  players[pi].scores[id]=score;
+ updateColumnHint();
+ $("status").textContent="";
  playCue("score");
  if(id==="yatzy"&&score===50)celebrateYatzy();
  if(mode==="stock")players[pi].bank=Math.max(0,turnMax-throws);
