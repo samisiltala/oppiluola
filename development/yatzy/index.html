@@ -9,25 +9,26 @@
 html,body{width:100%;height:100%;margin:0;overflow:hidden}
 body{padding:clamp(10px,1.5vw,24px);background:linear-gradient(rgba(12,9,7,.28),rgba(12,9,7,.42)),url("puutausta.jpg") center center/cover fixed no-repeat;color:#e8dfcc;font-family:Georgia,"Times New Roman",serif}
 main{width:100%;height:100%;max-width:1600px;margin:0 auto;display:flex;flex-direction:column;min-height:0}
-.setup{position:relative;z-index:2;width:min(900px,96vw);margin:auto;padding:clamp(20px,3vw,42px);color:#eee0c2;border:1px solid #80643d;border-radius:8px;background:linear-gradient(145deg,rgba(57,43,29,.94),rgba(19,16,13,.96));box-shadow:inset 0 1px 18px #0009,0 12px 38px #000b;text-align:center}
-.setup-title{margin:0 0 4px;color:#ffe45c;font-family:Georgia,serif;font-size:clamp(52px,8vw,100px);font-weight:900;letter-spacing:clamp(8px,1.8vw,20px);line-height:1;text-shadow:0 0 8px #fff3a0,0 0 20px #ffcf32,0 0 38px #f49b16,3px 5px 0 #5c3508}
-.setup-subtitle{margin:8px 0 26px;color:#c9b58e;font-size:clamp(10px,1.1vw,14px);letter-spacing:4px}
-.setup-section{margin:20px auto 0}
-.setup-label{display:block;margin-bottom:10px;color:#e5d0a6;font-size:clamp(12px,1.2vw,16px);font-weight:bold;letter-spacing:2px}
+.setup{position:relative;z-index:2;width:min(900px,96vw);margin:auto;padding:clamp(10px,1.4vw,20px) clamp(14px,2vw,28px);color:#f2d85b;border:0;border-radius:0;background:transparent;box-shadow:none;text-align:center}
+.setup-title{margin:0 0 12px;color:#ffe45c;font-family:Georgia,serif;font-size:clamp(52px,8vw,100px);font-weight:900;letter-spacing:clamp(8px,1.8vw,20px);line-height:1;text-shadow:0 0 8px #fff3a0,0 0 20px #ffcf32,0 0 38px #f49b16,3px 5px 0 #5c3508}
+.setup-subtitle{display:none}
+.setup-section{margin:12px auto 0}
+.setup-label{display:block;margin-bottom:7px;color:#f0d99f;font-size:clamp(12px,1.2vw,16px);font-weight:bold;letter-spacing:2px;text-shadow:0 2px 4px #000}
 .choice-row{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-.choice{min-width:190px;padding:14px 18px;border:1px solid #80643d;border-radius:6px;background:linear-gradient(145deg,#493727,#251c14);color:#e8d5b0;box-shadow:0 4px 10px #0007;transition:background .15s,transform .15s,border-color .15s}
+.choice{min-width:190px;padding:10px 16px;border:1px solid #d5b63c;border-radius:6px;background:linear-gradient(#24211a,#050505);color:#ffe45c;box-shadow:0 4px 10px #0009;transition:background .15s,transform .15s,border-color .15s}
 .choice strong{display:block;font-size:clamp(14px,1.4vw,19px);letter-spacing:1px}
-.choice small{display:block;margin-top:5px;color:#c5ae85;font-size:11px}
-.choice.active{border:2px solid #f0cf43;background:linear-gradient(145deg,#98713d,#5c4022);color:#fff3ce;box-shadow:0 0 14px #e6b94a55,inset 0 1px 8px #fff2}
+.choice small{display:block;margin-top:4px;color:#e0c957;font-size:11px}
+.choice.active{border:2px solid #ffe45c;background:linear-gradient(#15130e,#000);color:#ffe45c;box-shadow:0 0 13px #f0cf4366,inset 0 1px 8px #fff1}
 .player-counts{display:flex;justify-content:center;gap:9px}
-.count-choice{width:clamp(46px,5vw,62px);height:clamp(46px,5vw,62px);padding:0;border:1px solid #80643d;border-radius:7px;background:#493727;color:#f1dfbd;font-size:clamp(20px,2vw,28px);font-weight:bold;box-shadow:0 4px 10px #0007}
-.count-choice.active{border:2px solid #f0cf43;background:linear-gradient(145deg,#98713d,#5c4022);color:#fff3ce;box-shadow:0 0 14px #e6b94a55}
-.players-inputs{display:grid;grid-template-columns:repeat(2,minmax(190px,1fr));gap:10px;margin:14px auto 0;max-width:620px}
-.player-name{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid #756044;border-radius:6px;background:rgba(227,214,185,.1);text-align:left}
-.player-number{display:grid;place-items:center;flex:0 0 30px;height:30px;border-radius:50%;background:#a27a42;color:#fff3d3;font-family:Arial,sans-serif;font-weight:bold}
-.player-name input{width:100%;min-width:0;padding:9px 11px;border:1px solid #b49b70;border-radius:4px;background:#eee3cd;color:#2c2116;font:600 15px Georgia,serif;outline:none}
-.player-name input:focus{border-color:#f0cf43;box-shadow:0 0 0 2px #f0cf4344}
-#start{width:clamp(112px,10vw,150px);height:clamp(112px,10vw,150px);margin-top:24px;border-radius:50%;padding:0;border:4px solid #f0cf43;background:radial-gradient(circle at 34% 26%,#292929 0%,#090909 60%,#000 100%);color:#ffe45c;box-shadow:inset 0 3px 7px #ffffff20,inset 0 -8px 12px #000,0 8px 16px #000b,0 0 0 5px #806b22;letter-spacing:1px;font-size:clamp(15px,1.5vw,21px);font-weight:bold;text-shadow:0 0 8px #f4d94c99;transition:transform .12s,filter .12s}
+.count-choice{width:clamp(42px,4.2vw,54px);height:clamp(42px,4.2vw,54px);padding:0;border:1px solid #d5b63c;border-radius:7px;background:linear-gradient(#24211a,#050505);color:#ffe45c;font-size:clamp(20px,2vw,28px);font-weight:bold;box-shadow:0 4px 10px #0009}
+.count-choice.active{border:2px solid #ffe45c;background:#050505;color:#ffe45c;box-shadow:0 0 13px #f0cf4366}
+.players-inputs{display:grid;grid-template-columns:repeat(2,minmax(190px,1fr));gap:8px;margin:10px auto 0;max-width:620px}
+.player-name{display:flex;align-items:center;gap:9px;padding:6px 9px;border:1px solid #d5b63c;border-radius:6px;background:linear-gradient(#24211a,#050505);text-align:left}
+.player-number{display:grid;place-items:center;flex:0 0 27px;height:27px;border-radius:50%;background:#050505;border:1px solid #d5b63c;color:#ffe45c;font-family:Arial,sans-serif;font-weight:bold}
+.player-name input{width:100%;min-width:0;padding:7px 10px;border:1px solid #8e7728;border-radius:4px;background:#050505;color:#ffe45c;font:600 15px Georgia,serif;outline:none}
+.player-name input::placeholder{color:#c6a93d}
+.player-name input:focus{border-color:#ffe45c;box-shadow:0 0 0 2px #f0cf4344}
+#start{width:clamp(104px,8.5vw,126px);height:clamp(104px,8.5vw,126px);margin-top:14px;border-radius:50%;padding:0;border:4px solid #f0cf43;background:radial-gradient(circle at 34% 26%,#292929 0%,#090909 60%,#000 100%);color:#ffe45c;box-shadow:inset 0 3px 7px #ffffff20,inset 0 -8px 12px #000,0 8px 16px #000b,0 0 0 5px #806b22;letter-spacing:1px;font-size:clamp(14px,1.4vw,19px);font-weight:bold;text-shadow:0 0 8px #f4d94c99;transition:transform .12s,filter .12s}
 #start:hover{filter:brightness(1.2);transform:translateY(-3px)}
 #mode,#playerCount{display:none}
 .hidden{display:none!important}
@@ -93,7 +94,7 @@ tfoot td{font-weight:bold;border-top:3px double #222;background:#e1dacb}
 <audio id="yatzySound" preload="auto" src="audio/tadaa.mp3"></audio>
 <section class="setup" id="setup">
   <h1 class="setup-title">YATZY</h1>
-  <div class="setup-subtitle">KLASSINEN NOPPAPELI</div>
+  
   <div class="setup-section">
     <span class="setup-label">VALITSE PELIMUOTO</span>
     <div class="choice-row">
