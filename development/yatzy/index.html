@@ -92,16 +92,32 @@ tfoot td{font-weight:bold;border-top:3px double #222;background:#e1dacb}
 <audio id="turnSound" preload="auto" src="audio/knock.mp3"></audio>
 <audio id="yatzySound" preload="auto" src="audio/tadaa.mp3"></audio>
 <section class="setup" id="setup">
-  <div class="setup-row">
-    <label class="field">Pelimuoto
-      <select id="mode"><option value="classic">Perinteinen Yatzy</option><option value="stock">Varasto-Yatzy</option></select>
-    </label>
-    <label class="field">Pelaajia
-      <select id="playerCount"><option>1</option><option selected>2</option><option>3</option><option>4</option></select>
-    </label>
+  <h1 class="setup-title">YATZY</h1>
+  <div class="setup-subtitle">KLASSINEN NOPPAPELI</div>
+  <div class="setup-section">
+    <span class="setup-label">VALITSE PELIMUOTO</span>
+    <div class="choice-row">
+      <button type="button" class="choice active" data-mode="classic"><strong>PERINTEINEN</strong><small>Kolme heittoa vuorossa</small></button>
+      <button type="button" class="choice" data-mode="stock"><strong>VARASTO-YATZY</strong><small>Säästä käyttämättömät heitot</small></button>
+    </div>
+    <select id="mode" aria-hidden="true"><option value="classic" selected>Perinteinen Yatzy</option><option value="stock">Varasto-Yatzy</option></select>
   </div>
-  <div class="players-inputs" id="playerNames"></div>
-  <button class="primary" id="start">ALOITA PELI</button>
+  <div class="setup-section">
+    <span class="setup-label">PELAAJIEN MÄÄRÄ</span>
+    <div class="player-counts">
+      <button type="button" class="count-choice" data-count="1">1</button>
+      <button type="button" class="count-choice active" data-count="2">2</button>
+      <button type="button" class="count-choice" data-count="3">3</button>
+      <button type="button" class="count-choice" data-count="4">4</button>
+      <button type="button" class="count-choice" data-count="5">5</button>
+    </div>
+    <select id="playerCount" aria-hidden="true"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select>
+  </div>
+  <div class="setup-section">
+    <span class="setup-label">PELAAJIEN NIMET</span>
+    <div class="players-inputs" id="playerNames"></div>
+  </div>
+  <button id="start">ALOITA PELI</button>
 </section>
 
 <section class="board-layout hidden" id="boardLayout">
