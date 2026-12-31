@@ -3586,16 +3586,7 @@ if(start){
 
 start.onclick=function(){
 
-let sound=document.getElementById("startSound");
 
-if(sound){
-
-sound.volume=0.10;
-sound.currentTime=0;
-setTimeout(()=>{sound.volume=0.10},1500);
-sound.play().catch(()=>{});
-
-}
 
 /* avataan sovellus */
 
@@ -3805,7 +3796,7 @@ document.addEventListener("fullscreenchange", function() {
 });
 
 </script>
-<audio id="startSound" src="audio/virsi.mp3"></audio>
+
 <script src="search.js"></script>
 </body>
 </html>
