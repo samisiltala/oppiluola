@@ -282,11 +282,14 @@ font-size:14px;
 cursor:pointer;
 }
 
-#lutherTopBar{
-    position: fixed;
-    top: 10px;
-    left: 10px;
-    z-index: 2000;
+#lutherTopBar {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    margin: 0 12px;
+    width: auto;
+    max-width: 100%;
+    flex: 0 1 auto;
 }
 
 #lutherTopBar span{
@@ -300,22 +303,26 @@ cursor:pointer;
 }
 
 #lutherPanel {
-  display: flex;
-  flex-direction: column;
-  height: 100vh;
-   padding-top: 60px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    padding-top: 10px;
+    overflow: hidden;
+    box-sizing: border-box;
 }
 
 #lutherPanel .text {
-  touch-action: auto !important;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
+    display: block;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    height: calc(100vh - 190px);
+    min-height: 300px;
+    overflow-y: auto;
+    flex: none;
+    -webkit-overflow-scrolling: touch;
 }
-
 
 .sermonFilter{
 font-weight:600;
@@ -347,10 +354,24 @@ background-repeat:no-repeat;
     border-top:1px dashed #ccc;
 }
 
+
+
 .lutherTitle{
     font-size:1.4em;
     font-weight:700;
     margin-bottom:12px;
+}
+
+.lutherMeta {
+    font-size: 0.88em;
+    color: #666;
+    margin: 12px 0 24px;
+    line-height: 1.5;
+}
+
+.lutherIntroHeading {
+    font-weight: bold;
+    margin: 28px 0 18px;
 }
 
 .lutherHeading{
@@ -670,6 +691,27 @@ display:none;
 
 @media(max-width:900px){
 
+#topbar {
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.searchBox {
+    width: auto;
+    flex: 1 1 180px;
+    min-width: 0;
+}
+
+#controls {
+    margin-left: auto;
+}
+
+#lutherTopBar {
+    order: 4;
+    width: 100%;
+    margin: 4px 0 0;
+}
+
 /* topbar pysyy näkyvissä */
 
 #topbar{
@@ -852,6 +894,205 @@ overflow-y:auto;
 
 }
 
+/* Luther: estetään koko sivun ylimääräinen vieritys */
+@media (min-width: 901px) {
+    html, body {
+        height: 100%;
+        overflow: hidden;
+    }
+
+    #container {
+        height: calc(100vh - 50px);
+        overflow: hidden;
+    }
+
+    #reader {
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    #lutherPanel {
+        min-height: 0;
+    }
+}
+
+/* Luther koko näytön levyiseksi */
+body.readMode #lutherPanel {
+    max-width: none;
+    width: auto;
+    margin: 0;
+    padding-top: 15px;
+}
+
+body.readMode #topbar .searchBox {
+    display: none;
+}
+
+@media (min-width: 901px) {
+    #sidebarToggle {
+        position: fixed;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 2200;
+        width: 28px;
+        height: 58px;
+        padding: 0;
+        border: 1px solid #bbb;
+        border-left: none;
+        border-radius: 0 6px 6px 0;
+        background: rgba(255,255,255,0.95);
+        font-size: 24px;
+        cursor: pointer;
+    }
+
+   body.sidebar-hidden #library {
+    display: none !important;
+}
+
+    body.readMode #sidebarToggle {
+        display: none;
+    }
+}
+
+@media (max-width: 900px) {
+    #sidebarToggle {
+        display: none;
+    }
+}
+
+.menuArrow {
+    display: inline-block;
+    width: 1.2em;
+    color: #999;
+    font-size: 0.9em;
+    font-weight: normal;
+    text-align: center;
+}
+
+#resetBtn {
+    margin-left: 8px;
+    padding: 8px 12px;
+    border: 1px solid #bbb;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.9);
+    color: #444;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+#resetBtn:hover {
+    background: #eee;
+}
+
+
+#topbar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    gap: 8px;
+    min-height: 60px;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+.searchBox {
+    display: block;
+    position: relative;
+    width: 380px;
+    flex: 0 1 380px;
+    min-width: 180px;
+}
+
+.searchBox input {
+    display: block;
+    width: 100%;
+    padding-right: 35px;
+    box-sizing: border-box;
+}
+
+.searchBox .clearBtn {
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    margin: 0;
+    padding: 2px 6px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+#controls {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+    flex: 0 0 auto;
+}
+
+#lutherTopBar {
+    flex: 0 1 auto;
+    min-width: 0;
+}
+
+
+
+
+
+
+/* Lestadiuksen kokoruudun lukutila: koko leveys ja oma vieritys */
+@media (min-width: 901px) {
+    body.readMode #library {
+        display: none !important;
+    }
+
+    body.readMode #container {
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    body.readMode #reader {
+        display: flex;
+        flex-direction: row;
+        width: 100%;
+        height: 100vh;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    body.readMode #lestadiusPanel {
+        display: block;
+        flex: 1 1 100%;
+        width: 100%;
+        max-width: none;
+        height: 100%;
+        min-height: 0;
+        margin: 0;
+        padding: 28px 5vw;
+        box-sizing: border-box;
+        overflow-x: hidden;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    body.readMode #lestadiusPanel .text {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        overflow: visible;
+    }
+}
+
+
+/* Raamatun viitteen avaaman jakeen kohdistus */
+.bibleVerseAnchor {
+    scroll-margin-top: 24px;
+}
+
 </style>
 
 </head>
@@ -860,62 +1101,69 @@ overflow-y:auto;
 <body>
 
 <div id="topbar">
-<button id="menuBtn">☰</button>
-<div class="searchBox">
-<input id="search" placeholder="Hae teksteistä...">
-<button class="clearBtn" onclick="clearSearch()">✕</button>
+
+    <button id="menuBtn">☰</button>
+
+    <div class="searchBox">
+        <input id="search" placeholder="Hae teksteistä...">
+        <button class="clearBtn" onclick="clearSearch()">✕</button>
+    </div>
+
+    <button id="resetBtn" onclick="resetView()" title="Palauta alkunäkymä">
+        ↻ Palauta
+    </button>
+
+    <div id="lutherTopBar">
+        <span onclick="backToLibrary()">← Takaisin</span>
+        <span id="currentPage" style="margin-left:10px; font-size:14px; color:#666;">s. 1</span>
+        <input type="range" id="pageSlider" min="1" max="100"
+               value="1" style="width:150px; margin-left:10px;">
+    </div>
+
+    <div id="controls">
+        <button onclick="toggleReadMode()">📖</button>
+        <button onclick="toggleDark()">🌙</button>
+        <button id="settingsBtn">⚙</button>
+
+        <div id="settingsPanel" class="settingsPanel">
+            <label>Fontti</label>
+            <select id="fontSelect">
+                <option value="georgia" selected>Georgia</option>
+                <option value="garamond">Garamond</option>
+                <option value="serif">Serif</option>
+                <option value="sans">Sans-serif</option>
+            </select>
+
+            <label>Teema</label>
+            <select id="bgSelect">
+                <option value="white">Valkoinen</option>
+                <option value="sepia">Seepia</option>
+                <option value="soft">Pehmeä</option>
+                <option value="dark">Tumma</option>
+            </select>
+
+            <label>Raamattu</label>
+            <select id="bibleVersionSelect">
+                <option value="92">Raamattu 1992</option>
+                <option value="38">Raamattu 1938</option>
+            </select>
+
+            <label>Hakutulosten määrä</label>
+            <select id="resultLimit">
+                <option value="20">20</option>
+                <option value="50" selected>50</option>
+                <option value="100">100</option>
+                <option value="200">200</option>
+            </select>
+
+            <div style="margin-top:8px;">
+                <button onclick="fontMinus()">A−</button>
+                <button onclick="fontPlus()">A+</button>
+            </div>
+        </div>
+    </div>
+
 </div>
-
-<div id="controls">
-
-<button onclick="toggleReadMode()">📖</button>
-<button onclick="toggleDark()">🌙</button>
-
-<button id="settingsBtn">⚙</button>
-
-<div id="settingsPanel" class="settingsPanel">
-
-<label>Fontti</label>
-<select id="fontSelect">
-<option value="georgia" selected>Georgia</option>
-<option value="garamond">Garamond</option>
-<option value="serif">Serif</option>
-<option value="sans">Sans-serif</option>
-</select>
-
-<label>Teema</label>
-<select id="bgSelect">
-<option value="white">Valkoinen</option>
-<option value="sepia">Seepia</option>
-<option value="soft">Pehmeä</option>
-<option value="dark">Tumma</option>
-</select>
-
-<label>Raamattu</label>
-<select id="bibleVersionSelect">
-<option value="92">Raamattu 1992</option>
-<option value="38">Raamattu 1938</option>
-</select>
-
-<label>Hakutulosten määrä</label>
-<select id="resultLimit">
-<option value="20">20</option>
-<option value="50" selected>50</option>
-<option value="100">100</option>
-<option value="200">200</option>
-</select>
-
-<div style="margin-top:8px;">
-<button onclick="fontMinus()">A−</button>
-<button onclick="fontPlus()">A+</button>
-</div>
-
-</div>
-
-</div>
-
-</div>
-
 
 <div id="container">
 
@@ -955,6 +1203,11 @@ Lestadius
 
 </div>
 
+<button id="sidebarToggle"
+        type="button"
+        onclick="toggleSidebar()"
+        title="Piilota sivupalkki">‹</button>
+
 <div id="menuOverlay"></div>
 
 <div id="reader">
@@ -976,20 +1229,14 @@ Lestadius
 <div id="bibleChapter"></div>
 
 <div id="bibleNav">
-<button onclick="prevChapter()">◀ Edellinen</button>
-<button onclick="nextChapter()">Seuraava ▶</button>
+<button onclick="prevChapter()">‹ Edellinen</button>
+<button onclick="nextChapter()">Seuraava ›</button>
 </div>
 
 <div class="text"></div>
 </div>
 
 <div class="panel" id="lutherPanel">
-<div id="lutherTopBar">
-    <span onclick="backToLibrary()">← Takaisin</span>
-    <span id="currentPage" style="margin-left:10px; font-size:14px; color:#666;">s. 1</span>
-       <input type="range" id="pageSlider" min="1" max="100" value="1" style="width:150px; margin-left:10px;">
-</div>
-
 <h2>Luther</h2>
 
 <div id="matchNav" style="display:none;margin-bottom:10px">
@@ -1209,7 +1456,9 @@ preloadLuther();
 fetch("data/lll_sermons.json")
 .then(r=>r.json())
 .then(data=>{
-sermons=data;
+sermons=data.filter(s =>
+    !/^\d+\.\s*[A-Za-zÅÄÖåäö]+\.\s*\d+(?::[\d,\-–]+)?(?:\s+ja\s+\d+(?::[\d,\-–]+)?)?$/.test(s.title.trim())
+);
 currentList=sermons;
 buildIndex();
 buildLestadiusMenu();
@@ -1254,6 +1503,34 @@ s.classList.add("hide");
 
 
 }
+
+/* =============================
+SIVUPALKKI ESILLÄ/POIS
+============================= */
+function positionSidebarToggle() {
+    const library = document.getElementById("library");
+    const button = document.getElementById("sidebarToggle");
+
+    if (!library || !button) return;
+    if (document.body.classList.contains("readMode")) return;
+
+    const hidden = document.body.classList.contains("sidebar-hidden");
+
+    button.textContent = hidden ? "›" : "‹";
+    button.title = hidden ? "Näytä sivupalkki" : "Piilota sivupalkki";
+
+    button.style.left = hidden
+        ? "0px"
+        : (library.getBoundingClientRect().right - 14) + "px";
+}
+
+function toggleSidebar() {
+    document.body.classList.toggle("sidebar-hidden");
+    positionSidebarToggle();
+}
+
+window.addEventListener("resize", positionSidebarToggle);
+positionSidebarToggle();
 
 /* =============================
 HAUN TULOKSET, EDELL SEUR
@@ -1396,36 +1673,46 @@ RESET - NAPPI
 
 function resetView(){
 
-/* tyhjennä haku */
+// Poistu selaimen koko näytön tilasta, jos se on käytössä.
+if(document.fullscreenElement){
+    document.exitFullscreen().catch(error => {
+        console.warn("Koko näytön sulkeminen epäonnistui:", error);
+    });
+}
 
+// Palauta normaali käyttöliittymä ja näytä sivuvalikko.
+document.body.classList.remove("readMode");
+document.body.classList.remove("sidebar-hidden");
+document.getElementById("library").style.display = "block";
+document.getElementById("menuOverlay").classList.remove("open");
+
+// Tyhjennä haku.
 document.getElementById("search").value="";
 
-/* sulje paneelit */
-
+// Sulje kaikki lukupaneelit.
 document.getElementById("toggleBible").checked=false;
 document.getElementById("toggleLuther").checked=false;
 document.getElementById("toggleLestadius").checked=false;
 
 updatePanels();
 
-/* tyhjennä lukutekstit */
-
+// Tyhjennä lukutekstit.
 document.querySelector("#biblePanel .text").innerHTML="";
 document.querySelector("#lutherPanel .text").innerHTML="";
 document.querySelector("#lestadiusPanel .text").innerHTML="";
 
-/* palauta kirjasto alkuun */
-
+// Palauta kirjaston listat.
 buildBibleBooks();
 buildLutherMenu();
 buildLestadiusMenu();
 
-/* näytä reset-taustakuva */
-
+// Näytä aloituskuva lukutilassa.
 document.getElementById("reader").classList.add("readerHome");
 
-/* scroll alkuun */
+// Päivitä sivupalkin nuolen sijainti.
+positionSidebarToggle();
 
+// Vieritä alkuun.
 window.scrollTo(0,0);
 
 }
@@ -1501,7 +1788,7 @@ document.getElementById("lutherBooks").style.display="block";
 let section=document.createElement("div");
 
 let head=document.createElement("div");
-head.textContent="▶ Lutherin teokset";
+head.textContent="› Lutherin teokset";
 head.style.fontWeight="bold";
 head.style.cursor="pointer";
 head.style.marginTop="8px";
@@ -1514,12 +1801,12 @@ head.onclick=function(){
 if(list.style.display=="none"){
 
 list.style.display="block";
-head.textContent="▼ Lutherin teokset";
+head.textContent="⌄ Lutherin teokset";
 
 }else{
 
 list.style.display="none";
-head.textContent="▶ Lutherin teokset";
+head.textContent="› Lutherin teokset";
 
 }
 
@@ -1598,17 +1885,44 @@ for(let i = 0; i < lines.length; i++){
     cleaned.push(lines[i]);
 }
 
-// 🔥 erotetaan otsikko ja runkoteksti
+// Otsikko ja alkuosan erottelu
 let titleLine = cleaned[0] || "";
 let bodyLines = cleaned.slice(1);
 
+let metaLine = "";
+
+// Ensimmäinen rivi on bibliografinen selite,
+// jos se ei ole sivumerkintä.
+if(bodyLines.length && !/^\[page:/.test(bodyLines[0])){
+    metaLine = bodyLines.shift();
+}
+
+// Etsitään ensimmäinen varsinainen alkuotsikko.
+// Pitkää tekstikappaletta ei tulkita otsikoksi.
+let introHeadingIndex = bodyLines.findIndex(line =>
+    !/^\[page:/.test(line)
+);
+
+if(introHeadingIndex !== -1){
+    let candidate = bodyLines[introHeadingIndex];
+
+    if(candidate.length > 120 || /[.!?]$/.test(candidate)){
+        introHeadingIndex = -1;
+    }
+}
+
 let html = "";
+let titleHtml = "";
 let toc = [];
 let counter = 0;
 let contentStarted = false;
 // otsikko
 if(titleLine){
-    html += "<div class='lutherTitle'>" + titleLine + "</div>";
+    titleHtml += "<div class='lutherTitle'>" + titleLine + "</div>";
+}
+
+if(metaLine){
+    html += "<div class='lutherMeta'>" + metaLine + "</div>";
 }
 
 
@@ -1643,7 +1957,9 @@ if(/^s\.\s*\d+/i.test(line.trim())){
     }
 
     // 🔥 otsikkotunnistus
-    let isHeading = isLikelyHeading(line, prev, next);
+    let isHeading =
+    i === introHeadingIndex ||
+    isLikelyHeading(line, prev, next);
 
    
 
@@ -1653,6 +1969,10 @@ if(/^s\.\s*\d+/i.test(line.trim())){
     }
 
     // 🔥 estä väärä "Sisällysluettelo"
+    if(i === introHeadingIndex){
+    html += "<div class='lutherIntroHeading'>" + line + "</div>";
+    return;
+}
     if(isHeading && line.toLowerCase().includes("sisällysluettelo")){
         if(!(next && /^\d+/.test(next))){
             isHeading = false;
@@ -1663,12 +1983,6 @@ if(/^s\.\s*\d+/i.test(line.trim())){
 
         let id = "luther-h-" + counter++;
 
-        if(isGoodTocHeading(line)){
-            toc.push({
-                id: id,
-                text: line
-            });
-        }
 
         html += "<div id='"+id+"' class='lutherHeading'>" + line + "</div>";
 
@@ -1682,20 +1996,7 @@ if(/^s\.\s*\d+/i.test(line.trim())){
 
 
 
-// 🔥 rakennetaan TOC html
-let tocHtml = "";
 
-if(toc.length){
-
-    tocHtml += "<div class='lutherTOC'><b>Sisällysluettelo</b>";
-
-    toc.forEach(item => {
-        tocHtml += "<div class='tocItem' data-id='"+item.id+"'>" + item.text + "</div>";
-    });
-
-    tocHtml += "</div><br>";
-
-}
 
 // 🔥 lisätään alkuun
 let backBtn = "";
@@ -1704,7 +2005,7 @@ if(lastSearchResults){
     backBtn = "<div class='backLink' onclick='backToResults()'>← takaisin tuloksiin</div>";
 }
 
-html = backBtn + tocHtml + html;
+html = backBtn + titleHtml + html;
 
 // pidetään nämä ennallaan
 // 🔥 parempi raamattulinkitys
@@ -1752,7 +2053,21 @@ if(lastSearchResults){
 }
 
 document.querySelector("#lutherPanel .text").innerHTML = html;
+// Aloitetaan uusi kirja aina ensimmäiseltä sivulta
+const lutherText = document.querySelector("#lutherPanel .text");
+lutherText.scrollTop = 0;
 
+document.getElementById("lutherPanel").scrollTop = 0;
+
+const pageSlider = document.getElementById("pageSlider");
+if(pageSlider){
+    pageSlider.value = 1;
+}
+
+const currentPage = document.getElementById("currentPage");
+if(currentPage){
+    currentPage.textContent = "s. 1";
+}
 setTimeout(updateCurrentPage, 100);
 let matches = book.text.match(/\[page:(\d+)\]/g);
 
@@ -1929,7 +2244,7 @@ function section(title){
 let container=document.createElement("div");
 
 let head=document.createElement("div");
-head.textContent="▼ "+title;
+head.innerHTML='<span class="menuArrow">›</span> '+title;
 head.style.fontWeight="bold";
 head.style.marginTop="10px";
 head.style.cursor="pointer";
@@ -1973,7 +2288,7 @@ let end=group[group.length-1].id;
 let container=document.createElement("div");
 
 let head=document.createElement("div");
-head.textContent="▼ "+start+"–"+end;
+head.textContent="⌄ "+start+"–"+end;
 head.style.cursor="pointer";
 head.style.paddingLeft="12px";
 
@@ -2155,7 +2470,7 @@ function buildSection(title,books){
 let section=document.createElement("div");
 
 let head=document.createElement("div");
-head.textContent="▼ "+title;
+head.innerHTML='<span class="menuArrow">›</span> '+title;
 head.style.fontWeight="bold";
 head.style.marginTop="10px";
 head.style.cursor="pointer";
@@ -2172,7 +2487,8 @@ item.style.cursor="pointer";
 item.style.fontWeight="500";
 
 let arrow=document.createElement("span");
-arrow.textContent="▶ ";
+arrow.className="menuArrow";
+arrow.textContent="›";
 
 let title=document.createElement("span");
 title.textContent=bibleNames[b] || b;
@@ -2186,7 +2502,7 @@ let existing=item.querySelector(".chapters");
 
 if(existing){
 existing.remove();
-arrow.textContent="▶ ";
+arrow.textContent="› ";
 return;
 }
 
@@ -2197,7 +2513,7 @@ buildBibleChapters(b,container);
 
 item.appendChild(container);
 
-arrow.textContent="▼ ";
+arrow.textContent="⌄ ";
 
 };
 
@@ -2206,10 +2522,10 @@ list.appendChild(item);
 });
 
 head.onclick=function(){
-
-list.style.display=
-list.style.display=="none" ? "block":"none";
-
+    const open = list.style.display === "none";
+    list.style.display = open ? "block" : "none";
+    head.querySelector(".menuArrow").textContent =
+        open ? "⌄" : "›";
 };
 
 section.appendChild(head);
@@ -2227,24 +2543,40 @@ buildSection("Uusi testamentti",bibleBooksNT);
 /* =============================
 TAKAISIN VALIKKOON VARS.MOBIILI
 ============================= */
-function backToLibrary(){
+function backToLibrary() {
 
-    // sulje kaikki paneelit
+    // Poistu ensin selaimen koko näytön tilasta
+    if (document.fullscreenElement) {
+        document.exitFullscreen().catch(error => {
+            console.warn("Koko näytön sulkeminen epäonnistui:", error);
+        });
+    }
+
+    // Poista sovelluksen lukutila ja sivupalkin piilotus
+    document.body.classList.remove("readMode");
+    document.body.classList.remove("sidebar-hidden");
+
+    // Sulje kaikki lukupaneelit
     document.getElementById("toggleBible").checked = false;
     document.getElementById("toggleLuther").checked = false;
     document.getElementById("toggleLestadius").checked = false;
 
     updatePanels();
 
-    // 🔥 TÄRKEÄ: avaa kirjasto takaisin näkyviin
+    // Palauta kirjasto
     document.getElementById("library").style.display = "block";
 
-    // 🔥 poista mahdollinen full reader -tila
-    document.body.classList.remove("readMode");
+    // Sulje mahdollinen mobiilivalikon peite
+    document.getElementById("menuOverlay").classList.remove("open");
 
     buildLutherMenu();
-buildLestadiusMenu();
-buildBibleBooks();
+    buildLestadiusMenu();
+    buildBibleBooks();
+
+    // Palauta aloituskuva lukutilaan
+const reader = document.getElementById("reader");
+reader.classList.add("readerHome");
+document.getElementById("reader").classList.add("readerHome");
 
 }
 
@@ -2287,6 +2619,9 @@ let lestadius=document.getElementById("toggleLestadius").checked;
 
 document.getElementById("biblePanel").style.display=bible?"block":"none";
 document.getElementById("lutherPanel").style.display=luther?"block":"none";
+document.getElementById("lutherTopBar").style.display =
+    luther ? "flex" : "none";
+
 document.getElementById("lestadiusPanel").style.display=lestadius?"block":"none";
 
 }
@@ -2300,7 +2635,7 @@ document.getElementById("toggleLestadius").onchange=updatePanels;
 NÄYTÄ SAARNA
 ============================= */
 
-function showSermon(id,openPanel=true){
+function showSermon(id,openPanel=true,searchQuery=null){
 closeLibraryMobile();
 console.log("SHOW SERMON CALLED:", id);
 
@@ -2323,13 +2658,15 @@ console.log("TEXT START:", s.text.slice(0,200));
 console.log("TEXT END:", s.text.slice(-200));
 if(!s) return;
 
-let q=document.getElementById("search").value.toLowerCase().trim();
-let words=q.split(/\s+/);
+let q = String(searchQuery !== null ? searchQuery : document.getElementById("search").value).trim();
 
 /* pilkotaan teksti riveihin */
 
 let lines = (s.text || "").split(/\r?\n/);
-
+// Ohitetaan otsikon edessä olevat tyhjät rivit
+while(lines.length && !lines[0].trim()){
+    lines.shift();
+}
 /* pääotsikko */
 
 let title = s.id + ". " + cleanTitle(s.title || "");
@@ -2347,7 +2684,11 @@ while(lines.length && lines[0].length < 80 && headerLines.length < 3){
 }
 
 if(headerLines[0]){
-    title += " " + headerLines[0];
+    if(title.endsWith("-")){
+        title = title.slice(0,-1) + headerLines[0];
+    } else {
+        title += " " + headerLines[0];
+    }
 }
 
 if(headerLines[1]){
@@ -2357,6 +2698,40 @@ if(headerLines[1]){
 if(headerLines[2]){
     subtitle2 = headerLines[2];
 }
+/* varsinainen teksti */
+
+/* SAARNAN ALUSSA OLEVA RAAMATUN TEKSTI */
+
+let openingVerse = "";
+let verseEnd = -1;
+
+// Tutkitaan alun rivejä yhdessä, jotta myös rivinvaihdossa
+// katkenneet Raamatun viitteet tunnistetaan.
+for(let i = 0; i < Math.min(lines.length, 12); i++){
+
+    if(!lines[i].trim()) break;
+
+    let candidate = lines.slice(0, i + 1).join(" ");
+
+    let match = candidate.match(
+        /\([^()]*\d+\s*:\s*\d+(?:[-–]\d+)?[^()]*\)/
+    );
+
+    if(match){
+        openingVerse = candidate.slice(
+            0,
+            match.index + match[0].length
+        );
+
+        verseEnd = i;
+        break;
+    }
+}
+
+if(verseEnd !== -1){
+    lines = lines.slice(verseEnd + 1);
+}
+
 /* varsinainen teksti */
 
 let text = lines.join("\n");
@@ -2370,25 +2745,33 @@ if(!text.includes("\n")){
 text = text.replace(/-\n/g,"");
 
 // sitten vasta muut
-text = highlightWords(text, words);
+text = highlightSearchText(text, q);
 text = linkBibleRefs(text);
 /* rakennetaan html */
 
 let html="";
 
-html+="<div class='sermonTitle'>"+title+"</div>";
+html+="<div class='sermonTitle'>"+highlightSearchText(title,q)+"</div>";
 
 if(subtitle1){
-html+="<div class='sermonDay'>"+subtitle1+"</div>";
+    html+="<div class='sermonDay'>"+highlightSearchText(subtitle1,q)+"</div>";
 }
 
 if(subtitle2){
-html+="<div class='sermonMeta'>"+subtitle2+"</div>";
+    html+="<div class='sermonMeta'>"+highlightSearchText(subtitle2,q)+"</div>";
+}
+
+if(openingVerse){
+    html+="<div style='font-style:italic; margin:24px 0; line-height:1.7;'>";
+    html+=linkBibleRefs(highlightSearchText(openingVerse,q));
+    html+="</div>";
 }
 
 html+="<div class='sermonText'>"+text+"</div>";
 
-fadeText(document.querySelector("#lestadiusPanel .text"),html);
+const sermonPanelText = document.querySelector("#lestadiusPanel .text");
+fadeText(sermonPanelText,html);
+if(q) activateFirstSearchMatch(sermonPanelText);
 
 window.scrollTo(0,0);
 
@@ -2483,7 +2866,10 @@ verse+" "+v.text;
 RAAMATUN KAPPALE
 ============================= */
 
-function showBibleChapter(book,chapter){
+function showBibleChapter(book,chapter,verseToScroll=null){
+
+// Muunnetaan myös saarnatekstien suomalaiset kirjalyhenteet tietokannan tunnuksiksi.
+book = normalizeBibleBook(book) || book;
 
 closeLibraryMobile();
 
@@ -2500,7 +2886,7 @@ if(window.innerWidth < 900){
 }
 
 if(!bibleIndex || Object.keys(bibleIndex).length === 0) return;
-let key = book + " " + chapter;
+let key = book.replace(/\s/g, "") + " " + chapter;
 
 if(!key){
 console.log("Lukua ei löytynyt:", book, chapter);
@@ -2513,8 +2899,7 @@ let ids=bibleIndex[key];
 
 let html="";
 
-let q = document.getElementById("search").value.toLowerCase().trim();
-let words = q.split(/\s+/);
+let q = document.getElementById("search").value.trim();
 
 html = ids.map(i => {
 
@@ -2523,10 +2908,10 @@ html = ids.map(i => {
     let text = v.text;
 
     if(q){
-        text = highlightWords(text, words);
+        text = highlightSearchText(text, q);
     }
 
-    return v.verse + " " + text;
+    return "<div class='bibleVerseRow' id='bible-verse-" + v.verse + "'><span class='bibleVerseAnchor'>" + v.verse + "</span> " + text + "</div>";
 
 }).join("\n");
 
@@ -2536,6 +2921,14 @@ let panel = document.querySelector("#biblePanel .text");
 panel.innerHTML = html;
 document.querySelector("#biblePanel h2").innerText =
 (bibleNames[book] || book) + " " + chapter;
+
+// Kun viite avataan saarnasta tai Lutherilta, siirrytään kyseisen jakeen kohdalle.
+if(verseToScroll){
+    const selectedVerse = document.getElementById("bible-verse-" + Number(verseToScroll));
+    activateFirstSearchMatch(panel, selectedVerse);
+}else if(q){
+    activateFirstSearchMatch(panel);
+}
 
 if(window.innerWidth<900){
 document.getElementById("library").classList.remove("open");
@@ -2641,6 +3034,78 @@ return text;
 
 }
 
+
+/* YHTENÄINEN KOROSTUS KAIKISSA KOKOELMISSA */
+function highlightSearchText(text, query){
+    text = String(text || "");
+    query = String(query || "").trim();
+    if(!query) return text;
+
+    // Raamatunkohta haetaan ja korostetaan yhtenä kokonaisena viitteenä.
+    // parseBibleReferenceQuery ja buildBibleRefRegex tulevat search.js-tiedostosta.
+    if(typeof parseBibleReferenceQuery === "function" && typeof buildBibleRefRegex === "function"){
+        const reference = parseBibleReferenceQuery(query);
+        if(reference){
+            const referenceRegex = buildBibleRefRegex(reference.book, reference.chapter, reference.verse);
+            return text.replace(referenceRegex, function(match){
+                return "<mark>" + match + "</mark>";
+            });
+        }
+    }
+
+    const quoted = Array.from(query.matchAll(/"([^"]+)"/g), m => m[1]).filter(Boolean);
+    const remainder = query.replace(/"[^"]+"/g, " ").trim();
+    const terms = [...quoted, ...remainder.split(/\s+/).filter(Boolean)];
+    if(!terms.length) return text;
+
+    function escapeRegex(value){
+        return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    const patterns = terms.map(term => {
+        if(term.includes("*")){
+            return term.split("*").map(escapeRegex).join("[A-Za-zÅÄÖåäö]*");
+        }
+        return escapeRegex(term);
+    });
+
+    const ordered = patterns
+        .map((pattern, index) => ({pattern, index, length: terms[index].length}))
+        .sort((a,b) => b.length - a.length);
+
+    const combined = new RegExp("(" + ordered.map(x => x.pattern).join("|") + ")", "gi");
+    return text.replace(combined, function(match){
+        const found = ordered.findIndex(item =>
+            new RegExp("^(?:" + item.pattern + ")$", "i").test(match)
+        );
+        const originalIndex = found >= 0 ? ordered[found].index : 0;
+        return originalIndex === 0
+            ? "<mark>" + match + "</mark>"
+            : "<mark class='m2'>" + match + "</mark>";
+    });
+}
+
+/* Merkitse ensimmäinen osuma ja vieritä se näkyviin.
+   preferredContainerilla voidaan kohdistaa Raamatun hakutulos juuri valittuun jakeeseen. */
+function activateFirstSearchMatch(container, preferredContainer = null){
+    if(!container) return;
+
+    setTimeout(function(){
+        container.querySelectorAll("mark.activeMatch").forEach(mark => {
+            mark.classList.remove("activeMatch");
+        });
+
+        let target = preferredContainer
+            ? preferredContainer.querySelector("mark") || preferredContainer
+            : container.querySelector("mark");
+
+        if(!target) return;
+        if(target.tagName === "MARK") target.classList.add("activeMatch");
+
+        target.scrollIntoView({behavior:"smooth", block:"center"});
+    }, 190);
+}
+
 /* =============================
 LUTHER LISTAHEURISTIIKKAA
 ============================= */
@@ -2655,51 +3120,14 @@ async function openLutherResult(id,query){
 closeLibraryMobile();
 
 document.getElementById("reader").classList.remove("readerHome");
-
 document.getElementById("toggleLuther").checked = true;
 updatePanels();
 
 let file = String(id).padStart(3,"0");
-
 let r = await fetch("data/json/"+file+".json");
 let book = await r.json();
 
-let q = query.toLowerCase().trim();
-
-let phrases = [];
-let words = [];
-
-// poimi fraasit
-let re = /"([^"]+)"/g;
-let match;
-
-while((match = re.exec(q)) !== null){
-    phrases.push(match[1]);
-}
-
-// poista fraasit
-q = q.replace(/"([^"]+)"/g, "");
-
-// loput sanat
-words = q.split(/\s+/).filter(w => w);
-
-let text = book.text;
-
-// fraasit ensin
-phrases.forEach(p => {
-
-    if(p.length < 2) return;
-
-    let safe = p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    let re = new RegExp(safe, "gi");
-
-    text = text.replace(re, "<mark>$&</mark>");
-
-});
-
-// sitten sanat
-text = highlightWords(text, words);
-
+let text = highlightSearchText(book.text, query);
 let html = "<div class='backLink' onclick='backToResults()'>← takaisin tuloksiin</div>";
 html += "<div class='sermonTitle'>"+book.title+"</div>";
 html += text.replace(/\n/g,"<br>");
@@ -2707,11 +3135,8 @@ html += text.replace(/\n/g,"<br>");
 fadeText(document.querySelector("#lutherPanel .text"),html);
 
 setTimeout(function(){
-
-collectMatches();
-scrollToMatch();
-
-
+    collectMatches();
+    if(searchMatches.length) scrollToMatch();
 },150);
 
 }
@@ -2720,24 +3145,66 @@ scrollToMatch();
 RAAMATUN LINKITYS
 ============================= */
 
-function linkBibleRefs(text){
+function normalizeBibleBook(bookText){
 
-let re=/(\()?((?:[1-3]\.?\s*)?[A-Za-zÅÄÖåäö\.]+)\s*(\d+)\s*:\s*(\d+(?:[-–]\d+)?)/g;
+    const normalized = String(bookText || "")
+        .toLowerCase()
+        .replace(/\./g, "")
+        .replace(/\s+/g, " ")
+        .trim();
 
+    // Mooseksen kirjojen suomalaiset lyhenteet eivät vastaa tietokannan koodeja.
+    const aliases = {
+        "1 moos": "gen",
+        "2 moos": "exo",
+        "3 moos": "lev",
+        "4 moos": "num",
+        "5 moos": "deut"
+    };
 
-return text.replace(re,function(match,prefix,book,chapter,verse){
+    if(aliases[normalized]) return aliases[normalized];
 
-let ref=(book+" "+chapter+":"+verse)
-.replace(/\./g,"")
-.toLowerCase();
-if(verse.includes("-")){
-verse=verse.split("-")[0];
+    // Muut lyhenteet vastaavat suoraan Raamatun kirjakoodeja
+    // välilyönnit poistettuina, esim. "1. Kor." -> "1kor".
+    const compact = normalized.replace(/\s/g, "");
+    const knownBook = bibleBooksAll.find(function(code){
+        return code.toLowerCase().replace(/\s/g, "") === compact;
+    });
+
+    return knownBook || null;
 }
 
-return prefix+"<span class='bibleref' data-ref='"+ref+"'>"+book+" "+chapter+":"+verse+"</span>";
+function parseBibleRef(ref){
+    const match = String(ref || "").match(/^(.+?)\s+(\d+):(\d+)$/);
+    if(!match) return null;
 
-});
+    const book = normalizeBibleBook(match[1]);
+    if(!book) return null;
 
+    return {
+        book: book,
+        chapter: Number(match[2]),
+        verse: Number(match[3])
+    };
+}
+
+function linkBibleRefs(text){
+
+    // Tukee myös jaevälejä ja lukurajan ylittäviä viitteitä,
+    // esim. Joh. 15:26-16:4. Linkki vie aina viitteen ensimmäiseen jakeeseen.
+    const re = /(\()?((?:[1-5]\.\s*)?[A-Za-zÅÄÖåäö]+(?:\.[A-Za-zÅÄÖåäö]+)*\.?)\s*(\d+)\s*:\s*(\d+(?:\s*[-–]\s*(?:\d+\s*:\s*)?\d+)?)/g;
+
+    return text.replace(re, function(match, openingParen, bookText, chapter, verseRange){
+        const book = normalizeBibleBook(bookText);
+        if(!book) return match;
+
+        const firstVerse = Number((verseRange.match(/^\d+/) || [])[0]);
+        if(!firstVerse) return match;
+
+        const ref = book + " " + Number(chapter) + ":" + firstVerse;
+        return (openingParen || "") + "<span class='bibleref' data-ref='" + ref + "' title='Näytä Raamatunkohta'>" +
+            match.slice((openingParen || "").length) + "</span>";
+    });
 }
 
 
@@ -2747,23 +3214,14 @@ RAAMATUN KLIKKAUS
 
 document.addEventListener("click",function(e){
 
-if(e.target.classList.contains("bibleref")){
+    if(!e.target.classList.contains("bibleref")) return;
 
-document.getElementById("toggleBible").checked=true;
-updatePanels();
+    const ref = parseBibleRef(e.target.dataset.ref);
+    if(!ref) return;
 
-let ref=e.target.dataset.ref;
-
-let m=ref.match(/^(.+)\s(\d+):(\d+)$/);
-
-if(!m) return;
-
-let chapter=parseInt(m[2]);
-let verse=parseInt(m[3]);
-
-showBibleChapter(m[1],chapter);
-
-}
+    document.getElementById("toggleBible").checked = true;
+    updatePanels();
+    showBibleChapter(ref.book, ref.chapter, ref.verse);
 
 });
 
@@ -2774,72 +3232,47 @@ RAAMATUN POPUP
 
 document.addEventListener("mouseover",function(e){
 
-if(e.target.classList.contains("bibleref")){
+    if(!e.target.classList.contains("bibleref")) return;
 
-let ref=e.target.dataset.ref;
+    const ref = parseBibleRef(e.target.dataset.ref);
+    if(!ref) return;
 
-let m=ref.match(/^(.+)\s(\d+):(\d+)$/);
+    const bookCode = ref.book.replace(/\s/g, "");
+    const chapter = ref.chapter;
+    const verse = ref.verse;
 
-if(!m) return;
+    const prev = bible.find(x =>
+        x.book === bookCode && x.chapter === chapter && x.verse === verse - 1
+    );
 
-let chapter=parseInt(m[2]);
-let verse=parseInt(m[3]);
+    const curr = bible.find(x =>
+        x.book === bookCode && x.chapter === chapter && x.verse === verse
+    );
 
-let book = m[1].replace(/\./g,"").replace(/\s/g,"").toLowerCase();
+    const next = bible.find(x =>
+        x.book === bookCode && x.chapter === chapter && x.verse === verse + 1
+    );
 
-let prev=bible.find(x =>
-x.book==book &&
-x.chapter==chapter &&
-x.verse==verse-1
-);
+    if(!curr) return;
 
-let curr=bible.find(x =>
-x.book==book &&
-x.chapter==chapter &&
-x.verse==verse
-);
+    const popup = document.getElementById("biblePopup");
+    let html = "<b>" + e.target.textContent + "</b><br>";
 
-let next=bible.find(x =>
-x.book==book &&
-x.chapter==chapter &&
-x.verse==verse+1
-);
+    if(prev) html += prev.verse + " " + prev.text + "<br>";
+    html += "<b>" + curr.verse + " " + curr.text + "</b><br>";
+    if(next) html += next.verse + " " + next.text;
 
-if(!curr) return;
-
-let popup=document.getElementById("biblePopup");
-
-let html="<b>"+ref+"</b><br>";
-
-if(prev){
-html+=prev.verse+" "+prev.text+"<br>";
-}
-
-html+="<b>"+curr.verse+" "+curr.text+"</b><br>";
-
-if(next){
-html+=next.verse+" "+next.text;
-}
-
-popup.innerHTML=html;
-
-popup.style.left=(e.pageX+10)+"px";
-popup.style.top=(e.pageY+10)+"px";
-
-popup.style.display="block";
-}
+    popup.innerHTML = html;
+    popup.style.left = (e.pageX + 10) + "px";
+    popup.style.top = (e.pageY + 10) + "px";
+    popup.style.display = "block";
 
 });
 
-
 document.addEventListener("mouseout",function(e){
-
-if(e.target.classList.contains("bibleref")){
-
-document.getElementById("biblePopup").style.display="none";
-
-}
-
+    if(e.target.classList.contains("bibleref")){
+        document.getElementById("biblePopup").style.display = "none";
+    }
 });
 
 let scrollTimeout;
@@ -3264,6 +3697,13 @@ if(document.fullscreenElement){
 document.exitFullscreen();
 document.body.classList.remove("readMode");
 }
+// Palauta sivupalkki näkyviin
+document.body.classList.remove("sidebar-hidden");
+
+// Poistu selaimen koko näytön tilasta
+if (document.fullscreenElement) {
+    document.exitFullscreen();
+}
 
 });
 
@@ -3358,12 +3798,14 @@ document.addEventListener("click", function(e){
 
 });
 
+document.addEventListener("fullscreenchange", function() {
+    if (!document.fullscreenElement) {
+        document.body.classList.remove("readMode");
+    }
+});
+
 </script>
 <audio id="startSound" src="audio/virsi.mp3"></audio>
 <script src="search.js"></script>
-
-<!-- GoatCounter: yksityisyyttä kunnioittava kävijäseuranta -->
-<script data-goatcounter="https://oppiluola.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
