@@ -2,59 +2,139 @@ let lutherSearchIndex = {};
 let lutherTextCache = {};
 let lutherReady = false;
 const bookMap = {
+    // Vanha testamentti
+    gen: ["gen", "1 moos", "1. moos", "1moos", "1. mooseksen kirja", "1 mooseksen kirja"],
+    exo: ["exo", "2 moos", "2. moos", "2moos", "2. mooseksen kirja", "2 mooseksen kirja"],
+    lev: ["lev", "3 moos", "3. moos", "3moos", "3. mooseksen kirja", "3 mooseksen kirja"],
+    num: ["num", "4 moos", "4. moos", "4moos", "4. mooseksen kirja", "4 mooseksen kirja"],
+    deut: ["deut", "5 moos", "5. moos", "5moos", "5. mooseksen kirja", "5 mooseksen kirja"],
+    jos: ["jos", "jos.", "joos", "joosua"],
+    jud: ["jud", "tuom", "tuom.", "tuomarit", "tuomarien kirja"],
+    rut: ["rut", "ruut"],
+    "1 sam": ["1 sam", "1. sam", "1sam", "1 samuel", "1. samuel"],
+    "2 sam": ["2 sam", "2. sam", "2sam", "2 samuel", "2. samuel"],
+    "1 kun": ["1 kun", "1. kun", "1kun", "1 kuningasten", "1 kuninkaiden kirja"],
+    "2 kun": ["2 kun", "2. kun", "2kun", "2 kuningasten", "2 kuninkaiden kirja"],
+    "1 aik": ["1 aik", "1. aik", "1aik", "1 aikakirja"],
+    "2 aik": ["2 aik", "2. aik", "2aik", "2 aikakirja"],
+    esra: ["esra"],
+    neh: ["neh", "neh."],
+    est: ["est", "est."],
+    job: ["job", "job."],
+    ps: ["ps", "ps.", "psalmi", "psalmit"],
+    sananl: ["sananl", "sananl.", "sananlaskut"],
+    saarn: ["saarn", "saarn.", "saarnaja", "saarnaaja"],
+    laul: ["laul", "laul.", "laulujen laulu"],
+    jes: ["jes", "jes.", "jesaja"],
+    jer: ["jer", "jer.", "jeremia"],
+    valit: ["valit", "valit.", "valitusvirret"],
+    hes: ["hes", "hes.", "hesekiel"],
+    dan: ["dan", "dan.", "daniel"],
+    hoos: ["hoos", "hoos.", "hoosea"],
+    joel: ["joel", "joel."],
+    aam: ["aam", "aam.", "aamos"],
+    obad: ["obad", "obad.", "obadja"],
+    joona: ["joona", "joona."],
+    miika: ["miika", "miika."],
+    nah: ["nah", "nah."],
+    hab: ["hab", "hab."],
+    sef: ["sef", "sef."],
+    hagg: ["hagg", "hagg.", "haggai"],
+    sak: ["sak", "sak.", "sakarja"],
+    mal: ["mal", "mal.", "malakia"],
 
-    // VANHA TESTAMENTTI
-    "1moos": ["1moos", "1 moos", "1. moos", "1. mooseksen kirja"],
-    "2moos": ["2moos", "2 moos", "2. moos"],
-    "3moos": ["3moos", "3 moos"],
-    "4moos": ["4moos", "4 moos"],
-    "5moos": ["5moos", "5 moos"],
-
-    "ps": ["ps", "ps.", "psalmi", "psalmit"],
-    "sananl": ["sananl", "sananl.", "sananlaskut"],
-    "saarn": ["saarn", "saarn.", "saarnaja"],
-    "laulujen": ["laulujen laulu", "laulujen", "laulu"],
-
-    "jes": ["jes", "jes.", "jesaja"],
-    "jer": ["jer", "jer.", "jeremia"],
-    "hes": ["hes", "hes.", "hesekiel"],
-    "dan": ["dan", "dan.", "daniel"],
-
-    // UUSI TESTAMENTTI
-    "matt": ["matt", "matt.", "matteus"],
-    "mark": ["mark", "mark.", "markus"],
-    "luuk": ["luuk", "luuk.", "luukas"],
-    "joh": ["joh", "joh.", "johannes"],
-
-    "apt": ["apt", "apt.", "apostolien teot"],
-
-    "room": ["room", "room.", "rom", "rom.", "roomalaiskirje"],
-    "1kor": ["1kor", "1 kor", "1. kor"],
-    "2kor": ["2kor", "2 kor", "2. kor"],
-    "gal": ["gal", "gal.", "galatalaiskirje"],
-    "ef": ["ef", "ef.", "efesolaiskirje"],
-    "fil": ["fil", "fil.", "filippilaiskirje"],
-    "kol": ["kol", "kol.", "kolossalaiskirje"],
-
-    "1tess": ["1tess", "1 tess"],
-    "2tess": ["2tess", "2 tess"],
-
-    "1tim": ["1tim", "1 tim"],
-    "2tim": ["2tim", "2 tim"],
-    "tit": ["tit", "tit."],
-    "filem": ["filem", "filem."],
-
-    "hepr": ["hepr", "hepr.", "hebrealaiskirje"],
-    "jaak": ["jaak", "jaak.", "jaakob"],
-    "1piet": ["1piet", "1 piet"],
-    "2piet": ["2piet", "2 piet"],
-    "1joh": ["1joh", "1 joh"],
-    "2joh": ["2joh", "2 joh"],
-    "3joh": ["3joh", "3 joh"],
-    "juud": ["juud", "juud."],
-    "ilm": ["ilm", "ilm.", "ilmestyskirja"]
-
+    // Uusi testamentti
+    matt: ["matt", "matt.", "matteus"],
+    mark: ["mark", "mark.", "markus"],
+    luuk: ["luuk", "luuk.", "luukas"],
+    joh: ["joh", "joh.", "johannes"],
+    apt: ["apt", "apt.", "ap t", "ap.t.", "apostolien teot"],
+    room: ["room", "room.", "rom", "rom.", "roomalaiskirje", "roomalaiskirjeen"],
+    "1 kor": ["1 kor", "1. kor", "1kor", "1 korinttilaiskirje", "1. korinttilaiskirje"],
+    "2 kor": ["2 kor", "2. kor", "2kor", "2 korinttilaiskirje", "2. korinttilaiskirje"],
+    gal: ["gal", "gal.", "galatalaiskirje"],
+    ef: ["ef", "ef.", "efesolaiskirje"],
+    fil: ["fil", "fil.", "filippiläiskirje", "filippilaiskirje"],
+    kol: ["kol", "kol.", "kolossalaiskirje"],
+    "1 tess": ["1 tess", "1. tess", "1tess", "1 tessalonikalaiskirje"],
+    "2 tess": ["2 tess", "2. tess", "2tess", "2 tessalonikalaiskirje"],
+    "1 tim": ["1 tim", "1. tim", "1tim", "1 timoteuskirje"],
+    "2 tim": ["2 tim", "2. tim", "2tim", "2 timoteuskirje"],
+    tit: ["tit", "tit.", "titus"],
+    filem: ["filem", "filem.", "filemon"],
+    hepr: ["hepr", "hepr.", "hepr.", "hebrealaiskirje", "hepralaiskirje"],
+    jaak: ["jaak", "jaak.", "jaakob", "jaakobin kirje"],
+    "1 piet": ["1 piet", "1. piet", "1piet", "1 pietarin kirje"],
+    "2 piet": ["2 piet", "2. piet", "2piet", "2 pietarin kirje"],
+    "1 joh": ["1 joh", "1. joh", "1joh", "1 johanneksen kirje"],
+    "2 joh": ["2 joh", "2. joh", "2joh", "2 johanneksen kirje"],
+    "3 joh": ["3 joh", "3. joh", "3joh", "3 johanneksen kirje"],
+    juud: ["juud", "juud."],
+    ilm: ["ilm", "ilm.", "ilmestyskirja"]
 };
+
+function normalizeReferenceBookName(value){
+    return String(value || "")
+        .toLowerCase()
+        .replace(/[.]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+}
+
+function resolveReferenceBook(value){
+    const wanted = normalizeReferenceBookName(value).replace(/\s/g, "");
+    for(const [code, aliases] of Object.entries(bookMap)){
+        const candidates = [code, ...aliases];
+        if(candidates.some(alias => normalizeReferenceBookName(alias).replace(/\s/g, "") === wanted)){
+            return code;
+        }
+    }
+    return null;
+}
+
+function parseBibleReferenceQuery(query){
+    // Hyväksyy esim. Room. 1:14, Room 1:14 ja 1. Moos. 3:15.
+    // Myös jaevälin voi antaa; haku kohdistuu sen ensimmäiseen jakeeseen.
+    const clean = String(query || "").trim().replace(/^\"|\"$/g, "");
+    const match = clean.match(/^(.+?)\s*(\d+)\s*:\s*(\d+)(?:\s*[-–]\s*(?:\d+\s*:\s*)?\d+)?$/i);
+    if(!match) return null;
+
+    const book = resolveReferenceBook(match[1]);
+    if(!book) return null;
+
+    return {
+        book,
+        chapter: Number(match[2]),
+        verse: Number(match[3]),
+        originalBook: match[1].trim()
+    };
+}
+
+function escapeRegex(value){
+    return String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function referenceAliasPattern(alias){
+    const tokens = normalizeReferenceBookName(alias).split(/\s+/).filter(Boolean);
+    if(!tokens.length) return "";
+    return tokens.map(escapeRegex).join("\\s*\\.?\\s*") + "\\.?";
+}
+
+function buildBibleRefRegex(book, chapter, verse){
+    const key = resolveReferenceBook(book) || String(book || "").toLowerCase().replace(/\./g, "").trim();
+    const variants = bookMap[key] || [book];
+    const bookPattern = variants
+        .map(referenceAliasPattern)
+        .filter(Boolean)
+        .sort((a,b) => b.length - a.length)
+        .join("|");
+
+    return new RegExp(
+        "(?<![A-Za-zÅÄÖåäö0-9])(?:" + bookPattern + ")\\s*" +
+        Number(chapter) + "\\s*:\\s*" + Number(verse) + "(?!\\d)",
+        "gi"
+    );
+}
 
 fetch("data/luther_search_index.json")
 .then(r => r.json())
@@ -82,7 +162,7 @@ async function preloadLuther(){
         let r = await fetch("data/json/"+file+".json");
         let json = await r.json();
 
-        lutherTextCache[Number(book.id)] = json.text.toLowerCase();
+        lutherTextCache[Number(book.id)] = json.text;
     }
 
     lutherReady = true;
@@ -139,35 +219,33 @@ return query.value.every(w => {
 
 function makeSnippet(text, query){
 
-text = text.toLowerCase();
-
+const original = String(text || "");
+const lower = original.toLowerCase();
 let idx = -1;
 
-// 🔹 fraasi
 if(query.type === "phrase"){
-    idx = text.indexOf(query.value);
+    idx = lower.indexOf(query.value.toLowerCase());
 }
 
-// 🔹 sanat
 if(idx === -1 && query.type === "words"){
     for(let w of query.value){
-        idx = text.indexOf(w);
+        if(w.includes("*")){
+            const prefix = w.split("*")[0].toLowerCase();
+            idx = lower.indexOf(prefix);
+        }else{
+            idx = lower.indexOf(w.toLowerCase());
+        }
         if(idx !== -1) break;
     }
 }
 
 if(idx === -1) return "";
 
-// 🔹 ota ympäriltä tekstiä
-let start = Math.max(0, idx - 60);
-let end = Math.min(text.length, idx + 60);
-
-let snippet = text.slice(start, end);
-
-// siisti alku/loppu
+const start = Math.max(0, idx - 60);
+const end = Math.min(original.length, idx + 90);
+let snippet = original.slice(start, end);
 if(start > 0) snippet = "..." + snippet;
-if(end < text.length) snippet = snippet + "...";
-
+if(end < original.length) snippet += "...";
 return snippet;
 }
 
@@ -212,55 +290,12 @@ function highlightSnippet(snippet, query){
 }
 
 
-
-function buildBibleRefRegex(book, chapter, verse){
-
-    let key = book.toLowerCase().replace(".", "");
-
-    let variants = bookMap[key] || [book];
-
-    let bookPattern = variants
-        .map(v => v.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
-        .join("|");
-
-    return new RegExp(
-        "\\b(" + bookPattern + ")\\.?\\s*" + chapter + "\\s*:\\s*" + verse + "\\b",
-        "gi" // 🔥 nyt g mukana (multi highlight)
-    );
-}
-
 function searchAll(query){
+    const reference = parseBibleReferenceQuery(query);
 
-    let refMatch = query.toLowerCase().match(/^([A-Za-zÅÄÖåäö0-9]+)\.?\s*(\d+):(\d+)/i);
-
-    if(refMatch){
-
-        let book = refMatch[1];
-        let chapter = Number(refMatch[2]);
-        let verse = Number(refMatch[3]);
-
-        let regex = buildBibleRefRegex(book, chapter, verse);
-
-        let refResults = searchBibleReferenceAll(regex, book, chapter, verse);
-
-        // 🔥 lisää itse jae mukaan
-        let verseResult = bible.find(v =>
-            v.book.toLowerCase().startsWith(book.toLowerCase()) &&
-            v.chapter === chapter &&
-            v.verse === verse
-        );
-
-        if(verseResult){
-            refResults.bible.unshift({
-                collection:"bible",
-                book:verseResult.book,
-                chapter:chapter,
-                verse:verse,
-                text:verseResult.text
-            });
-        }
-
-        return refResults;
+    if(reference){
+        const regex = buildBibleRefRegex(reference.book, reference.chapter, reference.verse);
+        return searchBibleReferenceAll(regex, reference);
     }
 
     return {
@@ -270,87 +305,83 @@ function searchAll(query){
     };
 }
 
-function searchBibleReferenceAll(regex, book, chapter, verse){
-
-    let lutherResults = [];
-    let bibleResults = [];
-    let lestadiusResults = [];
-
-    // 🔥 LUTHER
-    for(let id in lutherTextCache){
-
-        let text = lutherTextCache[id];
-
-        let match = text.match(regex);
-
-        if(match){
-
-            let bookObj = lutherIndex.find(b => Number(b.id) === Number(id));
-            if(!bookObj) continue;
-
-            let idx = text.search(regex);
-
-            let snippet = "";
-
-            if(idx !== -1){
-                let start = Math.max(0, idx - 60);
-                let end = Math.min(text.length, idx + 60);
-
-                snippet = text.slice(start, end);
-
-                if(start > 0) snippet = "..." + snippet;
-                if(end < text.length) snippet += "...";
-            }
-
-            lutherResults.push({
-                collection:"luther",
-                id:id,
-                title:bookObj.title,
-                snippet:snippet
-            });
-        }
-    }
-
-    // 🔥 BIBLE (vain viitteet tekstissä, ei itse jae)
-    bible.forEach(v => {
-
-        let text = v.text.toLowerCase();
-
-        if(regex.test(text)){
-            bibleResults.push({
-                collection:"bible",
-                book:v.book,
-                chapter:v.chapter,
-                verse:v.verse,
-                text:v.text
-            });
-        }
-    });
-
-    // 🔥 LESTADIUS
-    sermons.forEach(s => {
-
-        let text = (s.title + " " + s.text).toLowerCase();
-
-        let match = text.match(regex);
-
-        if(match){
-            lestadiusResults.push({
-                collection:"lestadius",
-                id:s.id,
-                title:s.title,
-                snippet:text // 🔥 tärkeä fix
-            });
-        }
-    });
-
-    return {
-        bible: bibleResults.slice(0,20),
-        luther: lutherResults.slice(0,resultLimit),
-        lestadius: lestadiusResults.slice(0,resultLimit)
-    };
+function findReferenceInText(text, regex){
+    const matcher = new RegExp(regex.source, "i");
+    return matcher.exec(String(text || ""));
 }
 
+function makeReferenceSnippet(text, regex, before=75, after=110){
+    const original = String(text || "");
+    const match = findReferenceInText(original, regex);
+    if(!match) return "";
+
+    const start = Math.max(0, match.index - before);
+    const end = Math.min(original.length, match.index + match[0].length + after);
+    let snippet = original.slice(start, end);
+    if(start > 0) snippet = "..." + snippet;
+    if(end < original.length) snippet += "...";
+    return snippet;
+}
+
+function searchBibleReferenceAll(regex, reference){
+    const lutherResults = [];
+    const lestadiusResults = [];
+
+    // Luther: yksi tulos per teos, jossa viite mainitaan.
+    for(const id of Object.keys(lutherTextCache)){
+        const text = lutherTextCache[id] || "";
+        const match = findReferenceInText(text, regex);
+        if(!match) continue;
+
+        const bookObj = lutherIndex.find(b => Number(b.id) === Number(id));
+        if(!bookObj) continue;
+
+        lutherResults.push({
+            collection: "luther",
+            id: id,
+            title: bookObj.title,
+            snippet: makeReferenceSnippet(text, regex),
+            reference: reference
+        });
+    }
+
+    // Lestadius: yksi tulos per saarna, jossa viite esiintyy.
+    sermons.forEach(s => {
+        const text = (s.title || "") + "\n" + (s.text || "");
+        const match = findReferenceInText(text, regex);
+        if(!match) return;
+
+        lestadiusResults.push({
+            collection: "lestadius",
+            id: s.id,
+            title: s.title,
+            snippet: makeReferenceSnippet(text, regex),
+            reference: reference
+        });
+    });
+
+    // Raamattu-osioon näytetään haettu jae itsessään, jos se löytyy valitusta aineistosta.
+    const bibleResult = bible.find(v =>
+        resolveReferenceBook(v.book) === reference.book &&
+        Number(v.chapter) === reference.chapter &&
+        Number(v.verse) === reference.verse
+    );
+
+    const bibleResults = bibleResult ? [{
+        collection: "bible",
+        book: bibleResult.book,
+        chapter: reference.chapter,
+        verse: reference.verse,
+        text: bibleResult.text,
+        reference: reference
+    }] : [];
+
+    return {
+        bible: bibleResults,
+        luther: lutherResults.slice(0, resultLimit),
+        lestadius: lestadiusResults.slice(0, resultLimit)
+    };
+}
 function splitLutherToPages(text){
 
     if(!text || typeof text !== "string"){
@@ -414,7 +445,7 @@ function searchLuther(q){
             // 🔁 fallback jos ei sivuja
             if(!pages.length){
 
-                if(text.includes(query.value)){
+                if(text.toLowerCase().includes(query.value)){
 
                 let book = lutherIndex.find(b => Number(b.id) === Number(id));
 if(!book) return;
@@ -434,7 +465,7 @@ if(!book) return;
             // 🔥 sivukohtainen haku
             pages.forEach(p => {
 
-                if(p.text && p.text.includes(query.value)){
+                if(p.text && p.text.toLowerCase().includes(query.value)){
 
                     let book = lutherIndex.find(b => Number(b.id) === Number(id));
 if(!book) return;
@@ -555,25 +586,21 @@ return results.slice(0,20);
  * *****************************************/
 function searchLestadius(q){
 
-q=q.toLowerCase();
+const query = parseQuery(q);
+const results = [];
 
-let results=[];
+sermons.forEach(s => {
+    const fullText = (s.title + "\n" + (s.text || "")).toLowerCase();
 
-sermons.forEach(s=>{
-
-let text=(s.title+" "+s.text).toLowerCase();
-
-if(matchText(text,parseQuery(q)))
-    {
-
-results.push({
-collection:"lestadius",
-id:s.id,
-title:s.title
-});
-
-}
-
+    if(matchText(fullText,query)){
+        const snippet = makeSnippet(s.text || "",query) || makeSnippet(s.title || "",query);
+        results.push({
+            collection:"lestadius",
+            id:s.id,
+            title:s.title,
+            snippet:snippet
+        });
+    }
 });
 
 return results.slice(0,resultLimit);
@@ -619,31 +646,23 @@ row.onmouseout=()=>row.style.background="";
 let snippet = item.snippet || item.text || "";
 
 if(item.collection==="lestadius"){
-    snippet = item.snippet || item.title; // 🔥 FIX
+    snippet = item.snippet || item.title;
 }
 
 let q = document.getElementById("search").value.trim();
 
 if(q){
 
-    let refMatch = q.toLowerCase().match(/^([A-Za-zÅÄÖåäö0-9]+)\.?\s*(\d+):(\d+)/i);
+    const reference = parseBibleReferenceQuery(q);
 
-    if(refMatch){
-
-        let book = refMatch[1];
-        let chapter = refMatch[2];
-        let verse = refMatch[3];
-
-        let regex = buildBibleRefRegex(book, chapter, verse);
-
-        // 🔥 MULTI highlight
-        snippet = snippet.replace(regex, "<mark>$&</mark>");
-
+    if(reference){
+        const regex = buildBibleRefRegex(reference.book, reference.chapter, reference.verse);
+        snippet = snippet.replace(regex, function(match){
+            return "<mark>" + match + "</mark>";
+        });
     } else {
-
-        let query = parseQuery(q);
-        snippet = highlightSnippet(snippet, query);
-
+        let parsedQuery = parseQuery(q);
+        snippet = highlightSnippet(snippet, parsedQuery);
     }
 }
 
@@ -674,7 +693,7 @@ document.getElementById("toggleLestadius").checked = false;
 
 updatePanels();
 
-showBibleChapter(item.book, item.chapter);
+showBibleChapter(item.book, item.chapter, item.verse);
 
 return;
 }
@@ -701,7 +720,7 @@ document.getElementById("toggleLestadius").checked = true;
 
 updatePanels();
 
-showSermon(item.id);
+showSermon(item.id, true, document.getElementById("search").value);
 
 return;
 }
@@ -784,6 +803,5 @@ let results = searchAll(q);
 showSearchResults(results);
 
 }
-
 
 
