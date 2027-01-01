@@ -2056,8 +2056,12 @@ document.querySelector("#lutherPanel .text").innerHTML = html;
 // Aloitetaan uusi kirja aina ensimmäiseltä sivulta
 const lutherText = document.querySelector("#lutherPanel .text");
 lutherText.scrollTop = 0;
-
 document.getElementById("lutherPanel").scrollTop = 0;
+
+// Mobiilissa koko sivu vierittää Lutherin tekstiä yhtenäisenä alueena.
+if(window.innerWidth < 900){
+    window.scrollTo(0, 0);
+}
 
 const pageSlider = document.getElementById("pageSlider");
 if(pageSlider){
@@ -3292,7 +3296,7 @@ document.addEventListener("scroll", function(){
         scrollTimeout = null;
     }, 50); // säädä 30–80ms
 
-});
+}, true);
 
 /* =============================
 FONT SIZE
