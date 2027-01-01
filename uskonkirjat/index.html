@@ -3388,7 +3388,7 @@ function findCrossReferenceVerse(book,chapter,verse){
 
 function crossReferenceLabel(book,chapter,verse,targetVerse){
     const name=targetVerse && targetVerse.name
-        ? targetVerse.name.replace(/\\s+kirja$/i,"")
+        ? targetVerse.name.replace(/\s+kirja$/i,"")
         : (bibleNames[book] || book);
     return name+" "+chapter+":"+verse;
 }
