@@ -21,7 +21,21 @@ css.textContent = `
   #bibleNav { position:fixed; left:0; right:0; bottom:56px; margin:0; padding:6px 12px;
     background:#fff; border-top:1px solid #ddd; z-index:1000; }
   #bibleNav button { padding:10px 18px; }
-  #lutherPanel .text { height:calc(100dvh - 240px) !important; }
+  /* Luther käyttää mobiilissa samaa koko sivun vieritystä kuin Raamattu ja Lestadius. */
+  #lutherPanel {
+    display:block !important;
+    height:auto !important;
+    min-height:0 !important;
+    overflow:visible !important;
+  }
+  #lutherPanel .text {
+    height:auto !important;
+    min-height:0 !important;
+    max-height:none !important;
+    overflow:visible !important;
+    flex:none !important;
+    padding-bottom:84px !important;
+  }
   body.dark #mobileTabs, body.dark #bibleNav,
   body.bg-dark #mobileTabs, body.bg-dark #bibleNav { background:#1a1a1a; border-color:#333; }
   body.dark #mobileTabs button:not(.on), body.bg-dark #mobileTabs button:not(.on) { color:#bbb; }
