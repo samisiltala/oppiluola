@@ -232,6 +232,85 @@ display:none;
 box-shadow:0 4px 12px rgba(0,0,0,0.2);
 }
 
+.footnoteMarkers{
+display:inline-flex;
+align-items:flex-start;
+gap:2px;
+margin-left:3px;
+vertical-align:super;
+line-height:1;
+}
+
+.footnoteMarker{
+appearance:none;
+border:0;
+background:transparent;
+color:#28734d;
+padding:0 2px;
+margin:0;
+font:inherit;
+font-size:.68em;
+line-height:1;
+text-decoration:underline;
+cursor:pointer;
+vertical-align:super;
+touch-action:manipulation;
+}
+
+.footnoteMarker:focus-visible{
+outline:2px solid #28734d;
+outline-offset:2px;
+border-radius:3px;
+}
+
+#biblePopup.footnotePopup{
+position:fixed !important;
+z-index:3000;
+box-sizing:border-box;
+width:340px;
+max-width:calc(100vw - 24px);
+max-height:65vh;
+overflow-y:auto;
+border-radius:8px;
+line-height:1.55;
+}
+
+.footnotePopupTitle{
+font-weight:700;
+font-size:1em;
+margin:0 26px 8px 0;
+}
+
+.footnotePopupClose{
+position:absolute;
+top:5px;
+right:7px;
+border:0;
+background:transparent;
+font-size:20px;
+line-height:1;
+cursor:pointer;
+padding:2px 5px;
+}
+
+.footnotePopupText{
+font-size:.95em;
+text-align:left;
+}
+
+.footnotePopupOpen{
+display:inline-block;
+margin-top:9px;
+padding:4px 8px;
+border:1px solid #bbb;
+border-radius:5px;
+background:transparent;
+color:inherit;
+font:inherit;
+font-size:.85em;
+cursor:pointer;
+}
+
 #matchNav{
 font-size:14px;
 color:#666;
@@ -1148,6 +1227,11 @@ body.readMode #topbar .searchBox {
                 <option value="38">Raamattu 1938</option>
             </select>
 
+            <label class="crossrefsSetting">
+                <input type="checkbox" id="crossrefsToggle">
+                Ristiviitteet ja selitykset
+            </label>
+
             <label>Hakutulosten määrä</label>
             <select id="resultLimit">
                 <option value="20">20</option>
@@ -1409,6 +1493,9 @@ ilm:"Ilmestyskirja"
 
 };
 let bible=[];
+let crossrefsData={entries:{}};
+let savedCrossrefsEnabled=localStorage.getItem("crossrefsEnabled");
+let crossrefsEnabled=savedCrossrefsEnabled===null ? true : savedCrossrefsEnabled==="true";
 let sermons=[];
 let currentList=[];
 let currentIndex=0;
@@ -1429,6 +1516,28 @@ let savedLimit = localStorage.getItem("resultLimit");
 let isManualScroll = false;
 let lastSearchResults = null;
 let lastSearchQuery = "";
+
+/* =============================
+RISTIVIITTEET JA SELITYKSET
+============================= */
+
+fetch("data/bible_crossrefs.json")
+.then(r=>{
+    if(!r.ok) throw new Error("Ristiviiteaineiston lataus epäonnistui: "+r.status);
+    return r.json();
+})
+.then(data=>{
+    crossrefsData=data || {entries:{}};
+    if(currentBibleBook && currentBibleChapter){
+        const panel=document.querySelector("#biblePanel .text");
+        const oldScroll=panel ? panel.scrollTop : 0;
+        const oldWindowScroll=window.scrollY;
+        showBibleChapter(currentBibleBook,currentBibleChapter);
+        if(panel) panel.scrollTop=oldScroll;
+        window.scrollTo(0,oldWindowScroll);
+    }
+})
+.catch(error=>console.warn("Ristiviitteitä ei voitu ladata:",error));
 
 /* =============================
 DATA LATAUS
@@ -2915,7 +3024,17 @@ html = ids.map(i => {
         text = highlightSearchText(text, q);
     }
 
-    return "<div class='bibleVerseRow' id='bible-verse-" + v.verse + "'><span class='bibleVerseAnchor'>" + v.verse + "</span> " + text + "</div>";
+    const notes = crossrefsEnabled ? getFootnotesForVerse(v) : [];
+    const markers = notes.length
+        ? " <span class='footnoteMarkers'>" + notes.map((note,index) =>
+            "<button type='button' class='footnoteMarker' aria-label='Avaa lisätieto " + (index+1) +
+            "' title='Avaa ristiviite tai selitys' data-footnote-book='" + v.book +
+            "' data-footnote-chapter='" + v.chapter + "' data-footnote-verse='" + v.verse +
+            "' data-footnote-index='" + index + "'>" + (index+1) + "</button>"
+          ).join("") + "</span>"
+        : "";
+
+    return "<div class='bibleVerseRow' id='bible-verse-" + v.verse + "'><span class='bibleVerseAnchor'>" + v.verse + "</span> " + text + markers + "</div>";
 
 }).join("\n");
 
@@ -3217,10 +3336,151 @@ function linkBibleRefs(text){
 
 
 /* =============================
+RISTIVIITTEIDEN JA SELITYSTEN APUFUNKTIOT
+============================= */
+
+function getFootnotesForVerse(v){
+    if(!crossrefsEnabled || !crossrefsData || !crossrefsData.entries || !v) return [];
+
+    let keys=[v.book+" "+v.chapter+":"+v.verse];
+
+    // Psalmien lähdeviitteissä otsake voi olla oma numeronsa.
+    // Nykyisessä Raamattu-aineistossa heprealainen numerointi (H...) kertoo
+    // mihin lähteen jakeeseen nykyinen jae vastaa.
+    if(v.book==="ps"){
+        const markerRe=new RegExp("\\(H"+v.chapter+":(\\d+)\\)","g");
+        const sourceVerses=[...String(v.text||"").matchAll(markerRe)].map(m=>Number(m[1]));
+        if(sourceVerses.length){
+            keys=sourceVerses.map(n=>"ps "+v.chapter+":"+n);
+        }
+    }
+
+    const result=[];
+    const seen=new Set();
+    keys.forEach(key=>{
+        (crossrefsData.entries[key]||[]).forEach(item=>{
+            const signature=JSON.stringify(item);
+            if(!seen.has(signature)){
+                seen.add(signature);
+                result.push(item);
+            }
+        });
+    });
+    return result;
+}
+
+function escapeFootnoteHtml(value){
+    return String(value==null?"":value).replace(/[&<>"']/g,ch=>({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+    }[ch]));
+}
+
+function findCrossReferenceVerse(book,chapter,verse){
+    if(book==="ps"){
+        const markerRe=new RegExp("\\(H"+chapter+":"+verse+"\\)");
+        const marked=bible.find(x=>x.book==="ps" && x.chapter===chapter && markerRe.test(x.text||""));
+        if(marked) return marked;
+    }
+    return bible.find(x=>x.book===book && x.chapter===chapter && x.verse===verse) || null;
+}
+
+function crossReferenceLabel(book,chapter,verse,targetVerse){
+    const name=targetVerse && targetVerse.name
+        ? targetVerse.name.replace(/\\s+kirja$/i,"")
+        : (bibleNames[book] || book);
+    return name+" "+chapter+":"+verse;
+}
+
+function showFootnotePopup(marker){
+    const book=marker.dataset.footnoteBook;
+    const chapter=Number(marker.dataset.footnoteChapter);
+    const verse=Number(marker.dataset.footnoteVerse);
+    const index=Number(marker.dataset.footnoteIndex);
+    const owner=bible.find(x=>x.book===book && x.chapter===chapter && x.verse===verse);
+    const items=getFootnotesForVerse(owner);
+    const item=items[index];
+    if(!item) return;
+
+    const popup=document.getElementById("biblePopup");
+    let title="",body="",openButton="";
+
+    if(item[0]==="r"){
+        const targetBook=item[1],targetChapter=Number(item[2]),targetVerse=Number(item[3]);
+        const target=findCrossReferenceVerse(targetBook,targetChapter,targetVerse);
+        title=crossReferenceLabel(targetBook,targetChapter,targetVerse,target);
+        body=target ? target.text : "Jakeen tekstiä ei löytynyt tästä Raamattu-versiosta.";
+        openButton=target
+            ? "<button type='button' class='footnotePopupOpen' data-open-book='"+targetBook+
+              "' data-open-chapter='"+targetChapter+"' data-open-verse='"+target.verse+"'>Avaa Raamatussa</button>"
+            : "";
+    }else{
+        title="Selitys";
+        body=item[1] || "";
+    }
+
+    popup.classList.add("footnotePopup");
+    popup.innerHTML="<button type='button' class='footnotePopupClose' aria-label='Sulje'>×</button>"+
+        "<div class='footnotePopupTitle'>"+escapeFootnoteHtml(title)+"</div>"+
+        "<div class='footnotePopupText'>"+escapeFootnoteHtml(body)+"</div>"+openButton;
+    popup.style.display="block";
+
+    const rect=marker.getBoundingClientRect();
+    const width=Math.min(340,window.innerWidth-24);
+    popup.style.width=width+"px";
+    popup.style.left=Math.max(12,Math.min(rect.left,window.innerWidth-width-12))+"px";
+    popup.style.top=Math.min(rect.bottom+8,window.innerHeight-80)+"px";
+
+    requestAnimationFrame(()=>{
+        const popupRect=popup.getBoundingClientRect();
+        if(popupRect.bottom>window.innerHeight-8){
+            popup.style.top=Math.max(8,rect.top-popupRect.height-8)+"px";
+        }
+    });
+}
+
+function closeFootnotePopup(){
+    const popup=document.getElementById("biblePopup");
+    popup.style.display="none";
+    popup.classList.remove("footnotePopup");
+    popup.style.width="";
+}
+
+/* =============================
 RAAMATUN KLIKKAUS
 ============================= */
 
 document.addEventListener("click",function(e){
+
+    const footnoteMarker=e.target.closest ? e.target.closest(".footnoteMarker") : null;
+    if(footnoteMarker){
+        e.preventDefault();
+        e.stopPropagation();
+        showFootnotePopup(footnoteMarker);
+        return;
+    }
+
+    const popup=document.getElementById("biblePopup");
+    const popupClose=e.target.closest ? e.target.closest(".footnotePopupClose") : null;
+    if(popupClose){
+        closeFootnotePopup();
+        return;
+    }
+
+    const popupOpen=e.target.closest ? e.target.closest(".footnotePopupOpen") : null;
+    if(popupOpen){
+        const book=popupOpen.dataset.openBook;
+        const chapter=Number(popupOpen.dataset.openChapter);
+        const verse=Number(popupOpen.dataset.openVerse);
+        closeFootnotePopup();
+        document.getElementById("toggleBible").checked=true;
+        updatePanels();
+        showBibleChapter(book,chapter,verse);
+        return;
+    }
+
+    if(popup.classList.contains("footnotePopup") && !e.target.closest("#biblePopup")){
+        closeFootnotePopup();
+    }
 
     if(!e.target.classList.contains("bibleref")) return;
 
@@ -3264,6 +3524,8 @@ document.addEventListener("mouseover",function(e){
     if(!curr) return;
 
     const popup = document.getElementById("biblePopup");
+    popup.classList.remove("footnotePopup");
+    popup.style.width="";
     let html = "<b>" + e.target.textContent + "</b><br>";
 
     if(prev) html += prev.verse + " " + prev.text + "<br>";
@@ -3640,6 +3902,23 @@ panel.style.display="none";
 });
 
 document.getElementById("bibleVersionSelect").value = bibleVersion;
+
+const crossrefsToggle=document.getElementById("crossrefsToggle");
+if(crossrefsToggle){
+    crossrefsToggle.checked=crossrefsEnabled;
+    crossrefsToggle.addEventListener("change",function(){
+        crossrefsEnabled=this.checked;
+        localStorage.setItem("crossrefsEnabled",String(crossrefsEnabled));
+        if(currentBibleBook && currentBibleChapter){
+            const panel=document.querySelector("#biblePanel .text");
+            const oldScroll=panel ? panel.scrollTop : 0;
+            const oldWindowScroll=window.scrollY;
+            showBibleChapter(currentBibleBook,currentBibleChapter);
+            if(panel) panel.scrollTop=oldScroll;
+            window.scrollTo(0,oldWindowScroll);
+        }
+    });
+}
 
 document.addEventListener("keydown",function(e){
 
