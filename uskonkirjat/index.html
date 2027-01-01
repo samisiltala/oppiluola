@@ -2944,16 +2944,20 @@ document.getElementById("library").classList.remove("open");
 /* =============================
 NAVIGOINTI
 ============================= */
+function hasChapter(book,ch){
+return !!bibleIndex[book.replace(/\s/g,"")+" "+ch];
+}
+
 function prevChapter(){
-
-if(!currentBook) return;
-
-let prev=currentChapter-1;
-
-if(prev<1) return;
-
-showBibleChapter(currentBook,prev);
-
+if(!currentBibleBook) return;
+let book=currentBibleBook, ch=currentBibleChapter-1;
+if(ch<1){
+book=bibleBooksAll[bibleBooksAll.indexOf(book)-1];
+if(!book) return;
+ch=1;
+while(hasChapter(book,ch+1)) ch++;
+}
+showBibleChapter(book,ch);
 }
 
 /* =============================
@@ -3127,7 +3131,7 @@ let file = String(id).padStart(3,"0");
 let r = await fetch("data/json/"+file+".json");
 let book = await r.json();
 
-let text = highlightSearchText(book.text, query);
+let text = highlightSearchText(book.text.replace(/-\r?\n/g,""), query);
 let html = "<div class='backLink' onclick='backToResults()'>← takaisin tuloksiin</div>";
 html += "<div class='sermonTitle'>"+book.title+"</div>";
 html += text.replace(/\n/g,"<br>");
@@ -3192,7 +3196,7 @@ function linkBibleRefs(text){
 
     // Tukee myös jaevälejä ja lukurajan ylittäviä viitteitä,
     // esim. Joh. 15:26-16:4. Linkki vie aina viitteen ensimmäiseen jakeeseen.
-    const re = /(\()?((?:[1-5]\.\s*)?[A-Za-zÅÄÖåäö]+(?:\.[A-Za-zÅÄÖåäö]+)*\.?)\s*(\d+)\s*:\s*(\d+(?:\s*[-–]\s*(?:\d+\s*:\s*)?\d+)?)/g;
+    const re = /(\()?((?:[1-5]\.\s*|[Aa]p\.\s*)?[A-Za-zÅÄÖåäö]+(?:\.[A-Za-zÅÄÖåäö]+)*\.?)\s*(\d+)\s*:\s*(\d+(?:\s*[-–]\s*(?:\d+\s*:\s*)?\d+)?)/g;
 
     return text.replace(re, function(match, openingParen, bookText, chapter, verseRange){
         const book = normalizeBibleBook(bookText);
@@ -3544,33 +3548,20 @@ panel.classList.add("bibleSlideRight");
 
 
 function nextChapter(){
-
 if(!currentBibleBook) return;
-
-showBibleChapter(currentBibleBook, currentBibleChapter + 1);
-
+let book=currentBibleBook, ch=currentBibleChapter+1;
+if(!hasChapter(book,ch)){
+book=bibleBooksAll[bibleBooksAll.indexOf(book)+1];
+if(!book) return;
+ch=1;
+}
+showBibleChapter(book,ch);
 }
 
 
 /* edellinen kirja */
 
-let i = bibleBooksAll.indexOf(currentBibleBook);
 
-if(i > 0){
-
-let prevBook = bibleBooksAll[i-1];
-
-/* etsi viimeinen luku */
-
-let chapter = 1;
-
-while(bibleIndex[(prevBook+" "+(chapter+1)).toLowerCase()]){
-chapter++;
-}
-
-showBibleChapter(prevBook,chapter);
-
-}
 
 
 document.getElementById("menuOverlay").onclick=function(){
@@ -3798,5 +3789,6 @@ document.addEventListener("fullscreenchange", function() {
 </script>
 
 <script src="search.js"></script>
+<script src="mobile.js"></script>
 </body>
 </html>
