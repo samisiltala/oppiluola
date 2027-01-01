@@ -18,6 +18,7 @@ css.textContent = `
   #reader { padding-bottom:60px; }
   #library { height:auto !important; bottom:56px; }
   #biblePanel .text { padding-bottom:60px; }
+  #bibleNav { display:none !important; } /* Luku vaihtuu mobiilissa pyyhkäisemällä. */
   #bibleNav { position:fixed; left:0; right:0; bottom:56px; margin:0; padding:6px 12px;
     background:#fff; border-top:1px solid #ddd; z-index:1000; }
   #bibleNav button { padding:10px 18px; }
