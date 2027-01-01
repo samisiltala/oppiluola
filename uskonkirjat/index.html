@@ -3351,9 +3351,9 @@ function getFootnotesForVerse(v){
         const markerRe=new RegExp("\\(H"+v.chapter+":(\\d+)\\)","g");
         const sourceVerses=[...String(v.text||"").matchAll(markerRe)].map(m=>Number(m[1]));
         if(sourceVerses.length){
-            // Otsikon lähdeviite (esim. Psalmi 3:1) on nykyisessä aineistossa
-            // yhdistetty ensimmäiseen varsinaiseen jakeeseen.
-            keys=["ps "+v.chapter+":1", ...sourceVerses.map(n=>"ps "+v.chapter+":"+n)];
+            keys=sourceVerses.map(n=>"ps "+v.chapter+":"+n);
+            // Vain ensimmäisen jakeen yhteydessä huomioidaan myös psalmin otsake.
+            if(v.verse===1) keys.unshift("ps "+v.chapter+":1");
         }
     }
 
