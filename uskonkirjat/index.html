@@ -3427,16 +3427,24 @@ function showFootnotePopup(marker){
     popup.style.display="block";
 
     const rect=marker.getBoundingClientRect();
-    const width=Math.min(340,window.innerWidth-24);
+    const margin=12;
+    const width=Math.min(340,window.innerWidth-margin*2);
     popup.style.width=width+"px";
-    popup.style.left=Math.max(12,Math.min(rect.left,window.innerWidth-width-12))+"px";
-    popup.style.top=Math.min(rect.bottom+8,window.innerHeight-80)+"px";
+    popup.style.maxHeight=Math.max(120,window.innerHeight-margin*2)+"px";
+    popup.style.left=Math.max(margin,Math.min(rect.left,window.innerWidth-width-margin))+"px";
+    popup.style.top=Math.max(margin,Math.min(rect.bottom+8,window.innerHeight-160))+"px";
 
+    // Mittaa vasta renderöinnin jälkeen ja sijoita ikkuna kokonaan näkyvälle alueelle.
     requestAnimationFrame(()=>{
         const popupRect=popup.getBoundingClientRect();
-        if(popupRect.bottom>window.innerHeight-8){
-            popup.style.top=Math.max(8,rect.top-popupRect.height-8)+"px";
+        let top=rect.bottom+8;
+        if(top+popupRect.height>window.innerHeight-margin){
+            top=rect.top-popupRect.height-8;
         }
+        top=Math.max(margin,Math.min(top,window.innerHeight-popupRect.height-margin));
+        popup.style.top=top+"px";
+        const left=Math.max(margin,Math.min(rect.left,window.innerWidth-popupRect.width-margin));
+        popup.style.left=left+"px";
     });
 }
 
