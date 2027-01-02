@@ -7,8 +7,8 @@ css.textContent = `
 #mobileTabs, #readClose, .mobileOnly { display:none; }
 @media (max-width:900px){
   #topbar { flex-wrap:wrap !important; }
-  #resetBtn, #controls > button:not(#settingsBtn):not(#helpBtn) { display:none; }
-  #helpBtn { padding:6px 9px; font-size:13px; }
+  #resetBtn, #controls > button:not(#settingsBtn):not(#helpBtn):not(#installAppBtn) { display:none; }
+  #helpBtn, #installAppBtn { padding:6px 9px; font-size:13px; }
   .searchBox { flex:1 1 0 !important; min-width:0 !important; width:auto !important; }
   #lutherTopBar { order:4; width:100%; }
   .mobileOnly { display:block; width:100%; margin-top:8px; padding:10px; }
