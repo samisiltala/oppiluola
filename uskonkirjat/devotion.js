@@ -107,11 +107,14 @@ PÄIVÄN HARTAUS
     }
     async function openDevotion(bookId,date){
         bookId=BOOKS[bookId] ? bookId : selectedBook();
+        date=date || new Date();
+        window.__currentDevotionBookId=bookId;
+        window.__currentDevotionDate=[date.getFullYear(),String(date.getMonth()+1).padStart(2,"0"),String(date.getDate()).padStart(2,"0")].join("-");
         localStorage.setItem(LAST_BOOK_KEY,bookId);
         localStorage.setItem(BOOK_KEY,bookId);
         setActivePanel();
         renderMessage("Hartauskirjaa ladataan…",BOOKS[bookId].title);
-        try{await getBook(bookId);renderDevotion(bookId,date || new Date());}
+        try{await getBook(bookId);renderDevotion(bookId,date);}
         catch(error){console.error("Päivän hartautta ei voitu avata:",error);renderMessage("Hartauskirjaa ei voitu ladata. Tarkista, että JSON-tiedosto on uskonkirjat/data-kansiossa ja että tiedostonimi on oikein.",BOOKS[bookId].title);}
     }
     window.openDevotion=openDevotion;
