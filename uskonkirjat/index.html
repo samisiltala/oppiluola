@@ -1201,6 +1201,31 @@ body.readMode #topbar .searchBox {
 }
 
 
+/* Hartauskirjan kokoruudun lukutila: paneeli vierittää koko sisältöä. */
+@media (min-width: 901px) {
+    body.readMode #devotionPanel {
+        display: block;
+        flex: 1 1 100%;
+        width: 100%;
+        max-width: none;
+        height: 100%;
+        min-height: 0;
+        max-height: 100%;
+        margin: 0;
+        padding: 28px 5vw 56px;
+        box-sizing: border-box;
+        overflow-x: hidden;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    body.readMode #devotionContent {
+        width: 100%;
+        max-width: 900px;
+        margin: 0 auto;
+    }
+}
+
 /* Raamatun viitteen avaaman jakeen kohdistus */
 .bibleVerseAnchor {
     scroll-margin-top: 24px;
