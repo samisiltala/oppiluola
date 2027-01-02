@@ -162,6 +162,12 @@ function init(){
   sel.removeAllRanges();showHighlightToast("Kohta korostettu");
  }
  ["mouseup","touchend"].forEach(ev=>document.addEventListener(ev,()=>setTimeout(captureHighlight,0),{passive:true}));
+ let selectionTimer=null;
+ document.addEventListener("selectionchange",()=>{
+  if(!highlightMode)return;
+  clearTimeout(selectionTimer);
+  selectionTimer=setTimeout(captureHighlight,350);
+ });
  const highlightObserver=new MutationObserver(()=>{if(!highlightMode)applyHighlights()});
  ["#biblePanel .text","#lutherPanel .text","#lestadiusPanel .text"].forEach(s=>{const el=document.querySelector(s);if(el)highlightObserver.observe(el,{childList:true,subtree:true})});
  applyHighlights();
