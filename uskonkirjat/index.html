@@ -1104,6 +1104,9 @@ body.readMode #topbar .searchBox {
     cursor: pointer;
 }
 
+#helpBtn { padding:7px 10px; border:1px solid #bbb; border-radius:6px; background:#fff; color:#444; cursor:pointer; font-size:14px; white-space:nowrap; }
+#helpBtn:hover { background:#eee; }
+
 #controls {
     position: relative;
     display: flex;
@@ -1204,6 +1207,7 @@ body.readMode #topbar .searchBox {
         <button onclick="toggleReadMode()">📖</button>
         <button onclick="toggleDark()">🌙</button>
         <button id="settingsBtn">⚙</button>
+        <button id="helpBtn" type="button" title="Avaa käyttöohje" onclick="window.location.href='ohje.html'">? Ohje</button>
 
         <div id="settingsPanel" class="settingsPanel">
             <label>Fontti</label>
