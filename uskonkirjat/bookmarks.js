@@ -150,7 +150,10 @@ function init(){
   penButton.classList.add("mobilePenButton");
   penButton.textContent="✎";
   penButton.title="Korosta tai poista korostus";
-  mobileTabs.appendChild(penButton);
+  // Sijoita kynä ennen leveämpää hakupainiketta, jotta hakutoiminnolle jää helpompi osuma-alue.
+  const searchButton=mobileTabs.querySelector("#mobileSearchBtn, [data-action=\"search\"], .searchTab, button[aria-label*=\"Haku\"]");
+  if(searchButton) mobileTabs.insertBefore(penButton,searchButton);
+  else mobileTabs.appendChild(penButton);
  }
  let longPressTimer=null,longPressHandled=false;
  penButton.addEventListener("pointerdown",()=>{
