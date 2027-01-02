@@ -14,7 +14,10 @@ css.textContent = `
   .mobileOnly { display:block; width:100%; margin-top:8px; padding:10px; }
   #mobileTabs { display:flex; position:fixed; left:0; right:0; bottom:0; height:56px;
     background:#fff; border-top:1px solid #ccc; z-index:1600; }
-  #mobileTabs button { flex:1; border:0; background:none; color:#555; font-size:14px; }
+  #mobileTabs button { flex:1; border:0; background:none; color:#555; font-size:14px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:3px 0; }
+  #mobileTabs .mobilePortraitIcon { width:27px; height:27px; border-radius:50%; object-fit:cover; display:block; }
+  #mobileTabs .mobileBookIcon { width:27px; height:27px; display:flex; align-items:center; justify-content:center; font-size:23px; line-height:1; }
+  #mobileTabs .mobileTabCaption { font-size:9px; line-height:1.1; }
   #mobileTabs button.on { color:#1a4; font-weight:700; box-shadow:inset 0 3px #1a4; }
   #mobileTabs button.mobileHome { flex:0 0 44px; font-size:21px; color:#777; }
   #reader { padding-bottom:60px; }
@@ -214,7 +217,28 @@ function show(key){
   else $("reader").classList.remove("readerHome");
 }
 
-Object.keys(names).forEach(k => add(tabs, "button", names[k], "", () => show(k)).dataset.key = k);
+Object.keys(names).forEach(k => {
+  const button = add(tabs, "button", "", "", () => show(k));
+  button.dataset.key = k;
+  button.title = names[k];
+  button.setAttribute("aria-label", names[k]);
+  if (k === "Bible") {
+    const icon = document.createElement("span");
+    icon.className = "mobileBookIcon";
+    icon.textContent = "📖";
+    button.appendChild(icon);
+  } else {
+    const img = document.createElement("img");
+    img.className = "mobilePortraitIcon";
+    img.src = k === "Lestadius" ? "img/lestadius-head.svg" : "img/luther-head.svg";
+    img.alt = "";
+    button.appendChild(img);
+  }
+  const caption = document.createElement("span");
+  caption.className = "mobileTabCaption";
+  caption.textContent = names[k];
+  button.appendChild(caption);
+});
 const homeButton = add(tabs, "button", "↻", "mobileHome", () => {
   resetView();
   library(true);
