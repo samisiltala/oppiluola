@@ -182,8 +182,12 @@ function init(){
   const sel=window.getSelection();if(!sel||sel.isCollapsed||sel.rangeCount===0)return;
   const range=sel.getRangeAt(0);
   const container=range.commonAncestorContainer;
-  const panel=(container.nodeType===1?container:container.parentElement)?.closest(".text");
-  if(!panel||!["biblePanel","lutherPanel","lestadiusPanel","devotionPanel"].includes(panel.closest(".panel")?.id))return;
+  const origin=container.nodeType===1?container:container.parentElement;
+  // Hartauskirjan teksti on #devotionContent-elementissä, ei .text-luokassa.
+  const panel=origin?.closest("#devotionContent") || origin?.closest(".text");
+  if(!panel)return;
+  const panelId=panel.id==="devotionContent"?"devotionPanel":panel.closest(".panel")?.id;
+  if(!["biblePanel","lutherPanel","lestadiusPanel","devotionPanel"].includes(panelId))return;
   const selected=sel.toString();
   if(!selected.trim())return;
   const c=panel.closest("#biblePanel")?"raamattu":panel.closest("#lutherPanel")?"luther":panel.closest("#devotionPanel")?"hartaus":"lestadius";
