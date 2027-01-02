@@ -29,7 +29,7 @@ function init(){
  if(saveButton) saveButton.onclick=()=>{document.getElementById("spCollection").value=activeCollection()||"raamattu";document.getElementById("spNote").value="";render();modal.classList.add("open")};
  // Kolmoisnapautus tekstialueelle avaa saman tallennusikkunan kuin Tallenna-painike.
  const tapState=new WeakMap();
- ["#biblePanel .text","#lutherPanel .text","#lestadiusPanel .text"].forEach(selector=>{
+ ["#biblePanel .text","#lutherPanel .text","#lestadiusPanel .text","#devotionContent"].forEach(selector=>{
   const area=document.querySelector(selector);if(!area)return;
   area.addEventListener("touchend",function(e){
    if(e.changedTouches.length!==1||modal.classList.contains("open"))return;
@@ -207,7 +207,7 @@ function init(){
  // myös pitkän painalluksen alussa, jolloin selain valitsee ensin yhden sanan.
  ["mouseup","touchend"].forEach(ev=>document.addEventListener(ev,()=>setTimeout(captureHighlight,180),{passive:true}));
  const highlightObserver=new MutationObserver(()=>{if(!highlightMode)applyHighlights()});
- ["#biblePanel .text","#lutherPanel .text","#lestadiusPanel .text"].forEach(s=>{const el=document.querySelector(s);if(el)highlightObserver.observe(el,{childList:true,subtree:true})});
+ ["#biblePanel .text","#lutherPanel .text","#lestadiusPanel .text","#devotionContent"].forEach(s=>{const el=document.querySelector(s);if(el)highlightObserver.observe(el,{childList:true,subtree:true})});
  applyHighlights();
 
  wrap();new MutationObserver(wrap).observe(document.body,{childList:true,subtree:true});
