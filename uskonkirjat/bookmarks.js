@@ -1,0 +1,58 @@
+(function(){
+"use strict";
+const KEY="uskonkirjat_saved_places_v1";
+let currentLutherId=null,currentSermonId=null;
+function readSaved(){try{const x=JSON.parse(localStorage.getItem(KEY)||"[]");return Array.isArray(x)?x:[]}catch(e){return []}}
+function writeSaved(x){localStorage.setItem(KEY,JSON.stringify(x))}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function visible(el){return !!el&&getComputedStyle(el).display!=="none"}
+function activeCollection(){if(visible(document.getElementById("biblePanel")))return"raamattu";if(visible(document.getElementById("lutherPanel")))return"luther";if(visible(document.getElementById("lestadiusPanel")))return"lestadius";return""}
+function ratio(el){return el?Math.max(0,Math.min(1,el.scrollTop/Math.max(1,el.scrollHeight-el.clientHeight))):0}
+function currentTarget(c){
+ if(c==="raamattu"){const p=document.querySelector("#biblePanel .text"),rows=[...(p?.querySelectorAll(".bibleVerseRow")||[])],row=rows.find(x=>x.getBoundingClientRect().bottom>90)||rows[0],v=Number(row?.id?.replace("bible-verse-",""))||1;return{type:"bible",book:window.__savedBibleBook,chapter:window.__savedBibleChapter,verse:v,label:(document.querySelector("#biblePanel h2")?.textContent||"Raamattu")+" : "+v,ratio:ratio(p)}}
+ if(c==="luther"){const page=Number(document.getElementById("currentPage")?.textContent.match(/\d+/)?.[0]||1),title=document.querySelector("#lutherPanel .lutherTitle")?.textContent||"Lutherin teksti";return{type:"luther",id:currentLutherId,page,label:title+" · s. "+page,ratio:ratio(document.querySelector("#lutherPanel .text"))}}
+ const title=document.querySelector("#lestadiusPanel .sermonTitle")?.textContent||"Lestadiuksen teksti";return{type:"lestadius",id:currentSermonId,label:title,ratio:ratio(document.querySelector("#lestadiusPanel .text"))}
+}
+function excerpt(c){const id=c==="raamattu"?"biblePanel":c==="luther"?"lutherPanel":"lestadiusPanel",el=document.querySelector("#"+id+" .text"),sel=String(window.getSelection?.()||"").trim();return(sel||el?.innerText||"").replace(/\s+/g," ").trim().slice(0,180)}
+function init(){
+ const style=document.createElement("style");
+ style.textContent="#savePlaceBtn{white-space:nowrap}#savedPlacesModal{position:fixed;inset:0;z-index:5000;background:#0008;display:none;align-items:center;justify-content:center;padding:16px}#savedPlacesModal.open{display:flex}#savedPlacesModal .sp-card{background:var(--panel-bg,#fff);color:var(--text-color,#222);width:min(520px,100%);max-height:85vh;overflow:auto;border-radius:14px;padding:18px;box-shadow:0 12px 40px #0004}#savedPlacesModal h3{margin:0 0 14px}#savedPlacesModal label{display:block;font-size:14px;margin:12px 0 5px}#savedPlacesModal input,#savedPlacesModal select,#savedPlacesModal textarea{box-sizing:border-box;width:100%;padding:10px;border:1px solid #aaa;border-radius:7px;background:transparent;color:inherit;font:inherit}#savedPlacesModal textarea{min-height:76px}#savedPlacesModal .sp-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}#savedPlacesModal button{padding:9px 13px;border:1px solid #aaa;border-radius:7px;background:transparent;color:inherit;cursor:pointer}#savedPlacesModal .sp-primary{background:#315c45;color:white;border-color:#315c45}#savedPlacesModal .sp-list{margin-top:16px;border-top:1px solid #aaa5;padding-top:12px}#savedPlacesModal .sp-group{font-weight:700;margin:12px 0 5px}#savedPlacesModal .sp-item{display:flex;gap:8px;padding:8px 0;border-bottom:1px solid #8883}#savedPlacesModal .sp-item-main{flex:1;cursor:pointer;min-width:0}#savedPlacesModal .sp-item-title{font-weight:600}#savedPlacesModal .sp-item-note,#savedPlacesModal .sp-excerpt{font-size:13px;opacity:.75;margin-top:3px}#savedPlacesModal .sp-remove{color:#c62828;border:0;font-size:22px;font-weight:bold;padding:0 8px}body.dark #savedPlacesModal .sp-card,body.bg-dark #savedPlacesModal .sp-card{background:#222;color:#eee}@media(max-width:900px){#savePlaceBtn{font-size:12px;padding:7px 8px}}";
+ document.head.appendChild(style);
+ const modal=document.createElement("div");modal.id="savedPlacesModal";
+ modal.innerHTML='<div class="sp-card" role="dialog" aria-modal="true"><h3>Lempipaikat</h3><label for="spCollection">Tallenna kokoelmaan</label><select id="spCollection"><option value="raamattu">Raamattu</option><option value="luther">Luther</option><option value="lestadius">Lestadius</option></select><label for="spNote">Oma muistiteksti (vapaaehtoinen)</label><textarea id="spNote" placeholder="Miksi haluat muistaa tämän kohdan?"></textarea><div class="sp-actions"><button type="button" id="spCancel">Sulje</button><button type="button" class="sp-primary" id="spSave">Tallenna paikka</button></div><div class="sp-list" id="spList"></div></div>';
+ document.body.appendChild(modal);
+ modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("open")});
+ document.getElementById("spCancel").onclick=()=>modal.classList.remove("open");
+ document.getElementById("spSave").onclick=save;
+ document.getElementById("savePlaceBtn").onclick=()=>{document.getElementById("spCollection").value=activeCollection()||"raamattu";document.getElementById("spNote").value="";render();modal.classList.add("open")};
+ function save(){
+  const c=document.getElementById("spCollection").value,t=currentTarget(c);
+  if((c==="raamattu"&&(!t.book||!t.chapter))||(c==="luther"&&!t.id)||(c==="lestadius"&&!t.id)){alert("Avaa ensin tallennettava teksti.");return}
+  const items=readSaved(),identity=JSON.stringify([c,t.type,t.book,t.chapter,t.verse,t.id,t.page]);
+  if(items.some(x=>x.identity===identity)){alert("Tämä paikka on jo tallennettu.");return}
+  items.push({key:Date.now().toString(36)+Math.random().toString(36).slice(2,6),collection:c,target:t,note:document.getElementById("spNote").value.trim(),excerpt:excerpt(c),identity});
+  writeSaved(items);render();
+ }
+ function render(){
+  const host=document.getElementById("spList"),items=readSaved(),names={raamattu:"Raamattu",luther:"Luther",lestadius:"Lestadius"};
+  host.innerHTML="<strong>Omat tallennukset</strong>";
+  if(!items.length){host.innerHTML+="<p class='sp-excerpt'>Et ole vielä tallentanut lempipaikkoja.</p>";return}
+  ["raamattu","luther","lestadius"].forEach(c=>{const group=items.filter(x=>x.collection===c);if(!group.length)return;const h=document.createElement("div");h.className="sp-group";h.textContent=names[c];host.appendChild(h);
+   group.forEach(item=>{const row=document.createElement("div");row.className="sp-item";const main=document.createElement("div");main.className="sp-item-main";main.innerHTML="<div class='sp-item-title'>"+esc(item.target.label||names[c])+"</div>"+(item.note?"<div class='sp-item-note'>"+esc(item.note)+"</div>":"")+(item.excerpt?"<div class='sp-excerpt'>"+esc(item.excerpt)+"</div>":"");main.onclick=()=>openSaved(item);const del=document.createElement("button");del.className="sp-remove";del.type="button";del.textContent="−";del.title="Poista tallennus";del.setAttribute("aria-label","Poista tallennus");del.onclick=()=>{if(confirm("Poistetaanko tämä lempipaikka?")){writeSaved(readSaved().filter(x=>x.key!==item.key));render()}};row.append(main,del);host.appendChild(row)})
+  });
+ }
+ function openSaved(item){
+  modal.classList.remove("open");const t=item.target;
+  if(t.type==="bible"){document.getElementById("toggleBible").checked=true;if(innerWidth<900){document.getElementById("toggleLuther").checked=false;document.getElementById("toggleLestadius").checked=false}updatePanels();showBibleChapter(t.book,t.chapter,t.verse)}
+  else if(t.type==="luther"){showLutherText(t.id);setTimeout(()=>{if(t.page)goToPage(t.page)},550)}
+  else if(t.type==="lestadius"){showSermon(t.id);setTimeout(()=>{const el=document.querySelector("#lestadiusPanel .text");if(el)el.scrollTop=(el.scrollHeight-el.clientHeight)*(t.ratio||0)},400)}
+ }
+ function wrap(){
+  if(window.showBibleChapter&&!window.showBibleChapter._sp){const f=window.showBibleChapter;const w=function(b,ch,...a){window.__savedBibleBook=b;window.__savedBibleChapter=ch;return f.call(this,b,ch,...a)};w._sp=true;window.showBibleChapter=w}
+  if(window.showLutherText&&!window.showLutherText._sp){const f=window.showLutherText;const w=function(id,...a){currentLutherId=id;return f.call(this,id,...a)};w._sp=true;window.showLutherText=w}
+  if(window.showSermon&&!window.showSermon._sp){const f=window.showSermon;const w=function(id,...a){currentSermonId=id;return f.call(this,id,...a)};w._sp=true;window.showSermon=w}
+ }
+ wrap();new MutationObserver(wrap).observe(document.body,{childList:true,subtree:true});
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
