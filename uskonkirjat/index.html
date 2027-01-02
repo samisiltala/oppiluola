@@ -1591,7 +1591,8 @@ let wordIndex={};
 let bibleIndex={};
 let bibleVersion="38";
 let churchIndex={};
-let fontSize=18;
+const savedReaderFontSize=Number(localStorage.getItem("readerFontSize"));
+let fontSize=Number.isFinite(savedReaderFontSize) && savedReaderFontSize>=12 && savedReaderFontSize<=40 ? savedReaderFontSize : 18;
 let currentBook=null;
 let skipFadeOnce = false;
 let currentChapter=1;
@@ -3670,24 +3671,21 @@ document.addEventListener("scroll", function(){
 FONT SIZE
 ============================= */
 
+function applyReaderFontSize(){
+    document.querySelectorAll(".text, .devotionText").forEach(el=>{
+        el.style.fontSize=fontSize+"px";
+    });
+    localStorage.setItem("readerFontSize",String(fontSize));
+}
+
 function fontPlus(){
-
-fontSize+=2;
-
-document.querySelectorAll(".text").forEach(el=>{
-el.style.fontSize=fontSize+"px";
-});
-
+    fontSize=Math.min(40,fontSize+2);
+    applyReaderFontSize();
 }
 
 function fontMinus(){
-
-fontSize-=2;
-
-document.querySelectorAll(".text").forEach(el=>{
-el.style.fontSize=fontSize+"px";
-});
-
+    fontSize=Math.max(12,fontSize-2);
+    applyReaderFontSize();
 }
 
 
@@ -3811,7 +3809,7 @@ function applySavedFont(value){
         sans:"Arial, sans-serif"
     };
     const family=families[value] || families.georgia;
-    document.querySelectorAll(".text").forEach(el=>{
+    document.querySelectorAll(".text, .devotionText").forEach(el=>{
         el.style.fontFamily=family;
     });
 }
@@ -3834,6 +3832,7 @@ bgSelect.value=["white","parchment","sepia","soft","dark"].includes(savedBackgro
 
 applySavedFont(fontSelect.value);
 applySavedBackground(bgSelect.value);
+applyReaderFontSize();
 
 fontSelect.onchange=function(){
     localStorage.setItem("readerFont",this.value);
