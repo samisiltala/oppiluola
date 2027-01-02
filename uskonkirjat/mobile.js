@@ -217,7 +217,7 @@ function show(key){
 Object.keys(names).forEach(k => add(tabs, "button", names[k], "", () => show(k)).dataset.key = k);
 const homeButton = add(tabs, "button", "↻", "mobileHome", () => {
   resetView();
-  library(false);
+  library(true);
   sync();
 });
 homeButton.title = "Takaisin alkuvalikkoon";
