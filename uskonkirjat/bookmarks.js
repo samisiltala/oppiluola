@@ -192,10 +192,33 @@ function init(){
   if(!selected.trim())return;
   const c=panel.closest("#biblePanel")?"raamattu":panel.closest("#lutherPanel")?"luther":panel.closest("#devotionPanel")?"hartaus":"lestadius";
   const t=currentTarget(c),key=targetKey(t),items=readHighlights();
+
+  // Poista valintaan osuvat olemassa olevat alleviivaukset kokonaisina.
+  // Pelkkä tekstin täsmällinen vertailu ei riitä: mobiiliselaimen valinta
+  // voi sisältää hieman eri välilyönnit tai katketa eri tekstisolmusta.
+  const intersecting=[];
+  panel.querySelectorAll("mark.savedHighlight").forEach(mark=>{
+   try{
+    if(range.intersectsNode(mark)) intersecting.push(mark);
+   }catch(e){}
+  });
+  if(intersecting.length){
+   const removedIds=new Set(intersecting.map(mark=>mark.dataset.highlightId).filter(Boolean));
+   intersecting.forEach(mark=>{
+    const parent=mark.parentNode;
+    if(parent){
+     mark.replaceWith(...mark.childNodes);
+     parent.normalize();
+    }
+   });
+   writeHighlights(items.filter(item=>!removedIds.has(item.key)));
+   highlightMode=false;penButton.classList.remove("armed");penButton.setAttribute("aria-pressed","false");
+   sel.removeAllRanges();showHighlightToast("Korostus poistettu");return;
+  }
+
+  // Varatarkistus vanhoille tallennuksille, joiden merkintä ei ole juuri nyt DOMissa.
   const existing=items.find(x=>x.targetKey===key&&x.text===selected);
   if(existing){
-   const oldMark=panel.querySelector('[data-highlight-id="'+existing.key+'"]');
-   if(oldMark){const parent=oldMark.parentNode;oldMark.replaceWith(...oldMark.childNodes);parent?.normalize();}
    writeHighlights(items.filter(x=>x.key!==existing.key));
    highlightMode=false;penButton.classList.remove("armed");penButton.setAttribute("aria-pressed","false");
    sel.removeAllRanges();showHighlightToast("Korostus poistettu");return;
