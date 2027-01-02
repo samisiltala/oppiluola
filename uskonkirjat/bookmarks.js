@@ -93,20 +93,32 @@ function init(){
  function writeHighlights(x){localStorage.setItem(HIGHLIGHT_KEY,JSON.stringify(x))}
  function targetKey(t){return JSON.stringify([t.type,t.book||"",t.chapter||"",t.id||"",t.page||""])}
  function textPanelFor(c){return document.querySelector("#"+(c==="raamattu"?"biblePanel":c==="luther"?"lutherPanel":"lestadiusPanel")+" .text")}
+ function textRange(panel,needle){
+  const walker=document.createTreeWalker(panel,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.nodeValue?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});
+  const nodes=[];let all="";
+  while(walker.nextNode()){nodes.push({node:walker.currentNode,start:all.length,end:all.length+walker.currentNode.nodeValue.length});all+=walker.currentNode.nodeValue}
+  const at=all.indexOf(needle);if(at<0)return null;
+  const finish=at+needle.length;
+  const first=nodes.find(x=>at>=x.start&&at<x.end),last=nodes.find(x=>finish>x.start&&finish<=x.end);
+  if(!first||!last)return null;
+  const range=document.createRange();
+  range.setStart(first.node,at-first.start);range.setEnd(last.node,finish-last.start);
+  return range;
+ }
+ function paintRange(range,id){
+  const mark=document.createElement("mark");mark.className="savedHighlight";mark.dataset.highlightId=id;
+  const fragment=range.extractContents();mark.appendChild(fragment);range.insertNode(mark);
+ }
  function applyHighlights(){
   ["raamattu","luther","lestadius"].forEach(c=>{
-   const panel=textPanelFor(c); if(!panel)return;
-   const t=currentTarget(c),key=targetKey(t),items=readHighlights().filter(x=>x.targetKey===key);
-   items.forEach(item=>{
+   const panel=textPanelFor(c);if(!panel)return;
+   const key=targetKey(currentTarget(c));
+   readHighlights().filter(x=>x.targetKey===key).forEach(item=>{
     if(panel.querySelector('[data-highlight-id="'+item.key+'"]'))return;
-    const walker=document.createTreeWalker(panel,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.nodeValue&&n.nodeValue.includes(item.text)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});
-    const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
-    if(nodes.length!==1)return;
-    const node=nodes[0],at=node.nodeValue.indexOf(item.text);
-    if(at<0||node.parentElement.closest("script,style,mark.savedHighlight"))return;
-    const range=document.createRange();range.setStart(node,at);range.setEnd(node,at+item.text.length);
-    const mark=document.createElement("mark");mark.className="savedHighlight";mark.dataset.highlightId=item.key;
-    try{range.surroundContents(mark)}catch(e){}
+    const range=textRange(panel,item.text);if(!range)return;
+    const ancestor=range.commonAncestorContainer.nodeType===1?range.commonAncestorContainer:range.commonAncestorContainer.parentElement;
+    if(ancestor?.closest("mark.savedHighlight"))return;
+    try{paintRange(range,item.key)}catch(e){}
    });
   });
  }
@@ -132,18 +144,19 @@ function init(){
  function captureHighlight(){
   if(!highlightMode)return;
   const sel=window.getSelection();if(!sel||sel.isCollapsed||sel.rangeCount===0)return;
-  const range=sel.getRangeAt(0),panel=range.commonAncestorContainer.nodeType===1?range.commonAncestorContainer.closest?.(".text"):range.commonAncestorContainer.parentElement?.closest(".text");
+  const range=sel.getRangeAt(0);
+  const container=range.commonAncestorContainer;
+  const panel=(container.nodeType===1?container:container.parentElement)?.closest(".text");
   if(!panel||!["biblePanel","lutherPanel","lestadiusPanel"].includes(panel.closest(".panel")?.id))return;
-  const selected=sel.toString().replace(/\\s+/g," ").trim();
-  if(selected.length<2)return;
-  // Varmistetaan, että valinta on yhden tekstisolmun sisällä: näin tekstiä tai rakennetta ei rikota.
-  if(range.startContainer!==range.endContainer||range.startContainer.nodeType!==Node.TEXT_NODE)return;
+  const selected=sel.toString();
+  if(!selected.trim())return;
   const c=panel.closest("#biblePanel")?"raamattu":panel.closest("#lutherPanel")?"luther":"lestadius";
   const t=currentTarget(c),key=targetKey(t),items=readHighlights();
-  if(items.some(x=>x.targetKey===key&&x.text===selected)){highlightMode=false;penButton.classList.remove("armed");penButton.setAttribute("aria-pressed","false");showHighlightToast("Tämä kohta on jo korostettu");return}
+  if(items.some(x=>x.targetKey===key&&x.text===selected)){
+   highlightMode=false;penButton.classList.remove("armed");penButton.setAttribute("aria-pressed","false");showHighlightToast("Tämä kohta on jo korostettu");return;
+  }
   const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-  const mark=document.createElement("mark");mark.className="savedHighlight";mark.dataset.highlightId=id;
-  try{range.surroundContents(mark)}catch(e){showHighlightToast("Valitse tällä kertaa lyhyempi tekstikohta");return}
+  try{paintRange(range.cloneRange(),id)}catch(e){showHighlightToast("Tätä tekstikohtaa ei voitu korostaa");return}
   items.push({key:id,targetKey:key,text:selected,collection:c,target:t});writeHighlights(items);
   highlightMode=false;penButton.classList.remove("armed");penButton.setAttribute("aria-pressed","false");
   sel.removeAllRanges();showHighlightToast("Kohta korostettu");
