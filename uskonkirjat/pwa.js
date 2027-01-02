@@ -43,7 +43,7 @@
 
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("./sw.js").catch(error => {
+      navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).then(registration => registration.update()).catch(error => {
         console.warn("Uskonkirjojen offline-tuen käyttöönotto epäonnistui:", error);
       });
     });
