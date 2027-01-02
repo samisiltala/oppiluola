@@ -174,12 +174,8 @@ function init(){
   try{paintRange(range.cloneRange(),id)}catch(e){showHighlightToast("Tätä tekstikohtaa ei voitu korostaa");return}
   items.push({key:id,targetKey:key,text:selected,collection:c,target:t});writeHighlights(items);
   highlightMode=false;penButton.classList.remove("armed");penButton.setAttribute("aria-pressed","false");
-  pendingExcerpt=selected.replace(/\\s+/g," ").trim().slice(0,180);
-  document.getElementById("spCollection").value=c;
-  document.getElementById("spNote").value="";
   sel.removeAllRanges();
-  render();modal.classList.add("open");
-  showHighlightToast("Teksti korostettu – voit tallentaa paikan");
+  showHighlightToast("Teksti korostettu");
  }
  ["mouseup","touchend"].forEach(ev=>document.addEventListener(ev,()=>setTimeout(captureHighlight,0),{passive:true}));
  let selectionTimer=null;
