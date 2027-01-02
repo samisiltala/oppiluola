@@ -4086,7 +4086,9 @@ prevMatch();
 
 document.getElementById("reader").addEventListener("click",function(){
 
-if(!document.body.classList.contains("readMode")) return;
+// Tietokoneella yläpalkkia ei piiloteta lukupaneelia napsautettaessa.
+// Mobiilissa lukutilan napautus voi edelleen näyttää/piilottaa palkin.
+if(!document.body.classList.contains("readMode") || window.innerWidth >= 901) return;
 
 let bar=document.getElementById("topbar");
 
