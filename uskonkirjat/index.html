@@ -1181,6 +1181,32 @@ body.readMode #topbar .searchBox {
     scroll-margin-top: 24px;
 }
 
+/* Päivän hartaus */
+#devotionMenu button {
+    display:block;
+    width:100%;
+    padding:7px 8px;
+    margin:3px 0;
+    border:0;
+    border-radius:5px;
+    background:transparent;
+    color:inherit;
+    text-align:left;
+    font:inherit;
+    cursor:pointer;
+}
+#devotionMenu button:hover { background:rgba(120,140,120,.16); }
+#devotionPanel { box-sizing:border-box; }
+#devotionContent { max-width:760px; margin:0 auto; }
+.devotionToolbar { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:22px; }
+.devotionToolbar button { padding:6px 10px; cursor:pointer; }
+.devotionTitle { font-size:1.65em; font-weight:700; margin:8px 0 6px; }
+.devotionDate { color:#777; margin-bottom:8px; }
+.devotionBible { font-style:italic; color:#68745f; margin:12px 0 22px; }
+.devotionText { font-size:1.08em; line-height:1.85; white-space:normal; }
+.devotionText p { margin:0 0 1.1em; }
+.devotionMissing { padding:18px; border-left:3px solid #9aab91; background:rgba(120,140,120,.09); }
+
 </style>
 
 </head>
@@ -1252,6 +1278,17 @@ body.readMode #topbar .searchBox {
                 <option value="200">200</option>
             </select>
 
+            <label style="margin-top:10px;">Oletushartauskirja</label>
+            <select id="devotionBookSelect">
+                <option value="mannaa-jumalan-lapsille">Mannaa Jumalan lapsille</option>
+                <option value="jalokivikokoelma">Jalokivikokoelma</option>
+                <option value="hengellinen-aarre-aitta">Hengellinen aarre-aitta</option>
+            </select>
+            <label style="margin-top:8px;">
+                <input type="checkbox" id="openDevotionOnStart">
+                Avaa päivän hartaus käynnistyessä
+            </label>
+
             <div style="margin-top:8px;">
                 <button onclick="fontMinus()">A−</button>
                 <button onclick="fontPlus()">A+</button>
@@ -1296,6 +1333,13 @@ Lestadius
 
 
 <div id="sermonList"></div>
+
+<h3 style="margin-top:22px;">Päivän hartaus</h3>
+<div id="devotionMenu">
+    <button type="button" data-devotion-book="mannaa-jumalan-lapsille">Mannaa Jumalan lapsille</button>
+    <button type="button" data-devotion-book="jalokivikokoelma">Jalokivikokoelma</button>
+    <button type="button" data-devotion-book="hengellinen-aarre-aitta">Hengellinen aarre-aitta</button>
+</div>
 
 </div>
 
@@ -1348,6 +1392,10 @@ Lestadius
 <div class="panel" id="lestadiusPanel">
 <h2>Lestadius</h2>
 <div class="text"></div>
+</div>
+
+<div class="panel" id="devotionPanel" style="display:none;">
+    <div id="devotionContent"></div>
 </div>
 
 </div>
@@ -3874,7 +3922,7 @@ hideStartScreen();
 document.getElementById("toggleBible").checked=true;
 updatePanels();
 
-showBibleChapter("gen",1);
+openDefaultHome();
 
 };
 
@@ -3994,28 +4042,7 @@ if (document.fullscreenElement) {
 
 });
 
-window.addEventListener("load", function(){
 
-    let start = document.getElementById("startScreen");
-
-    if(start){
-
-        start.addEventListener("click", function(){
-
-            console.log("START CLICKED");
-
-            hideStartScreen();
-
-            document.getElementById("toggleBible").checked=true;
-            updatePanels();
-
-            showBibleChapter("gen",1);
-
-        });
-
-    }
-
-});
 
 let slider = document.getElementById("pageSlider");
 
@@ -4094,6 +4121,7 @@ document.addEventListener("fullscreenchange", function() {
 </script>
 
 <script src="search.js"></script>
+<script src="devotion.js"></script>
 <script src="mobile.js"></script>
 <script src="bookmarks.js"></script>
 <script src="pwa.js"></script>
