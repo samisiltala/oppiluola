@@ -1203,20 +1203,39 @@ body.readMode #topbar .searchBox {
 
 /* Tietokoneen asennetussa sovelluksessa yläpalkki pysyy näkyvissä myös lukutilassa. */
 @media (min-width: 901px) {
-    body.readMode #topbar {
-        display: flex !important;
-        position: sticky;
-        top: 0;
-        left: 0;
-        right: 0;
+    /* Estä koko dokumentin vieritys: vain lukupaneelin teksti vierii. */
+    html, body {
+        height: 100%;
+        overflow: hidden;
+    }
+
+    #topbar {
+        position: relative;
         z-index: 3000;
-        flex: 0 0 auto;
+        display: flex;
+        flex: 0 0 60px;
         min-height: 60px;
-        background: var(--topbar-bg, #fff);
+        height: 60px;
+        background: #fff;
         box-shadow: 0 2px 6px rgba(0,0,0,.12);
     }
 
-    /* Pidä lukusisältö yläpalkin alapuolella koko näytön tilassa. */
+    #container {
+        height: calc(100vh - 60px);
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    #reader {
+        height: 100%;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    body.readMode #topbar {
+        display: flex !important;
+    }
+
     body.readMode #container {
         height: calc(100vh - 60px);
         min-height: 0;
