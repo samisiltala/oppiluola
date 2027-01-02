@@ -137,7 +137,7 @@ function init(){
   toast.textContent=message;toast.style.display="block";clearTimeout(toast._timer);toast._timer=setTimeout(()=>toast.style.display="none",1900);
  }
  const highlightStyle=document.createElement("style");
- highlightStyle.textContent=".savedHighlight{background:linear-gradient(to bottom,transparent 58%,rgba(190,151,78,.30) 58%);border-bottom:2px solid #a98545;border-radius:1px;color:inherit;padding-bottom:1px}#highlightTextBtn{border:1px solid #b9a477;background:transparent;color:inherit;border-radius:7px;padding:7px 10px;cursor:pointer}#highlightTextBtn.armed{background:#a98545;color:#fff;box-shadow:0 0 0 2px #a9854544}@media(max-width:900px){#highlightTextBtn{font-size:15px;padding:7px 10px}}";
+ highlightStyle.textContent=".savedHighlight{background:linear-gradient(to bottom,transparent 58%,rgba(190,151,78,.30) 58%);border-bottom:2px solid #a98545;border-radius:1px;color:inherit;padding-bottom:1px}#highlightTextBtn{border:1px solid #b9a477;background:transparent;color:inherit;border-radius:7px;padding:7px 10px;cursor:pointer}#highlightTextBtn.armed{background:#a98545;color:#fff;box-shadow:0 0 0 2px #a9854544}@media(max-width:900px){#highlightTextBtn{font-size:20px;padding:0;width:38px;min-width:38px;height:48px;align-self:center;border-radius:9px}#mobileTabs #highlightTextBtn{flex:0 0 38px;margin:0 2px}}";
  document.head.appendChild(highlightStyle);
  const penButton=document.createElement("button");penButton.id="highlightTextBtn";penButton.type="button";penButton.textContent="✎";penButton.title="Korostustila";penButton.setAttribute("aria-label","Korostustila");penButton.setAttribute("aria-pressed","false");
  const saveButtonForHighlight=document.getElementById("savePlaceBtn");
@@ -165,7 +165,7 @@ function init(){
   const existing=items.find(x=>x.targetKey===key&&x.text===selected);
   if(existing){
    const oldMark=panel.querySelector('[data-highlight-id="'+existing.key+'"]');
-   if(oldMark){oldMark.replaceWith(...oldMark.childNodes);oldMark.normalize?.();}
+   if(oldMark){const parent=oldMark.parentNode;oldMark.replaceWith(...oldMark.childNodes);parent?.normalize();}
    writeHighlights(items.filter(x=>x.key!==existing.key));
    highlightMode=false;penButton.classList.remove("armed");penButton.setAttribute("aria-pressed","false");
    sel.removeAllRanges();showHighlightToast("Korostus poistettu");return;
