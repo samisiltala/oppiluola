@@ -90,7 +90,7 @@ function init(){
   if(window.showSermon&&!window.showSermon._sp){const f=window.showSermon;const w=function(id,...a){currentSermonId=id;return f.call(this,id,...a)};w._sp=true;window.showSermon=w}
  }
 
- // Henkilökohtaiset korostukset: hillitty hunajanruskea alleviivaus.
+ // Henkilökohtaiset korostukset: perinteinen keltainen yliviivauskorostus.
  const HIGHLIGHT_KEY="uskonkirjat_highlights_v1";
  let highlightMode=false;
  function readHighlights(){try{const x=JSON.parse(localStorage.getItem(HIGHLIGHT_KEY)||"[]");return Array.isArray(x)?x:[]}catch(e){return []}}
@@ -139,7 +139,7 @@ function init(){
   toast.textContent=message;toast.style.display="block";clearTimeout(toast._timer);toast._timer=setTimeout(()=>toast.style.display="none",1900);
  }
  const highlightStyle=document.createElement("style");
- highlightStyle.textContent=".savedHighlight{background:linear-gradient(to bottom,transparent 58%,rgba(190,151,78,.30) 58%);border-bottom:2px solid #a98545;border-radius:1px;color:inherit;padding-bottom:1px}#highlightTextBtn{border:1px solid #b9a477;background:transparent;color:inherit;border-radius:7px;padding:7px 10px;cursor:pointer}#highlightTextBtn.armed{background:#a98545;color:#fff;box-shadow:0 0 0 2px #a9854544}@media(max-width:900px){#highlightTextBtn{font-size:20px;padding:0;width:38px;min-width:38px;height:48px;align-self:center;border-radius:9px}#mobileTabs #highlightTextBtn{flex:0 0 38px;margin:0 2px}}";
+ highlightStyle.textContent=".savedHighlight{background:#ffeb3b;color:#222;border-radius:2px;padding:0 .04em;box-decoration-break:clone;-webkit-box-decoration-break:clone}#highlightTextBtn{border:1px solid #b9a477;background:transparent;color:inherit;border-radius:7px;padding:7px 10px;cursor:pointer}#highlightTextBtn.armed{background:#a98545;color:#fff;box-shadow:0 0 0 2px #a9854544}@media(max-width:900px){#highlightTextBtn{font-size:20px;padding:0;width:38px;min-width:38px;height:48px;align-self:center;border-radius:9px}#mobileTabs #highlightTextBtn{flex:0 0 38px;margin:0 2px}}";
  document.head.appendChild(highlightStyle);
  const penButton=document.createElement("button");penButton.id="highlightTextBtn";penButton.type="button";penButton.textContent="✎";penButton.title="Korostustila";penButton.setAttribute("aria-label","Korostustila");penButton.setAttribute("aria-pressed","false");
  const saveButtonForHighlight=document.getElementById("savePlaceBtn");
@@ -204,14 +204,24 @@ function init(){
   });
   if(intersecting.length){
    const removedIds=new Set(intersecting.map(mark=>mark.dataset.highlightId).filter(Boolean));
-   intersecting.forEach(mark=>{
-    const parent=mark.parentNode;
-    if(parent){
-     mark.replaceWith(...mark.childNodes);
-     parent.normalize();
-    }
+   // Kerää myös vanhat merkinnät, joilta data-id mahdollisesti puuttuu.
+   const selectedText=selected.replace(/\\s+/g," ").trim();
+   const removedItems=items.filter(item=>{
+    if(item.targetKey!==key)return false;
+    if(removedIds.has(item.key))return true;
+    const savedText=String(item.text||"").replace(/\\s+/g," ").trim();
+    return savedText && (savedText.includes(selectedText)||selectedText.includes(savedText));
    });
-   writeHighlights(items.filter(item=>!removedIds.has(item.key)));
+   const allRemovedIds=new Set([...removedIds,...removedItems.map(item=>item.key)]);
+   // Poista sisäkkäiset mark-elementit syvimmästä alkaen.
+   intersecting.sort((a,b)=>{
+    const depth=el=>{let n=0;for(let p=el;p;p=p.parentElement)n++;return n};
+    return depth(b)-depth(a);
+   }).forEach(mark=>{
+    const parent=mark.parentNode;
+    if(parent){mark.replaceWith(...mark.childNodes);parent.normalize();}
+   });
+   writeHighlights(items.filter(item=>!allRemovedIds.has(item.key)));
    highlightMode=false;penButton.classList.remove("armed");penButton.setAttribute("aria-pressed","false");
    sel.removeAllRanges();showHighlightToast("Korostus poistettu");return;
   }
