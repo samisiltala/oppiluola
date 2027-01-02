@@ -1207,28 +1207,13 @@ body.readMode #topbar .searchBox {
 }
 
 /* Päivän hartaus */
-#devotionMenu button {
-    display:block;
-    width:100%;
-    padding:7px 8px;
-    margin:3px 0;
-    border:0;
-    border-radius:5px;
-    background:transparent;
-    color:inherit;
-    text-align:left;
-    font:inherit;
-    cursor:pointer;
-}
-#devotionMenu button:hover { background:rgba(120,140,120,.16); }
-.devotionStartup { margin:9px 0 0 4px; padding-top:9px; border-top:1px solid rgba(120,130,120,.25); font-size:.92em; }
-.devotionStartup label { display:block; margin:6px 0; cursor:pointer; }
-.devotionStartupMain { font-weight:600; }
-#devotionStartupChoices { margin:5px 0 0 18px; }
-#devotionStartupChoices[hidden] { display:none; }
-.devotionBookTabs { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px; }
-.devotionBookTabs button { padding:6px 10px; border:1px solid #aaa; border-radius:5px; background:transparent; color:inherit; cursor:pointer; }
+.devotionSidebarHeading { margin-top:22px; }
+.devotionSidebarHeading label { cursor:pointer; }
+.devotionHeader { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:20px; }
+.devotionBookTabs { display:flex; flex-wrap:wrap; gap:6px; margin:0; }
+.devotionBookTabs button { padding:7px 10px; border:1px solid #aaa; border-radius:5px; background:transparent; color:inherit; cursor:pointer; }
 .devotionBookTabs button.active { background:#e8f0e8; border-color:#789078; font-weight:700; }
+.devotionAutoStart { display:flex; align-items:center; gap:6px; font-size:.9em; cursor:pointer; }
 #devotionPanel { box-sizing:border-box; }
 #devotionContent { max-width:760px; margin:0 auto; }
 .devotionToolbar { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:22px; }
@@ -1377,23 +1362,12 @@ Lestadius
 
 <div id="sermonList"></div>
 
-<h3 style="margin-top:22px;">Päivän hartaus</h3>
-<div id="devotionMenu">
-    <button type="button" data-devotion-book="mannaa-jumalan-lapsille">Mannaa Jumalan lapsille</button>
-    <button type="button" data-devotion-book="jalokivikokoelma">Jalokivikokoelma</button>
-    <button type="button" data-devotion-book="hengellinen-aarre-aitta">Hengellinen aarre-aitta</button>
-</div>
-<div class="devotionStartup">
-    <label class="devotionStartupMain">
-        <input type="checkbox" id="openDevotionOnStart">
-        Avaa hartaus sovellusta avattaessa
-    </label>
-    <div id="devotionStartupChoices" hidden>
-        <label><input type="checkbox" value="mannaa-jumalan-lapsille"> Mannaa Jumalan lapsille</label>
-        <label><input type="checkbox" value="jalokivikokoelma"> Jalokivikokoelma</label>
-        <label><input type="checkbox" value="hengellinen-aarre-aitta"> Hengellinen aarre-aitta</label>
-    </div>
-</div>
+<h3 class="devotionSidebarHeading">
+<label>
+<input type="checkbox" id="toggleDevotion">
+Päivän hartaus
+</label>
+</h3>
 
 </div>
 
