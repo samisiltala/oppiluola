@@ -1,10 +1,12 @@
-const CACHE_NAME = "uskonkirjat-pwa-v2";
+const CACHE_NAME = "uskonkirjat-pwa-v3";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./ohje.html",
   "./manifest.webmanifest",
   "./app-icon.svg",
+  "./tutkistelemus-gold-book-cross-192.png",
+  "./tutkistelemus-gold-book-cross-512.png",
   "./mobile.js",
   "./search.js",
   "./bookmarks.js",
