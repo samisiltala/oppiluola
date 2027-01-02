@@ -24,6 +24,8 @@ function init(){
  modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("open")});
  document.getElementById("spCancel").onclick=()=>modal.classList.remove("open");
  document.getElementById("spSave").onclick=save;
+ const saveButton=document.getElementById("savePlaceBtn");
+ if(saveButton) saveButton.onclick=()=>{document.getElementById("spCollection").value=activeCollection()||"raamattu";document.getElementById("spNote").value="";render();modal.classList.add("open")};
  // Kolmoisnapautus tekstialueelle avaa saman tallennusikkunan kuin Tallenna-painike.
  const tapState=new WeakMap();
  ["#biblePanel .text","#lutherPanel .text","#lestadiusPanel .text"].forEach(selector=>{
