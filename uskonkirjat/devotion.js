@@ -126,13 +126,18 @@ PÄIVÄN HARTAUS
     document.addEventListener("DOMContentLoaded",()=>{
         const toggle=document.getElementById("toggleDevotion");
         if(toggle){
-            toggle.addEventListener("change",()=>{
-                if(toggle.checked) openDevotion(selectedBook(),new Date());
-                else {
-                    document.getElementById("devotionPanel").style.display="none";
-                    if(typeof updatePanels==="function") updatePanels();
-                }
-            });
+            // Mobiilissa koko rivin napautus avaa hartauden heti.
+            const heading=toggle.closest(".devotionSidebarHeading");
+            const openFromSidebar=(event)=>{
+                event.preventDefault();
+                toggle.checked=true;
+                openDevotion(selectedBook(),new Date());
+            };
+            if(heading){
+                heading.addEventListener("click",openFromSidebar);
+            }else{
+                toggle.addEventListener("click",openFromSidebar);
+            }
         }
     });
 })();
