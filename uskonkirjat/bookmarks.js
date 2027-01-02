@@ -144,7 +144,7 @@ function init(){
  if(saveButtonForHighlight)saveButtonForHighlight.insertAdjacentElement("afterend",penButton);
  // Mobiilissa kynä kuuluu alapalkkiin, ei yläreunan ahtaisiin toimintoihin.
  const mobileTabs=document.getElementById("mobileTabs");
- if(mobileTabs && window.matchMedia("(max-width: 900px)").matches){
+ if(mobileTabs){
   penButton.classList.add("mobilePenButton");
   penButton.textContent="✎";
   penButton.title="Korosta tai poista korostus";
