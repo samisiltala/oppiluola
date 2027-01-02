@@ -1,7 +1,7 @@
 (function(){
 "use strict";
 const KEY="uskonkirjat_saved_places_v1";
-let currentLutherId=null,currentSermonId=null;
+let currentLutherId=null,currentSermonId=null,pendingExcerpt=null;
 function readSaved(){try{const x=JSON.parse(localStorage.getItem(KEY)||"[]");return Array.isArray(x)?x:[]}catch(e){return []}}
 function writeSaved(x){localStorage.setItem(KEY,JSON.stringify(x))}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -40,9 +40,8 @@ function init(){
    if(count===3){
     tapState.set(area,{time:0,count:0,x:0,y:0});
     e.preventDefault();
-    document.getElementById("spCollection").value=activeCollection()||"raamattu";
-    document.getElementById("spNote").value="";
-    render();modal.classList.add("open");
+    // Puhelimessa kolmoisnapautus käynnistää ensin tekstin korostamisen.
+    armHighlight();
    }
   },{passive:false});
  });
@@ -51,8 +50,8 @@ function init(){
   if((c==="raamattu"&&(!t.book||!t.chapter))||(c==="luther"&&!t.id)||(c==="lestadius"&&!t.id)){alert("Avaa ensin tallennettava teksti.");return}
   const items=readSaved(),identity=JSON.stringify([c,t.type,t.book,t.chapter,t.verse,t.id,t.page]);
   if(items.some(x=>x.identity===identity)){alert("Tämä paikka on jo tallennettu.");return}
-  items.push({key:Date.now().toString(36)+Math.random().toString(36).slice(2,6),collection:c,target:t,note:document.getElementById("spNote").value.trim(),excerpt:excerpt(c),identity});
-  writeSaved(items);render();
+  items.push({key:Date.now().toString(36)+Math.random().toString(36).slice(2,6),collection:c,target:t,note:document.getElementById("spNote").value.trim(),excerpt:pendingExcerpt||excerpt(c),identity});
+  writeSaved(items);pendingExcerpt=null;render();
   modal.classList.remove("open");
   let toast=document.getElementById("spSavedToast");
   if(!toast){
@@ -159,7 +158,12 @@ function init(){
   try{paintRange(range.cloneRange(),id)}catch(e){showHighlightToast("Tätä tekstikohtaa ei voitu korostaa");return}
   items.push({key:id,targetKey:key,text:selected,collection:c,target:t});writeHighlights(items);
   highlightMode=false;penButton.classList.remove("armed");penButton.setAttribute("aria-pressed","false");
-  sel.removeAllRanges();showHighlightToast("Kohta korostettu");
+  pendingExcerpt=selected.replace(/\\s+/g," ").trim().slice(0,180);
+  document.getElementById("spCollection").value=c;
+  document.getElementById("spNote").value="";
+  sel.removeAllRanges();
+  render();modal.classList.add("open");
+  showHighlightToast("Teksti korostettu – voit tallentaa paikan");
  }
  ["mouseup","touchend"].forEach(ev=>document.addEventListener(ev,()=>setTimeout(captureHighlight,0),{passive:true}));
  let selectionTimer=null;
