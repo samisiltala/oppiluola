@@ -25,6 +25,26 @@ function init(){
  document.getElementById("spCancel").onclick=()=>modal.classList.remove("open");
  document.getElementById("spSave").onclick=save;
  document.getElementById("savePlaceBtn").onclick=()=>{document.getElementById("spCollection").value=activeCollection()||"raamattu";document.getElementById("spNote").value="";render();modal.classList.add("open")};
+ // Kolmoisnapautus tekstialueelle avaa saman tallennusikkunan kuin Tallenna-painike.
+ const tapState=new WeakMap();
+ ["#biblePanel .text","#lutherPanel .text","#lestadiusPanel .text"].forEach(selector=>{
+  const area=document.querySelector(selector);if(!area)return;
+  area.addEventListener("touchend",function(e){
+   if(e.changedTouches.length!==1||modal.classList.contains("open"))return;
+   if(e.target.closest("button,a,input,select,textarea,.bibleref,.footnoteMarker"))return;
+   const touch=e.changedTouches[0],now=Date.now(),prev=tapState.get(area)||{time:0,count:0,x:0,y:0};
+   const close=now-prev.time<420&&Math.hypot(touch.clientX-prev.x,touch.clientY-prev.y)<42;
+   const count=close?prev.count+1:1;
+   tapState.set(area,{time:now,count,x:touch.clientX,y:touch.clientY});
+   if(count===3){
+    tapState.set(area,{time:0,count:0,x:0,y:0});
+    e.preventDefault();
+    document.getElementById("spCollection").value=activeCollection()||"raamattu";
+    document.getElementById("spNote").value="";
+    render();modal.classList.add("open");
+   }
+  },{passive:false});
+ });
  function save(){
   const c=document.getElementById("spCollection").value,t=currentTarget(c);
   if((c==="raamattu"&&(!t.book||!t.chapter))||(c==="luther"&&!t.id)||(c==="lestadius"&&!t.id)){alert("Avaa ensin tallennettava teksti.");return}
