@@ -104,6 +104,13 @@ PÄIVÄN HARTAUS
             if(paragraph.trim()){const p=document.createElement("p");p.textContent=paragraph.trim();body.appendChild(p);}
         });
         root.appendChild(body);
+        // Hartauskirjan teksti käyttää samoja tallennettuja lukuasetuksia kuin muut tekstit.
+        if(typeof applySavedFont==="function"){
+            applySavedFont(localStorage.getItem("readerFont") || "georgia");
+        }
+        if(typeof applyReaderFontSize==="function"){
+            applyReaderFontSize();
+        }
     }
     async function openDevotion(bookId,date){
         bookId=BOOKS[bookId] ? bookId : selectedBook();
