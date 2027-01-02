@@ -150,7 +150,31 @@ function init(){
   penButton.title="Korosta tai poista korostus";
   mobileTabs.appendChild(penButton);
  }
- penButton.addEventListener("click",armHighlight);
+ let longPressTimer=null,longPressHandled=false;
+ penButton.addEventListener("pointerdown",()=>{
+  longPressHandled=false;
+  clearTimeout(longPressTimer);
+  longPressTimer=setTimeout(()=>{
+   longPressHandled=true;
+   highlightMode=false;penButton.classList.remove("armed");penButton.setAttribute("aria-pressed","false");
+   if(confirm("Haluatko poistaa kaikki alleviivaukset?")){
+    writeHighlights([]);
+    document.querySelectorAll("mark.savedHighlight").forEach(mark=>{const parent=mark.parentNode;mark.replaceWith(...mark.childNodes);parent?.normalize()});
+    showHighlightToast("Kaikki alleviivaukset poistettu");
+   }
+  },700);
+ });
+ ["pointerup","pointercancel","pointerleave"].forEach(ev=>penButton.addEventListener(ev,()=>clearTimeout(longPressTimer)));
+ penButton.addEventListener("click",()=>{
+  if(longPressHandled){longPressHandled=false;return}
+  const sel=window.getSelection();
+  if(sel&&!sel.isCollapsed&&String(sel).trim()){
+   highlightMode=true;
+   captureHighlight();
+   return;
+  }
+  armHighlight();
+ });
  function captureHighlight(){
   if(!highlightMode)return;
   const sel=window.getSelection();if(!sel||sel.isCollapsed||sel.rangeCount===0)return;
