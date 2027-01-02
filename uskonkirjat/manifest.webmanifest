@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "Uskonkirjat",
+  "short_name": "Uskonkirjat",
+  "description": "Raamattu, Martti Luther ja Lars Levi Laestadius yhdessä paikassa.",
+  "lang": "fi",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f1e9",
+  "theme_color": "#263b30",
+  "icons": [
+    {
+      "src": "./app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
