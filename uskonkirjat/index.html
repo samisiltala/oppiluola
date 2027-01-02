@@ -1205,9 +1205,34 @@ body.readMode #topbar .searchBox {
 @media (min-width: 901px) {
     body.readMode #topbar {
         display: flex !important;
-        position: relative;
+        position: sticky;
+        top: 0;
+        left: 0;
+        right: 0;
         z-index: 3000;
         flex: 0 0 auto;
+        min-height: 60px;
+        background: var(--topbar-bg, #fff);
+        box-shadow: 0 2px 6px rgba(0,0,0,.12);
+    }
+
+    /* Pidä lukusisältö yläpalkin alapuolella koko näytön tilassa. */
+    body.readMode #container {
+        height: calc(100vh - 60px);
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    body.readMode #reader {
+        height: 100%;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    /* Lutherin Takaisin-ohjaus pysyy aina yläpalkissa näkyvissä. */
+    body.readMode #lutherTopBar {
+        display: flex !important;
+        visibility: visible !important;
     }
 
     /* Lutherin tekstin ja vierityspalkin väliin jätetään selkeä hengitystila. */
