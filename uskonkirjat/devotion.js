@@ -22,6 +22,7 @@ PÄIVÄN HARTAUS
 
     const BOOK_KEY = "uskonkirjat_default_devotion_book";
     const START_KEY = "uskonkirjat_open_devotion_on_start";
+    const START_BOOKS_KEY = "uskonkirjat_devotion_start_books";
     const cache = {};
 
     function localDateKey(date){
@@ -113,6 +114,20 @@ PÄIVÄN HARTAUS
         dateLine.className="devotionDate";
         dateLine.textContent=formatDate(date);
 
+        const startupBooks=getStartupBooks();
+        if(startupBooks.length>1){
+            const tabs=document.createElement("div");
+            tabs.className="devotionBookTabs";
+            startupBooks.forEach(id=>{
+                const tab=document.createElement("button");
+                tab.type="button";
+                tab.textContent=BOOKS[id].title;
+                if(id===bookId) tab.classList.add("active");
+                tab.addEventListener("click",()=>openDevotion(id,date));
+                tabs.appendChild(tab);
+            });
+            root.appendChild(tabs);
+        }
         root.append(toolbar,heading,dateLine);
 
         if(!entry){
@@ -161,10 +176,18 @@ PÄIVÄN HARTAUS
 
     window.openDevotion=openDevotion;
 
+    function getStartupBooks(){
+        try{
+            const saved=JSON.parse(localStorage.getItem(START_BOOKS_KEY) || "[]");
+            return Array.isArray(saved) ? saved.filter(id=>BOOKS[id]) : [];
+        }catch(e){ return []; }
+    }
+
     window.openDefaultHome=function(){
         const auto=document.getElementById("openDevotionOnStart");
         if(auto && auto.checked){
-            openDevotion(selectedBook(),new Date());
+            const chosen=getStartupBooks();
+            openDevotion(chosen[0] || selectedBook(),new Date());
             return;
         }
         document.getElementById("toggleBible").checked=true;
@@ -175,6 +198,7 @@ PÄIVÄN HARTAUS
     document.addEventListener("DOMContentLoaded",()=>{
         const bookSelect=document.getElementById("devotionBookSelect");
         const startToggle=document.getElementById("openDevotionOnStart");
+        const choices=document.getElementById("devotionStartupChoices");
         if(bookSelect){
             const saved=localStorage.getItem(BOOK_KEY);
             if(saved && BOOKS[saved]) bookSelect.value=saved;
@@ -182,10 +206,22 @@ PÄIVÄN HARTAUS
                 localStorage.setItem(BOOK_KEY,bookSelect.value);
             });
         }
-        if(startToggle){
+        if(startToggle && choices){
             startToggle.checked=localStorage.getItem(START_KEY)==="true";
+            choices.hidden=!startToggle.checked;
+            const saved=getStartupBooks();
+            choices.querySelectorAll('input[type="checkbox"]').forEach(input=>{
+                input.checked=saved.includes(input.value);
+            });
             startToggle.addEventListener("change",()=>{
                 localStorage.setItem(START_KEY,String(startToggle.checked));
+                choices.hidden=!startToggle.checked;
+            });
+            choices.querySelectorAll('input[type="checkbox"]').forEach(input=>{
+                input.addEventListener("change",()=>{
+                    const selected=Array.from(choices.querySelectorAll('input[type="checkbox"]:checked')).map(item=>item.value);
+                    localStorage.setItem(START_BOOKS_KEY,JSON.stringify(selected));
+                });
             });
         }
 
