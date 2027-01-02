@@ -177,13 +177,9 @@ function init(){
   sel.removeAllRanges();
   showHighlightToast("Teksti korostettu");
  }
- ["mouseup","touchend"].forEach(ev=>document.addEventListener(ev,()=>setTimeout(captureHighlight,0),{passive:true}));
- let selectionTimer=null;
- document.addEventListener("selectionchange",()=>{
-  if(!highlightMode)return;
-  clearTimeout(selectionTimer);
-  selectionTimer=setTimeout(captureHighlight,350);
- });
+ // Tallenna vasta varsinaisen valinnan päätyttyä. selectionchange laukeaa
+ // myös pitkän painalluksen alussa, jolloin selain valitsee ensin yhden sanan.
+ ["mouseup","touchend"].forEach(ev=>document.addEventListener(ev,()=>setTimeout(captureHighlight,180),{passive:true}));
  const highlightObserver=new MutationObserver(()=>{if(!highlightMode)applyHighlights()});
  ["#biblePanel .text","#lutherPanel .text","#lestadiusPanel .text"].forEach(s=>{const el=document.querySelector(s);if(el)highlightObserver.observe(el,{childList:true,subtree:true})});
  applyHighlights();
