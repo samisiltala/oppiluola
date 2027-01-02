@@ -5,6 +5,10 @@
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#263b30">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="app-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="app-icon.svg">
 <title>Uskonkirjat</title>
 
 <link rel="stylesheet" href="style.css">
@@ -1105,6 +1109,8 @@ body.readMode #topbar .searchBox {
 }
 
 #helpBtn { padding:7px 10px; border:1px solid #bbb; border-radius:6px; background:#fff; color:#444; cursor:pointer; font-size:14px; white-space:nowrap; }
+#installAppBtn { padding:7px 10px; border:1px solid #66856e; border-radius:6px; background:#edf3ed; color:#294a37; cursor:pointer; font-size:14px; white-space:nowrap; }
+#installAppBtn[hidden] { display:none !important; }
 #helpBtn:hover { background:#eee; }
 
 #controls {
@@ -1208,6 +1214,7 @@ body.readMode #topbar .searchBox {
         <button onclick="toggleDark()">🌙</button>
         <button id="settingsBtn">⚙</button>
         <button id="helpBtn" type="button" title="Avaa käyttöohje" onclick="window.location.href='ohje.html'">? Ohje</button>
+        <button id="installAppBtn" type="button" title="Asenna Uskonkirjat" hidden>⬇ Asenna</button>
 
         <div id="settingsPanel" class="settingsPanel">
             <label>Fontti</label>
@@ -4089,5 +4096,6 @@ document.addEventListener("fullscreenchange", function() {
 <script src="search.js"></script>
 <script src="mobile.js"></script>
 <script src="bookmarks.js"></script>
+<script src="pwa.js"></script>
 </body>
 </html>
