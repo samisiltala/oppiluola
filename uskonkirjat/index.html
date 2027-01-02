@@ -1208,15 +1208,14 @@ body.readMode #topbar .searchBox {
 .devotionMissing { padding:18px; border-left:3px solid #9aab91; background:rgba(120,140,120,.09); }
 
 
-/* Pergamenttitausta lukupaneeleihin oletusteemassa */
-body:not(.dark):not(.bg-sepia):not(.bg-soft):not(.bg-dark) .panel {
+/* Valittava pergamenttitausta lukupaneeleihin */
+body.bg-parchment .panel {
     background-color: #f7f0df;
-    background-image:
-        linear-gradient(rgba(255,255,255,0.72), rgba(255,255,255,0.72)),
-        url("img/parchment-reading-background.webp");
+    background-image: url("img/parchment-reading-background.webp");
     background-size: cover;
     background-position: center top;
     background-attachment: local;
+    color: #302719;
 }
 
 </style>
@@ -1266,6 +1265,7 @@ body:not(.dark):not(.bg-sepia):not(.bg-soft):not(.bg-dark) .panel {
             <label>Teema</label>
             <select id="bgSelect">
                 <option value="white">Valkoinen</option>
+                <option value="parchment">Pergamentti</option>
                 <option value="sepia">Seepia</option>
                 <option value="soft">Pehmeä</option>
                 <option value="dark">Tumma</option>
@@ -3797,10 +3797,11 @@ el.style.fontFamily=family;
 
 document.getElementById("bgSelect").onchange=function(){
 
-document.body.classList.remove("bg-sepia","bg-soft","bg-dark");
+document.body.classList.remove("bg-sepia","bg-soft","bg-dark","bg-parchment");
 
 let v=this.value;
 
+if(v==="parchment") document.body.classList.add("bg-parchment");
 if(v==="sepia") document.body.classList.add("bg-sepia");
 if(v==="soft") document.body.classList.add("bg-soft");
 if(v==="dark") document.body.classList.add("bg-dark");
