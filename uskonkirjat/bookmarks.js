@@ -51,6 +51,18 @@ function init(){
   if(items.some(x=>x.identity===identity)){alert("Tämä paikka on jo tallennettu.");return}
   items.push({key:Date.now().toString(36)+Math.random().toString(36).slice(2,6),collection:c,target:t,note:document.getElementById("spNote").value.trim(),excerpt:excerpt(c),identity});
   writeSaved(items);render();
+  modal.classList.remove("open");
+  let toast=document.getElementById("spSavedToast");
+  if(!toast){
+   toast=document.createElement("div");
+   toast.id="spSavedToast";
+   toast.style.cssText="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:6000;background:#315c45;color:#fff;padding:11px 18px;border-radius:24px;box-shadow:0 3px 14px #0004;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap";
+   document.body.appendChild(toast);
+  }
+  toast.textContent="Paikka tallennettu";
+  toast.style.opacity="1";
+  clearTimeout(toast._hideTimer);
+  toast._hideTimer=setTimeout(()=>{toast.style.opacity="0"},2000);
  }
  function render(){
   const host=document.getElementById("spList"),items=readSaved(),names={raamattu:"Raamattu",luther:"Luther",lestadius:"Lestadius"};
