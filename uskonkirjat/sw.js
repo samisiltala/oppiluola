@@ -1,4 +1,4 @@
-const CACHE_NAME = "uskonkirjat-pwa-v1";
+const CACHE_NAME = "uskonkirjat-pwa-v2";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -47,16 +47,14 @@ self.addEventListener("fetch", event => {
     return;
   }
 
+  // Verkkoyhteydellä haetaan aina uusin tiedosto; välimuisti on offline-varmistus.
   event.respondWith(
-    caches.match(request).then(cached => {
-      const network = fetch(request).then(response => {
-        if (response && response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
-        }
-        return response;
-      }).catch(() => cached);
-      return cached || network;
-    })
+    fetch(request).then(response => {
+      if (response && response.ok) {
+        const copy = response.clone();
+        caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+      }
+      return response;
+    }).catch(async () => (await caches.match(request)))
   );
 });
