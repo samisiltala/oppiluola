@@ -15,6 +15,7 @@ css.textContent = `
     background:#fff; border-top:1px solid #ccc; z-index:1600; }
   #mobileTabs button { flex:1; border:0; background:none; color:#555; font-size:14px; }
   #mobileTabs button.on { color:#1a4; font-weight:700; box-shadow:inset 0 3px #1a4; }
+  #mobileTabs button.mobileHome { flex:0 0 44px; font-size:21px; color:#777; }
   #reader { padding-bottom:60px; }
   #library { height:auto !important; bottom:56px; }
   #biblePanel .text { padding-bottom:60px; }
@@ -213,6 +214,13 @@ function show(key){
 }
 
 Object.keys(names).forEach(k => add(tabs, "button", names[k], "", () => show(k)).dataset.key = k);
+const homeButton = add(tabs, "button", "↻", "mobileHome", () => {
+  resetView();
+  library(false);
+  sync();
+});
+homeButton.title = "Takaisin alkuvalikkoon";
+homeButton.setAttribute("aria-label", "Takaisin alkuvalikkoon");
 add(tabs, "button", "Haku", "", () => {
   library(true);
   $(lists.Search).scrollIntoView({block:"start"});
