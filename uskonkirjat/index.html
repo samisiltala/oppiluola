@@ -2825,10 +2825,12 @@ document.getElementById("lutherTopBar").style.display =
 
 document.getElementById("lestadiusPanel").style.display=lestadius?"block":"none";
 
-// Päivän hartaus väistyy, kun käyttäjä avaa jonkin muun lukupaneelin.
+// Päivän hartaus sulkeutuu, kun käyttäjä avaa jonkin muun lukupaneelin.
 const devotion=document.getElementById("devotionPanel");
+const devotionToggle=document.getElementById("toggleDevotion");
 if(devotion && (bible || luther || lestadius)){
     devotion.style.display="none";
+    if(devotionToggle) devotionToggle.checked=false;
 }
 
 }
