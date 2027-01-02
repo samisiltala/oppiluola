@@ -3794,20 +3794,18 @@ LUKUTILA
 
 function toggleReadMode(){
 
-document.body.classList.toggle("readMode");
+const entering = !document.body.classList.contains("readMode");
+document.body.classList.toggle("readMode", entering);
 
-if(document.body.classList.contains("readMode")){
-
-if(!document.fullscreenElement){
-document.documentElement.requestFullscreen();
-}
-
-}else{
-
+/*
+  Lukutila on sovelluksen oma näkymä, ei selaimen/Windowsin
+  Fullscreen API -tila. Näin asennetun PWA:n otsikkopalkki,
+  yläpalkki ja paneelien omat vierityspalkit pysyvät hallinnassa.
+*/
 if(document.fullscreenElement){
-document.exitFullscreen();
-}
-
+    document.exitFullscreen().catch(error => {
+        console.warn("Selaimen koko näytön tilasta poistuminen epäonnistui:", error);
+    });
 }
 
 }
