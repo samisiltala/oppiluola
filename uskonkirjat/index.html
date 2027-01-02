@@ -1207,6 +1207,18 @@ body.readMode #topbar .searchBox {
 .devotionText p { margin:0 0 1.1em; }
 .devotionMissing { padding:18px; border-left:3px solid #9aab91; background:rgba(120,140,120,.09); }
 
+
+/* Pergamenttitausta lukupaneeleihin oletusteemassa */
+body:not(.dark):not(.bg-sepia):not(.bg-soft):not(.bg-dark) .panel {
+    background-color: #f7f0df;
+    background-image:
+        linear-gradient(rgba(255,255,255,0.72), rgba(255,255,255,0.72)),
+        url("img/parchment-reading-background.webp");
+    background-size: cover;
+    background-position: center top;
+    background-attachment: local;
+}
+
 </style>
 
 </head>
