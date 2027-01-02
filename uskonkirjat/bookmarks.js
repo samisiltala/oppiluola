@@ -85,6 +85,74 @@ function init(){
   if(window.showLutherText&&!window.showLutherText._sp){const f=window.showLutherText;const w=function(id,...a){currentLutherId=id;return f.call(this,id,...a)};w._sp=true;window.showLutherText=w}
   if(window.showSermon&&!window.showSermon._sp){const f=window.showSermon;const w=function(id,...a){currentSermonId=id;return f.call(this,id,...a)};w._sp=true;window.showSermon=w}
  }
+
+ // Henkilökohtaiset korostukset: hillitty hunajanruskea alleviivaus.
+ const HIGHLIGHT_KEY="uskonkirjat_highlights_v1";
+ let highlightMode=false;
+ function readHighlights(){try{const x=JSON.parse(localStorage.getItem(HIGHLIGHT_KEY)||"[]");return Array.isArray(x)?x:[]}catch(e){return []}}
+ function writeHighlights(x){localStorage.setItem(HIGHLIGHT_KEY,JSON.stringify(x))}
+ function targetKey(t){return JSON.stringify([t.type,t.book||"",t.chapter||"",t.id||"",t.page||""])}
+ function textPanelFor(c){return document.querySelector("#"+(c==="raamattu"?"biblePanel":c==="luther"?"lutherPanel":"lestadiusPanel")+" .text")}
+ function applyHighlights(){
+  ["raamattu","luther","lestadius"].forEach(c=>{
+   const panel=textPanelFor(c); if(!panel)return;
+   const t=currentTarget(c),key=targetKey(t),items=readHighlights().filter(x=>x.targetKey===key);
+   items.forEach(item=>{
+    if(panel.querySelector('[data-highlight-id="'+item.key+'"]'))return;
+    const walker=document.createTreeWalker(panel,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.nodeValue&&n.nodeValue.includes(item.text)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});
+    const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+    if(nodes.length!==1)return;
+    const node=nodes[0],at=node.nodeValue.indexOf(item.text);
+    if(at<0||node.parentElement.closest("script,style,mark.savedHighlight"))return;
+    const range=document.createRange();range.setStart(node,at);range.setEnd(node,at+item.text.length);
+    const mark=document.createElement("mark");mark.className="savedHighlight";mark.dataset.highlightId=item.key;
+    try{range.surroundContents(mark)}catch(e){}
+   });
+  });
+ }
+ function armHighlight(){
+  highlightMode=!highlightMode;
+  penButton.classList.toggle("armed",highlightMode);
+  penButton.title=highlightMode?"Valitse tekstikohta, jonka haluat alleviivata":"Korostustila";
+  penButton.setAttribute("aria-pressed",String(highlightMode));
+  if(highlightMode)showHighlightToast("Valitse tekstistä korostettava kohta");
+ }
+ function showHighlightToast(message){
+  let toast=document.getElementById("spHighlightToast");
+  if(!toast){toast=document.createElement("div");toast.id="spHighlightToast";toast.style.cssText="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:6000;background:#6b542d;color:#fff;padding:10px 16px;border-radius:22px;box-shadow:0 3px 14px #0004;font-size:14px;pointer-events:none;white-space:nowrap";document.body.appendChild(toast)}
+  toast.textContent=message;toast.style.display="block";clearTimeout(toast._timer);toast._timer=setTimeout(()=>toast.style.display="none",1900);
+ }
+ const highlightStyle=document.createElement("style");
+ highlightStyle.textContent=".savedHighlight{background:linear-gradient(to bottom,transparent 58%,rgba(190,151,78,.30) 58%);border-bottom:2px solid #a98545;border-radius:1px;color:inherit;padding-bottom:1px}#highlightTextBtn{border:1px solid #b9a477;background:transparent;color:inherit;border-radius:7px;padding:7px 10px;cursor:pointer}#highlightTextBtn.armed{background:#a98545;color:#fff;box-shadow:0 0 0 2px #a9854544}@media(max-width:900px){#highlightTextBtn{font-size:15px;padding:7px 10px}}";
+ document.head.appendChild(highlightStyle);
+ const penButton=document.createElement("button");penButton.id="highlightTextBtn";penButton.type="button";penButton.textContent="✎";penButton.title="Korostustila";penButton.setAttribute("aria-label","Korostustila");penButton.setAttribute("aria-pressed","false");
+ const saveButtonForHighlight=document.getElementById("savePlaceBtn");
+ if(saveButtonForHighlight)saveButtonForHighlight.insertAdjacentElement("afterend",penButton);
+ penButton.addEventListener("click",armHighlight);
+ function captureHighlight(){
+  if(!highlightMode)return;
+  const sel=window.getSelection();if(!sel||sel.isCollapsed||sel.rangeCount===0)return;
+  const range=sel.getRangeAt(0),panel=range.commonAncestorContainer.nodeType===1?range.commonAncestorContainer.closest?.(".text"):range.commonAncestorContainer.parentElement?.closest(".text");
+  if(!panel||!["biblePanel","lutherPanel","lestadiusPanel"].includes(panel.closest(".panel")?.id))return;
+  const selected=sel.toString().replace(/\\s+/g," ").trim();
+  if(selected.length<2)return;
+  // Varmistetaan, että valinta on yhden tekstisolmun sisällä: näin tekstiä tai rakennetta ei rikota.
+  if(range.startContainer!==range.endContainer||range.startContainer.nodeType!==Node.TEXT_NODE)return;
+  const c=panel.closest("#biblePanel")?"raamattu":panel.closest("#lutherPanel")?"luther":"lestadius";
+  const t=currentTarget(c),key=targetKey(t),items=readHighlights();
+  if(items.some(x=>x.targetKey===key&&x.text===selected)){highlightMode=false;penButton.classList.remove("armed");penButton.setAttribute("aria-pressed","false");showHighlightToast("Tämä kohta on jo korostettu");return}
+  const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  const mark=document.createElement("mark");mark.className="savedHighlight";mark.dataset.highlightId=id;
+  try{range.surroundContents(mark)}catch(e){showHighlightToast("Valitse tällä kertaa lyhyempi tekstikohta");return}
+  items.push({key:id,targetKey:key,text:selected,collection:c,target:t});writeHighlights(items);
+  highlightMode=false;penButton.classList.remove("armed");penButton.setAttribute("aria-pressed","false");
+  sel.removeAllRanges();showHighlightToast("Kohta korostettu");
+ }
+ ["mouseup","touchend"].forEach(ev=>document.addEventListener(ev,()=>setTimeout(captureHighlight,0),{passive:true}));
+ const highlightObserver=new MutationObserver(()=>{if(!highlightMode)applyHighlights()});
+ ["#biblePanel .text","#lutherPanel .text","#lestadiusPanel .text"].forEach(s=>{const el=document.querySelector(s);if(el)highlightObserver.observe(el,{childList:true,subtree:true})});
+ applyHighlights();
+
  wrap();new MutationObserver(wrap).observe(document.body,{childList:true,subtree:true});
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
