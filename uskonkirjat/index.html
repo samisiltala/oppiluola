@@ -3827,33 +3827,46 @@ window.addEventListener("load",function(){
 
 });
 
-document.getElementById("fontSelect").onchange=function(){
+function applySavedFont(value){
+    const families={
+        georgia:"Georgia, serif",
+        garamond:"Garamond, serif",
+        serif:"serif",
+        sans:"Arial, sans-serif"
+    };
+    const family=families[value] || families.georgia;
+    document.querySelectorAll(".text").forEach(el=>{
+        el.style.fontFamily=family;
+    });
+}
 
-let f=this.value;
+function applySavedBackground(value){
+    document.body.classList.remove("bg-sepia","bg-soft","bg-dark","bg-parchment");
+    if(value==="parchment") document.body.classList.add("bg-parchment");
+    if(value==="sepia") document.body.classList.add("bg-sepia");
+    if(value==="soft") document.body.classList.add("bg-soft");
+    if(value==="dark") document.body.classList.add("bg-dark");
+}
 
-let family="Georgia, serif";
+const fontSelect=document.getElementById("fontSelect");
+const bgSelect=document.getElementById("bgSelect");
+const savedFont=localStorage.getItem("readerFont") || "georgia";
+const savedBackground=localStorage.getItem("readerBackground") || "white";
 
-if(f==="georgia") family="Georgia, serif";
-if(f==="garamond") family="Garamond, serif";
-if(f==="sans") family="Arial, sans-serif";
+fontSelect.value=["georgia","garamond","serif","sans"].includes(savedFont) ? savedFont : "georgia";
+bgSelect.value=["white","parchment","sepia","soft","dark"].includes(savedBackground) ? savedBackground : "white";
 
-document.querySelectorAll(".text").forEach(el=>{
-el.style.fontFamily=family;
-});
+applySavedFont(fontSelect.value);
+applySavedBackground(bgSelect.value);
 
+fontSelect.onchange=function(){
+    localStorage.setItem("readerFont",this.value);
+    applySavedFont(this.value);
 };
 
-document.getElementById("bgSelect").onchange=function(){
-
-document.body.classList.remove("bg-sepia","bg-soft","bg-dark","bg-parchment");
-
-let v=this.value;
-
-if(v==="parchment") document.body.classList.add("bg-parchment");
-if(v==="sepia") document.body.classList.add("bg-sepia");
-if(v==="soft") document.body.classList.add("bg-soft");
-if(v==="dark") document.body.classList.add("bg-dark");
-
+bgSelect.onchange=function(){
+    localStorage.setItem("readerBackground",this.value);
+    applySavedBackground(this.value);
 };
 
 document.getElementById("menuBtn").onclick=function(){
