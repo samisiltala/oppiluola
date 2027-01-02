@@ -54,6 +54,10 @@ PÄIVÄN HARTAUS
         root.append(heading,box);
     }
     function renderDevotion(bookId,date){
+        // Päivitä aktiivisen hartausnäkymän tunniste myös päiväsiirtymissä.
+        // Tallennukset ja korostukset käyttävät näitä tietoja kohteen yksilöintiin.
+        window.__currentDevotionBookId=bookId;
+        window.__currentDevotionDate=[date.getFullYear(),String(date.getMonth()+1).padStart(2,"0"),String(date.getDate()).padStart(2,"0")].join("-");
         const root=document.getElementById("devotionContent");
         const entry=cache[bookId].days[localDateKey(date)];
         root.innerHTML="";
