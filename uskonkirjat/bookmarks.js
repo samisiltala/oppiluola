@@ -40,8 +40,11 @@ function init(){
    if(count===3){
     tapState.set(area,{time:0,count:0,x:0,y:0});
     e.preventDefault();
-    // Puhelimessa kolmoisnapautus käynnistää ensin tekstin korostamisen.
-    armHighlight();
+    // Kolmoisnapautus avaa tallennukset ja tallennuslomakkeen.
+    pendingExcerpt=null;
+    document.getElementById("spCollection").value=activeCollection()||"raamattu";
+    document.getElementById("spNote").value="";
+    render();modal.classList.add("open");
    }
   },{passive:false});
  });
@@ -139,6 +142,14 @@ function init(){
  const penButton=document.createElement("button");penButton.id="highlightTextBtn";penButton.type="button";penButton.textContent="✎";penButton.title="Korostustila";penButton.setAttribute("aria-label","Korostustila");penButton.setAttribute("aria-pressed","false");
  const saveButtonForHighlight=document.getElementById("savePlaceBtn");
  if(saveButtonForHighlight)saveButtonForHighlight.insertAdjacentElement("afterend",penButton);
+ // Mobiilissa kynä kuuluu alapalkkiin, ei yläreunan ahtaisiin toimintoihin.
+ const mobileTabs=document.getElementById("mobileTabs");
+ if(mobileTabs && window.matchMedia("(max-width: 900px)").matches){
+  penButton.classList.add("mobilePenButton");
+  penButton.textContent="✎";
+  penButton.title="Korosta tai poista korostus";
+  mobileTabs.appendChild(penButton);
+ }
  penButton.addEventListener("click",armHighlight);
  function captureHighlight(){
   if(!highlightMode)return;
@@ -151,8 +162,13 @@ function init(){
   if(!selected.trim())return;
   const c=panel.closest("#biblePanel")?"raamattu":panel.closest("#lutherPanel")?"luther":"lestadius";
   const t=currentTarget(c),key=targetKey(t),items=readHighlights();
-  if(items.some(x=>x.targetKey===key&&x.text===selected)){
-   highlightMode=false;penButton.classList.remove("armed");penButton.setAttribute("aria-pressed","false");showHighlightToast("Tämä kohta on jo korostettu");return;
+  const existing=items.find(x=>x.targetKey===key&&x.text===selected);
+  if(existing){
+   const oldMark=panel.querySelector('[data-highlight-id="'+existing.key+'"]');
+   if(oldMark){oldMark.replaceWith(...oldMark.childNodes);oldMark.normalize?.();}
+   writeHighlights(items.filter(x=>x.key!==existing.key));
+   highlightMode=false;penButton.classList.remove("armed");penButton.setAttribute("aria-pressed","false");
+   sel.removeAllRanges();showHighlightToast("Korostus poistettu");return;
   }
   const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
   try{paintRange(range.cloneRange(),id)}catch(e){showHighlightToast("Tätä tekstikohtaa ei voitu korostaa");return}
